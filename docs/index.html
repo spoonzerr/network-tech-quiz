@@ -914,6 +914,7 @@
         <button class="sel-btn" data-topic="topic5">Topic 5 — Ethernet Switching</button>
         <button class="sel-btn" data-topic="topic6">Topic 6 — IPv4</button>
         <button class="sel-btn" data-topic="topic7">Topic 7 — Gateways &amp; ARP</button>
+        <button class="sel-btn" data-topic="assign1">Assignment 1 — Journey of a Packet</button>
       </div>
     </div>
 
@@ -5316,7 +5317,660 @@ const questionPool = [
     options: ["Because subnet broadcast IP addresses are always automatically pre-populated in every host's ARP cache as permanent entries at system boot", "Because the broadcast IP always maps to the well-known broadcast MAC FF:FF:FF:FF:FF:FF — no ARP lookup is needed since the MAC is already defined by convention", "Because network routers intercept all subnet broadcast frames and autonomously handle all ARP resolution on behalf of the originating host", "Because broadcast frames completely bypass the ARP cache lookup mechanism and are processed and forwarded at the physical hardware layer only"],
     answer: 1,
     explanation: "The IPv4 subnet broadcast address always maps to the Ethernet broadcast MAC FF:FF:FF:FF:FF:FF by protocol definition — this is a well-known, fixed mapping. Since the destination MAC is always FF:FF:FF:FF:FF:FF for any directed broadcast, no ARP request is necessary; the host can construct the frame immediately."
-  }
+  },
+
+
+  // ══════════════════════════════════════════════════════════════════════════
+  // ASSIGNMENT 1 — Journey of a Packet
+  // ══════════════════════════════════════════════════════════════════════════
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "What is the term for the process of adding headers to data as it travels down the TCP/IP stack?",
+    options: ["De-encapsulation", "Encapsulation", "Fragmentation", "Segmentation"],
+    answer: 1,
+    explanation: "Encapsulation is the process of wrapping data with protocol headers (and trailers) at each layer as it moves down the stack from Application to Physical."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "What is the correct order of PDU names as data travels down the TCP/IP stack from Transport to Physical?",
+    options: ["Packet → Segment → Frame → Bits", "Segment → Packet → Frame → Bits", "Frame → Packet → Segment → Bits", "Bits → Frame → Packet → Segment"],
+    answer: 1,
+    explanation: "Going down the stack: the Transport layer produces a Segment, the Network layer produces a Packet, the Data Link layer produces a Frame, and the Physical layer transmits Bits."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "Which layer of the TCP/IP model adds source and destination port numbers?",
+    options: ["Application layer", "Network layer", "Transport layer", "Data Link layer"],
+    answer: 2,
+    explanation: "The Transport layer (Layer 4) adds port numbers to identify the sending and receiving application processes. For example, HTTP uses destination port 80."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "Which layer adds the source and destination IP addresses?",
+    options: ["Transport layer", "Network layer", "Data Link layer", "Physical layer"],
+    answer: 1,
+    explanation: "The Network (Internet) layer adds the IP header, which includes source IP and destination IP. These addresses identify the origin and final destination of the packet across the entire internetwork."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "Which layer adds source and destination MAC addresses?",
+    options: ["Network layer", "Transport layer", "Physical layer", "Data Link layer"],
+    answer: 3,
+    explanation: "The Data Link layer adds the Ethernet frame header containing source and destination MAC addresses. These are local-link addresses used to deliver the frame to the next directly connected device."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "What is the PDU name at the Transport layer?",
+    options: ["Packet", "Frame", "Segment", "Datagram"],
+    answer: 2,
+    explanation: "The PDU at the Transport layer is called a Segment (for TCP) or Datagram (for UDP). A segment contains the TCP/UDP header plus the data payload from the layer above."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "What is the PDU name at the Network (IP) layer?",
+    options: ["Segment", "Frame", "Packet", "Bits"],
+    answer: 2,
+    explanation: "The PDU at the Network layer is called a Packet. It consists of the IP header (containing source/destination IP addresses, TTL, Protocol field, etc.) plus the encapsulated segment."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "What well-known port number does HTTP use?",
+    options: ["443", "21", "25", "80"],
+    answer: 3,
+    explanation: "HTTP (HyperText Transfer Protocol) uses destination port 80 by default. HTTPS (encrypted HTTP over TLS) uses port 443. FTP uses 21; SMTP uses 25."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "What does FCS stand for in the context of an Ethernet frame?",
+    options: ["Frame Control Sequence", "Frame Check Sequence", "Forward Control Signal", "Fast Checksum System"],
+    answer: 1,
+    explanation: "FCS stands for Frame Check Sequence. It is a 4-byte CRC value appended as a trailer to the Ethernet frame. The receiving NIC recalculates the CRC and compares it to the FCS to detect transmission errors."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "What layer of the TCP/IP model converts the frame into physical signals (bits) for transmission?",
+    options: ["Data Link layer", "Network layer", "Transport layer", "Physical layer"],
+    answer: 3,
+    explanation: "The Physical layer converts the frame from the Data Link layer into electrical pulses (copper), light pulses (fiber), or radio waves (wireless) for transmission across the medium."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "In Phase 1, when the PC builds the Ethernet frame for a remote destination, what is used as the destination MAC address?",
+    options: ["The web server's MAC address", "The switch's MAC address", "The default gateway's MAC address", "The broadcast address FF:FF:FF:FF:FF:FF"],
+    answer: 2,
+    explanation: "For a remote destination, the PC cannot address the final server directly at Layer 2. It sends the frame to the default gateway (router), so the destination MAC is the router's interface MAC. The destination IP still contains the server's IP."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "medium",
+    category: "syllabus",
+    text: "What is the purpose of the EtherType field in an Ethernet frame?",
+    options: ["To specify the source hardware address of the sending NIC", "To identify which Layer 3 protocol is carried in the payload", "To indicate the physical medium type used for transmission", "To define the maximum size of the data payload in the frame"],
+    answer: 1,
+    explanation: "The EtherType field (2 bytes) identifies the protocol encapsulated in the frame's payload. Common values: 0x0800 = IPv4, 0x0806 = ARP, 0x86DD = IPv6. This tells the receiving device which handler to pass the payload to."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "medium",
+    category: "syllabus",
+    text: "What TCP field allows the receiver to reconstruct data segments that arrive out of order?",
+    options: ["Acknowledgement number", "Sequence number", "Window size", "Destination port"],
+    answer: 1,
+    explanation: "The sequence number in the TCP header identifies each byte of data. The receiver uses sequence numbers to reassemble segments into the correct order, even if they arrive via different paths or out of sequence."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "medium",
+    category: "syllabus",
+    text: "What is the minimum valid size of an Ethernet frame (including all headers and trailer)?",
+    options: ["46 bytes", "72 bytes", "64 bytes", "128 bytes"],
+    answer: 2,
+    explanation: "The minimum Ethernet frame size is 64 bytes. This is required for CSMA/CD collision detection to work correctly. If the data payload is less than 46 bytes, padding zeros are added to reach the 64-byte minimum."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "medium",
+    category: "syllabus",
+    text: "What is the Protocol field value in an IPv4 header when the payload is a TCP segment?",
+    options: ["17", "1", "6", "89"],
+    answer: 2,
+    explanation: "Protocol field 6 indicates TCP. Other common values: 17 = UDP, 1 = ICMP, 89 = OSPF. This field tells the destination host's IP layer which upper-layer protocol should receive the packet's payload."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "medium",
+    category: "syllabus",
+    text: "What is the key difference between TCP and UDP at the Transport layer during Phase 1?",
+    options: ["TCP uses IP addresses; UDP uses MAC addresses for delivery", "TCP provides reliable ordered delivery with acknowledgements; UDP sends without guarantees or connection setup", "TCP is only used for video streaming; UDP is used exclusively for web browsing", "TCP operates at Layer 3 and UDP operates at Layer 2 of the OSI model"],
+    answer: 1,
+    explanation: "TCP establishes a connection (3-way handshake) and guarantees ordered, reliable delivery using sequence numbers and acknowledgements. UDP is connectionless and has no delivery guarantees — it is faster but unreliable."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "medium",
+    category: "syllabus",
+    text: "Why might an IP layer fragment a large TCP segment before encapsulating it into a frame?",
+    options: ["Because switches cannot process frames larger than 512 bytes", "Because the segment exceeds the MTU (Maximum Transmission Unit) of the outgoing link", "Because TCP requires all segments to be exactly 1500 bytes in length", "Because fragmentation improves delivery speed by splitting data across parallel links"],
+    answer: 1,
+    explanation: "The MTU (typically 1500 bytes for Ethernet) is the maximum payload size a frame can carry. If the IP packet is larger than the MTU, the IP layer fragments it into smaller pieces. Each fragment gets its own IP header and is reassembled at the destination."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "medium",
+    category: "syllabus",
+    text: "What is the three-way handshake that TCP performs before Phase 1 data transfer begins?",
+    options: ["SYN → ACK → FIN — used to gracefully close a TCP connection after data transfer", "SYN → SYN-ACK → ACK — used to establish a reliable TCP connection before data is sent", "GET → POST → RESPONSE — the HTTP request/response sequence used by web browsers", "ARP Request → ARP Reply → ARP Confirm — the address resolution sequence"],
+    answer: 1,
+    explanation: "Before TCP sends data, it establishes a connection: (1) Client sends SYN, (2) Server responds SYN-ACK, (3) Client sends ACK. Only after this handshake completes does data transfer begin. This ensures both sides are ready and sequence numbers are synchronised."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "medium",
+    category: "syllabus",
+    text: "During Phase 1 encapsulation, which field in the IP header is the final destination always set to — even though the frame's MAC destination may change at every hop?",
+    options: ["Source IP address, which identifies the originating host on the local subnet", "TTL field, which represents the remaining hop count to the destination", "Destination IP address, which identifies the final destination end-to-end", "Protocol field, which specifies which transport protocol handles delivery"],
+    answer: 2,
+    explanation: "The destination IP address is always set to the final recipient (e.g. the web server's IP). It never changes as the packet crosses routers. Only the MAC addresses change at each hop; the IP addresses are end-to-end constants."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "medium",
+    category: "syllabus",
+    text: "What happens to the data payload size at each encapsulation step as it moves down the TCP/IP stack?",
+    options: ["The payload shrinks at each layer as headers are stripped from the data", "The total PDU grows at each layer as headers (and a trailer at Layer 2) are added", "The payload size stays identical — only the PDU name changes at each layer", "The payload doubles at each layer as redundant copies are added for reliability"],
+    answer: 1,
+    explanation: "Each layer adds its own header (and the Data Link layer also adds a trailer/FCS). So the total size increases at each step downward: Data → Segment (+ TCP header ~20 bytes) → Packet (+ IP header ~20 bytes) → Frame (+ Ethernet header 14 bytes + FCS 4 bytes)."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "hard",
+    category: "syllabus",
+    text: "At which precise point during Phase 1 is the destination MAC address determined, and what process is used?",
+    options: ["When the application initiates the connection; the OS uses DNS to map the server hostname to a MAC address", "After the IP packet is formed; the host uses ARP (or checks its ARP cache) to resolve the next-hop IP to a MAC address", "During TCP connection setup; the server sends its MAC address in the SYN-ACK packet", "When the frame arrives at the switch; the switch inserts the correct destination MAC before forwarding"],
+    answer: 1,
+    explanation: "The destination MAC is determined at the Data Link layer, after the IP packet has been formed. The host checks whether the destination is local or remote, then uses ARP (or its ARP cache) to resolve the appropriate next-hop IP address to a MAC address before constructing the frame."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "hard",
+    category: "syllabus",
+    text: "In Phase 1, if the application data is 4000 bytes and the MTU is 1500 bytes, how many IP fragments will be created?",
+    options: ["Two fragments of 2000 bytes each", "Three fragments (1480 + 1480 + 1040 bytes of data)", "Four fragments of 1000 bytes each", "One fragment because TCP handles all segmentation before reaching IP"],
+    answer: 1,
+    explanation: "With an MTU of 1500 bytes (max IP payload = 1480 bytes, leaving 20 bytes for the IP header): Fragment 1 = 1480 bytes data, Fragment 2 = 1480 bytes data, Fragment 3 = 1040 bytes data. Total 3 fragments. Each gets its own IP header with Fragment Offset and MF (More Fragments) flags set accordingly."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "hard",
+    category: "syllabus",
+    text: "Why does the destination MAC address in the Ethernet frame leaving PC-Accounting belong to the router and NOT the web server, even though the IP destination is the web server?",
+    options: ["Because the router is faster than the web server and can process frames more efficiently", "Because Ethernet frames are local-link constructs — Layer 2 only carries the frame to the next directly connected device; the router is the next hop for remote destinations", "Because the web server does not have a MAC address since it is on a remote network segment", "Because the switch overrides the destination MAC with the router's MAC before forwarding the frame"],
+    answer: 1,
+    explanation: "Ethernet frames are point-to-point at Layer 2 — they travel only one hop at a time. For remote destinations, the next hop IS the router. The router's MAC is used so the local switch can deliver the frame to the router, which then takes responsibility for routing the IP packet onward."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "hard",
+    category: "syllabus",
+    text: "What is the purpose of the TCP window size field during Phase 1 source packaging?",
+    options: ["It defines the maximum number of router hops the segment can traverse before being discarded", "It controls how many bytes the sender can transmit before waiting for an acknowledgement, enabling flow control", "It specifies the maximum size of the IP packet that can carry this TCP segment without fragmentation", "It identifies the version of the TCP protocol being used between the source and destination hosts"],
+    answer: 1,
+    explanation: "The TCP window size enables flow control — the receiver advertises how many bytes it can accept in its buffer. The sender must not send more unacknowledged data than the window allows. This prevents a fast sender from overwhelming a slow receiver."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "hard",
+    category: "syllabus",
+    text: "During Phase 1, if the web server is listening on port 443 instead of 80, what specifically changes in the TCP segment header?",
+    options: ["The source port changes from a random ephemeral port to port 443 on the client side", "The destination port field changes from 80 to 443 — everything else in the encapsulation process remains the same", "The TCP flags change from SYN to HTTPS to signal the use of TLS encryption in the session", "The IP Protocol field changes from 6 (TCP) to 443 to match the HTTPS port number used"],
+    answer: 1,
+    explanation: "Only the destination port number changes from 80 to 443. The rest of the encapsulation process (IP addressing, MAC addressing, frame structure) is identical. Port 443 signals that TLS encryption is used at the application layer, but the Transport/Network/Data Link layers function exactly the same way."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "How does a host determine whether the destination IP address is on the same local network or a remote network?",
+    options: ["It sends a ping to the destination and waits to see if a reply arrives within 1 second", "It performs a logical AND of its own IP address and subnet mask, then does the same for the destination IP, and compares the results", "It checks its routing table to find a specific host route entry for the destination IP address", "It asks the DNS server whether the destination hostname resolves to a local or remote IP address"],
+    answer: 1,
+    explanation: "A host ANDs its IP address with its subnet mask to get its network address, then ANDs the destination IP with the same mask. If the two network addresses match, the destination is local. If they differ, the destination is remote and the default gateway must be used."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "What protocol does a host use to discover the MAC address of a known IP address?",
+    options: ["DNS (Domain Name System)", "DHCP (Dynamic Host Configuration Protocol)", "ARP (Address Resolution Protocol)", "ICMP (Internet Control Message Protocol)"],
+    answer: 2,
+    explanation: "ARP (Address Resolution Protocol) resolves a known IP address to its corresponding MAC address on the local network. The host broadcasts an ARP request, and the device with the matching IP responds with its MAC address."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "What destination MAC address is used in an ARP request frame?",
+    options: ["00:00:00:00:00:00 — the all-zeros placeholder address", "The target device's MAC address, which is what the ARP is trying to find", "FF:FF:FF:FF:FF:FF — the broadcast MAC address sent to all devices on the segment", "The default gateway's MAC address, which forwards ARP to the correct network"],
+    answer: 2,
+    explanation: "ARP requests are sent as Ethernet broadcasts (FF:FF:FF:FF:FF:FF) so every device on the local segment receives them. Only the device whose IP matches the ARP request's target IP will reply."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "In the sample scenario, PC-Accounting has IP 192.168.10.10/24 and wants to reach the Web-Server at 172.16.1.99. What does PC-Accounting conclude after the subnet check?",
+    options: ["The destination is on the same local network, so it ARPs for the web server's MAC directly", "The destination is on a remote network, so it must send the frame to its default gateway", "The destination IP is invalid because it falls outside the private address range", "The destination requires a broadcast frame because no specific route is known"],
+    answer: 1,
+    explanation: "192.168.10.10 AND /24 = 192.168.10.0. 172.16.1.99 AND /24 = 172.16.1.0. The results differ, so the destination is on a remote network. PC-Accounting must send the packet to its default gateway (R1 at 192.168.10.1)."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "What is the default gateway, and why does a host need it?",
+    options: ["The fastest DNS server the host uses to resolve domain names to IP addresses", "The router interface address on the local subnet that a host sends traffic to when the destination is on a different network", "The switch port address that identifies which VLAN the host belongs to on the network", "The DHCP server address from which the host receives its automatic IP configuration"],
+    answer: 1,
+    explanation: "The default gateway is the router's IP address on the local subnet. When a host needs to reach a device on a different network, it doesn't know how to get there directly — it forwards the packet to the default gateway, which then routes it toward the destination."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "In Phase 2, if PC-Accounting has no ARP cache entry for the default gateway, what does it send first?",
+    options: ["A unicast ARP request directly to the router's known IP address", "An ARP broadcast asking all devices on the segment for the router's MAC address", "An ICMP Echo Request (ping) to verify the router is reachable before sending ARP", "A DHCP Discover to ask the DHCP server for the router's MAC address"],
+    answer: 1,
+    explanation: "If the ARP cache has no entry for the gateway's IP, the host sends a broadcast ARP request (Dst MAC = FF:FF:FF:FF:FF:FF) asking 'Who has 192.168.10.1? Tell me your MAC.' Every device on the segment receives it, but only R1 responds."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "How does R1 respond to the ARP request from PC-Accounting?",
+    options: ["R1 floods the ARP request out of all its interfaces to find the web server's MAC", "R1 sends a unicast ARP reply directly to PC-Accounting containing R1's MAC address (BB-BB)", "R1 broadcasts an ARP reply to all devices on the network announcing its MAC address", "R1 sends an ICMP redirect telling PC-Accounting to use a different gateway"],
+    answer: 1,
+    explanation: "When R1's G0/0/0 interface recognises its own IP (192.168.10.1) in the ARP request, it sends a unicast ARP reply back to PC-Accounting. The reply contains R1's MAC address (BB-BB), which PC-Accounting then stores in its ARP cache."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "After receiving the ARP reply in Phase 2, what does PC-Accounting store and where?",
+    options: ["The web server's IP and MAC, stored in the routing table for future use", "R1's IP-to-MAC mapping (192.168.10.1 → BB-BB), stored in the ARP cache", "R1's MAC address only, stored in the DNS cache alongside the domain name", "The subnet mask and default gateway, stored in the DHCP lease table"],
+    answer: 1,
+    explanation: "PC-Accounting stores the resolved mapping (192.168.10.1 → BB-BB) in its ARP cache. Future frames to remote destinations will use this cached entry directly without sending another ARP request, until the entry ages out."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "What is the EtherType value for an ARP frame?",
+    options: ["0x0800", "0x86DD", "0x8100", "0x0806"],
+    answer: 3,
+    explanation: "EtherType 0x0806 identifies an ARP payload. 0x0800 = IPv4, 0x86DD = IPv6, 0x8100 = IEEE 802.1Q VLAN-tagged frame. The EtherType tells the receiving device which protocol handler should process the frame."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "In the sample scenario, what are the source and destination MAC addresses in the Ethernet frame leaving PC-Accounting toward R1?",
+    options: ["Src: BB-BB (R1), Dst: AA-AA (PC)", "Src: AA-AA (PC), Dst: 22-22 (Web-Server)", "Src: AA-AA (PC), Dst: BB-BB (R1)", "Src: AA-AA (PC), Dst: FF-FF-FF-FF-FF-FF (broadcast)"],
+    answer: 2,
+    explanation: "The frame leaving PC-Accounting has Src MAC = AA-AA (PC-Accounting's own MAC) and Dst MAC = BB-BB (R1's G0/0/0 MAC — the default gateway). The IP packet inside still has Src IP = 192.168.10.10 and Dst IP = 172.16.1.99."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "medium",
+    category: "syllabus",
+    text: "PC-A has IP 192.168.1.10/24 and needs to reach PC-B at 192.168.1.50/24. Which IP address does PC-A ARP for?",
+    options: ["The default gateway IP (e.g. 192.168.1.1), because all traffic goes through the router first", "PC-B's IP address (192.168.1.50) directly, because both devices are on the same local subnet", "The broadcast address 192.168.1.255, because PC-A does not yet know PC-B's specific IP", "The DNS server's IP, because PC-A needs to resolve PC-B's hostname before ARPing"],
+    answer: 1,
+    explanation: "192.168.1.10 AND /24 = 192.168.1.0. 192.168.1.50 AND /24 = 192.168.1.0. Same network! PC-A ARPs for PC-B's IP directly. The gateway is only used for remote (different-network) destinations."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "medium",
+    category: "syllabus",
+    text: "What is the ARP cache, and why does it improve network efficiency?",
+    options: ["A table on the router mapping destination networks to their next-hop IP addresses for routing decisions", "A local table on each host storing recently resolved IP-to-MAC mappings to avoid sending ARP broadcasts repeatedly", "A central server database that stores all MAC-to-IP mappings for the entire organisation's network", "A backup DNS resolver that caches domain-to-IP mappings when the primary DNS server is unreachable"],
+    answer: 1,
+    explanation: "The ARP cache is a local table on each device storing IP-to-MAC mappings learned from recent ARP exchanges. It improves efficiency by allowing the host to build Ethernet frames immediately for known hosts without broadcasting an ARP request every time."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "medium",
+    category: "syllabus",
+    text: "How long do dynamic ARP cache entries typically last on a Windows host before they must be refreshed?",
+    options: ["5 minutes — entries are refreshed every 5 minutes regardless of activity", "Permanently — ARP entries never expire unless the administrator deletes them manually", "Approximately 20 minutes of inactivity — after which the host must send a new ARP request", "24 hours — the ARP cache is cleared once per day during system maintenance"],
+    answer: 2,
+    explanation: "Windows dynamic ARP cache entries have a default timeout of approximately 2 minutes with active use (resets on each use) and a maximum lifetime of around 10–20 minutes. After expiry, the host must send a new ARP broadcast if it needs to communicate with that device again."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "medium",
+    category: "syllabus",
+    text: "What protocol does IPv6 use instead of ARP to resolve Layer 3 addresses to Layer 2 addresses?",
+    options: ["RARP (Reverse Address Resolution Protocol) adapted for 128-bit IPv6 addresses", "DHCPv6 (Dynamic Host Configuration Protocol version 6) extended with MAC resolution", "NDP — Neighbour Discovery Protocol, using ICMPv6 Neighbour Solicitation and Advertisement messages", "DNS with reverse lookup zones configured to map IPv6 addresses to hardware MAC addresses"],
+    answer: 2,
+    explanation: "IPv6 uses NDP (Neighbour Discovery Protocol), which is part of ICMPv6. Neighbour Solicitation messages (multicast, not broadcast) replace ARP requests, and Neighbour Advertisement messages replace ARP replies. NDP also handles router discovery and address autoconfiguration."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "medium",
+    category: "syllabus",
+    text: "In Phase 2, does an ARP broadcast cross a router to reach the web server's network? Why or why not?",
+    options: ["Yes — routers forward ARP broadcasts just like any other broadcast frame to all connected networks", "No — routers operate at Layer 3 and do not forward Layer 2 broadcast frames, so ARP is confined to the local subnet", "Yes — but only if the router has proxy ARP enabled and a route to the destination network exists", "No — ARP broadcasts are blocked by switches but forwarded by routers only to subnets in the same VLAN"],
+    answer: 1,
+    explanation: "Routers do not forward broadcast frames. ARP requests (broadcast Dst MAC = FF:FF:FF:FF:FF:FF) are confined to the local subnet. This is why a host ARPs for the gateway's MAC rather than the final server's MAC — the server's ARP is handled separately on its own subnet."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "medium",
+    category: "syllabus",
+    text: "What is a gratuitous ARP, and why might a host send one during Phase 2 of a new connection?",
+    options: ["A gratuitous ARP is sent by a router to pre-populate all hosts' ARP caches with the router's MAC address", "A gratuitous ARP is a host announcing its own IP-to-MAC mapping (source = target IP) to detect conflicts and update neighbours' caches", "A gratuitous ARP is a forced ARP reply sent when no matching entry exists in the switch's MAC address table", "A gratuitous ARP is an acknowledgement sent by the target host to confirm the ARP reply was received correctly"],
+    answer: 1,
+    explanation: "A gratuitous ARP has the source and target IP both set to the sender's own IP. It is used to: (1) detect IP address conflicts (if anyone replies, there's a duplicate), (2) update neighbours' ARP caches after a MAC change (e.g. NIC replacement or HSRP failover), and (3) announce a new IP assignment."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "hard",
+    category: "syllabus",
+    text: "A host has IP 10.0.0.5/8. The destination IP is 10.200.100.50. Does the host send to the gateway or directly? Explain.",
+    options: ["Via gateway — the /8 mask means only 10.x.x.x addresses within the first octet are considered local, and 10.200.x.x is excluded", "Directly — both IPs AND with /8 give 10.0.0.0, so they are on the same network and no gateway is needed", "Via gateway — the host always uses the gateway for any IP address beyond 10.0.0.255 in the same subnet", "Directly — the host broadcasts to 10.255.255.255 to reach any device within the 10.0.0.0/8 range"],
+    answer: 1,
+    explanation: "10.0.0.5 AND /8 = 10.0.0.0. 10.200.100.50 AND /8 = 10.0.0.0. Both produce the same network address, so they are on the same /8 network. The host ARPs for 10.200.100.50 directly without using the gateway. This is a common source of confusion — /8 is a very large network."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "hard",
+    category: "syllabus",
+    text: "In Phase 2, what specific attack exploits the ARP process to intercept network traffic?",
+    options: ["MAC flooding — filling the switch's CAM table to force it to broadcast all traffic to all ports", "ARP poisoning (ARP spoofing) — sending fake ARP replies to corrupt hosts' caches with the attacker's MAC", "DNS spoofing — redirecting domain name resolutions to malicious IP addresses controlled by the attacker", "DHCP starvation — exhausting the DHCP pool so legitimate hosts cannot obtain an IP address on the network"],
+    answer: 1,
+    explanation: "ARP poisoning sends unsolicited fake ARP replies that associate the attacker's MAC address with a legitimate IP (e.g. the default gateway). Victim hosts update their ARP caches with the fake mapping and then send traffic to the attacker instead — enabling man-in-the-middle or traffic interception attacks."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "hard",
+    category: "syllabus",
+    text: "Why can't PC-Accounting ARP directly for the web server's MAC address (22-22)?",
+    options: ["The web server has a static MAC address that cannot be discovered through dynamic ARP processes", "ARP is broadcast-based and confined to the local subnet — the web server is on a remote network that the ARP broadcast cannot reach", "The web server's IP is in a private address range that ARP is not designed to handle or resolve", "Switches block ARP broadcasts from reaching devices on remote networks by discarding them at Layer 2"],
+    answer: 1,
+    explanation: "ARP broadcasts (FF:FF:FF:FF:FF:FF) are not forwarded by routers. The web server is on a completely different subnet (172.16.1.0/24), separated from PC-Accounting by two routers. The ARP broadcast from PC-Accounting only reaches devices on the 192.168.10.0/24 segment."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "When R1 receives a frame, what is the first check it performs at the Data Link layer?",
+    options: ["It checks the destination IP address to find the correct routing table entry", "It reads the destination MAC address and verifies it matches one of its own interface MACs", "It checks the TTL field to ensure the packet has not expired before processing it", "It verifies the source MAC address to confirm the frame came from a known device"],
+    answer: 1,
+    explanation: "The router first checks the destination MAC address. If it matches one of the router's interface MACs, the frame is accepted and de-encapsulated. If it doesn't match, the frame is discarded (unless promiscuous mode or bridging is enabled)."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "What does 'de-encapsulation' mean at the router in Phase 3?",
+    options: ["Adding a new IP header to the packet before forwarding it to the next network segment", "Stripping the incoming Layer 2 Ethernet frame header and trailer to extract the IP packet inside", "Decrementing the TTL value in the IP header before forwarding the packet to the next hop", "Replacing the source and destination IP addresses with the router's own addresses for NAT"],
+    answer: 1,
+    explanation: "De-encapsulation at the router means stripping the Layer 2 frame header and FCS trailer to extract the Layer 3 IP packet. The router then makes a routing decision based on the IP packet's destination address."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "After de-encapsulation, what does the router consult to decide where to forward the IP packet?",
+    options: ["The ARP cache, which maps IP addresses to the next-hop MAC addresses for routing", "The MAC address table (CAM table), which stores the port associated with each MAC address", "The routing table, which maps destination network prefixes to the appropriate outgoing interface and next-hop IP", "The DNS cache, which resolves the destination hostname to the correct outgoing interface"],
+    answer: 2,
+    explanation: "The router consults its routing table, which contains entries mapping destination network addresses (with prefix lengths) to outgoing interfaces and/or next-hop IP addresses. The router performs a longest-prefix match to find the best route."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "What happens to the TTL field as a packet passes through Router R1?",
+    options: ["The TTL is reset to its default value of 128 by each router in the path", "The TTL is incremented by 1 at each router to track the number of hops the packet has taken", "The TTL is decremented by 1; if it reaches 0 the packet is discarded and an ICMP Time Exceeded message is sent to the source", "The TTL field is not modified by routers — it is only checked by the final destination host"],
+    answer: 2,
+    explanation: "Each router decrements the TTL by 1. This prevents packets from circulating forever in routing loops. When TTL reaches 0, the router discards the packet and sends an ICMP Type 11 (Time Exceeded) message back to the original source to notify it of the drop."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "In the sample scenario, what are the source and destination MAC addresses in the new frame that R1 sends out of its S0/1/0 interface toward R2?",
+    options: ["Src: AA-AA (PC), Dst: 22-22 (Web-Server)", "Src: BB-BB (R1 G0/0/0), Dst: DD-DD (R2 S0/1/0)", "Src: CC-CC (R1 S0/1/0), Dst: DD-DD (R2 S0/1/0)", "Src: CC-CC (R1 S0/1/0), Dst: BB-BB (R1 G0/0/0)"],
+    answer: 2,
+    explanation: "When R1 forwards the packet out of S0/1/0, it creates a new frame: Src MAC = CC-CC (R1's S0/1/0 interface), Dst MAC = DD-DD (R2's S0/1/0 interface — the next hop). The IP packet inside is unchanged."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "medium",
+    category: "syllabus",
+    text: "What ICMP message does a router send when it receives a packet with TTL = 1?",
+    options: ["ICMP Type 3 — Destination Unreachable, sent when the route to the destination does not exist", "ICMP Type 8 — Echo Request, sent to probe the next-hop router's availability before forwarding", "ICMP Type 11 — Time Exceeded, sent to the original source to indicate the packet was discarded", "ICMP Type 5 — Redirect, sent to notify the source host that a better route is available"],
+    answer: 2,
+    explanation: "When a router decrements TTL to 0, it discards the packet and sends an ICMP Type 11 Time Exceeded message back to the original source IP. This is the mechanism used by traceroute to map the hops along a path."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "medium",
+    category: "syllabus",
+    text: "Why does R1 create a completely new Ethernet frame rather than simply updating the MAC addresses in the original frame?",
+    options: ["Updating an existing frame's MAC address fields would corrupt the FCS, causing the next device to discard it", "Different network links may use completely different Layer 2 protocols — the IP packet is the only constant; each link needs its own frame format", "The original frame's EtherType field cannot be modified once it has been set during initial encapsulation", "Routers are physically incapable of modifying any field in an Ethernet frame after it has been received"],
+    answer: 1,
+    explanation: "Different links may use different Layer 2 technologies (Ethernet, PPP, Frame Relay, MPLS). Each technology has its own frame format. The router strips the incoming L2 frame, works with the IP packet, and builds a completely new frame appropriate for the outgoing link technology."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "medium",
+    category: "syllabus",
+    text: "In Phase 3, do the source and destination IP addresses inside the IP packet change when R1 forwards the packet?",
+    options: ["Yes — the source IP changes to R1's outgoing interface IP so the next router knows where to send replies", "No — IP source and destination addresses remain the same end-to-end; only MAC addresses change at each hop", "Yes — both source and destination IPs are updated at each hop to reflect the current router's interfaces", "No — but the source IP changes to the destination IP and vice versa as a routing efficiency measure"],
+    answer: 1,
+    explanation: "The IP source address (192.168.10.10) and destination address (172.16.1.99) do not change at any router hop. They are end-to-end addresses. Only the Layer 2 MAC addresses change at each hop to reflect the current local link's endpoints. (Exception: NAT changes IP addresses, but that's a special case.)"
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "medium",
+    category: "syllabus",
+    text: "What does the router do if the routing table has no entry matching the destination IP and no default route?",
+    options: ["The router forwards the packet to the next-hop with the lowest metric in the routing table as a fallback", "The router broadcasts the packet out of all interfaces hoping one path will lead to the destination", "The router discards the packet and sends an ICMP Type 3 Destination Unreachable message back to the source", "The router holds the packet in a queue for 30 seconds while it attempts to learn the route dynamically"],
+    answer: 2,
+    explanation: "Without a matching route or default route, the router drops the packet and sends ICMP Type 3 Destination Unreachable back to the original source. This notifies the sender that the destination cannot be reached from this router."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "medium",
+    category: "syllabus",
+    text: "In the sample scenario, what routing table entry on R1 would match the destination IP 172.16.1.99 and forward it toward R2?",
+    options: ["A host route: 172.16.1.99/32 → directly connected on G0/0/0", "A network route: 172.16.0.0/16 (or 172.16.1.0/24) → next hop 10.1.1.2 via S0/1/0", "A default route: 0.0.0.0/0 → next hop 192.168.10.1 via G0/0/0 back toward the PC", "A static route: 10.1.1.0/30 → next hop 172.16.1.1 via the server-side interface"],
+    answer: 1,
+    explanation: "R1 would have a route covering the 172.16.0.0/16 (or /24) network pointing to next-hop 10.1.1.2 via S0/1/0. The router performs a longest-prefix match and forwards the packet out of S0/1/0 toward R2."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "medium",
+    category: "syllabus",
+    text: "After R1 creates the new frame for the WAN link, what does it need before it can set the destination MAC (DD-DD) for R2's interface?",
+    options: ["A routing table entry that specifies R2's MAC address alongside the next-hop IP address", "An ARP cache entry (or new ARP request) resolving R2's next-hop IP (10.1.1.2) to its MAC (DD-DD)", "A DNS lookup to resolve R2's hostname to its IP address before ARP can be performed", "A DHCP release and renew on R1's S0/1/0 to obtain the correct MAC address for the WAN link"],
+    answer: 1,
+    explanation: "Before R1 can populate the destination MAC field in the new frame, it needs the MAC address of the next-hop device (R2's S0/1/0 at 10.1.1.2). It looks in its ARP cache; if not found, it ARPs on the outgoing interface to discover DD-DD."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "hard",
+    category: "syllabus",
+    text: "In the sample scenario, trace all MAC address changes from PC-Accounting to Web-Server, listing the Src MAC and Dst MAC at each hop.",
+    options: ["Hop 1: Src=AA-AA, Dst=BB-BB → Hop 2: Src=CC-CC, Dst=DD-DD → Hop 3: Src=11-11, Dst=22-22", "Hop 1: Src=AA-AA, Dst=22-22 → Hop 2: Src=AA-AA, Dst=22-22 → Hop 3: Src=AA-AA, Dst=22-22", "Hop 1: Src=AA-AA, Dst=BB-BB → Hop 2: Src=BB-BB, Dst=22-22 → Hop 3: Src=CC-CC, Dst=22-22", "Hop 1: Src=BB-BB, Dst=AA-AA → Hop 2: Src=DD-DD, Dst=CC-CC → Hop 3: Src=22-22, Dst=11-11"],
+    answer: 0,
+    explanation: "Each hop creates a completely new frame: (1) PC→R1: Src=AA-AA, Dst=BB-BB. (2) R1→R2: Src=CC-CC (R1 S0/1/0), Dst=DD-DD (R2 S0/1/0). (3) R2→Web-Server: Src=11-11 (R2 G0/0/0), Dst=22-22 (Web-Server). The IP addresses (192.168.10.10 → 172.16.1.99) are constant throughout all three hops."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "hard",
+    category: "syllabus",
+    text: "What is the longest-prefix match rule, and how does it affect routing in Phase 3?",
+    options: ["The router always selects the route with the longest AS-PATH attribute regardless of the prefix length", "The router selects the routing table entry with the most specific (longest) matching prefix for the destination IP, ensuring the most accurate forwarding decision", "The router selects the route with the smallest prefix length to ensure the widest coverage for the destination network", "The router uses the longest-prefix match only as a tiebreaker when two routes have the same administrative distance"],
+    answer: 1,
+    explanation: "Longest-prefix match means the router selects the routing table entry whose prefix covers the destination IP AND has the longest (most specific) prefix length. For example, a /24 entry beats a /16 entry for the same destination. This ensures packets are forwarded via the most specific matching route."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "hard",
+    category: "syllabus",
+    text: "If NAT is enabled on R1, how does Phase 3 processing differ from the standard scenario?",
+    options: ["NAT causes R1 to change the destination IP to a private address before forwarding, reversing the normal addressing scheme", "NAT causes R1 to translate the source IP from the private address (192.168.10.10) to R1's public WAN IP before forwarding, hiding the internal host", "NAT causes R1 to translate both source and destination IP addresses simultaneously on every packet it forwards", "NAT has no effect on Phase 3 — it only operates at Layer 2 and modifies MAC addresses rather than IP addresses"],
+    answer: 1,
+    explanation: "With NAT, R1 replaces the private source IP (192.168.10.10) with its own public WAN IP before forwarding the packet. It records the original source IP and port in a NAT table so return traffic can be translated back. This conserves public IP addresses but means the web server sees R1's IP, not the PC's real IP."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "When a frame arrives at the Web-Server's NIC, what is the very first check the NIC performs?",
+    options: ["It checks the source IP address to verify the frame came from an authorised host", "It checks the destination MAC address to see if it matches the NIC's own MAC address", "It checks the TTL field to verify the packet has not expired before accepting it", "It checks the EtherType field to confirm the frame carries an IP packet before processing"],
+    answer: 1,
+    explanation: "The NIC's first action is to read the destination MAC address in the Ethernet frame. If it matches the NIC's own MAC address (or broadcast/multicast addresses the NIC is configured to receive), the frame is accepted. Otherwise it is silently discarded without involving the CPU."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "What happens at the Data Link layer during Phase 4 de-encapsulation at the Web-Server?",
+    options: ["The IP header is added to the incoming data before passing it to the Transport layer above", "The Ethernet header and FCS trailer are stripped, and the IP packet is passed up to the Network layer", "The TCP segment header is examined to determine the correct application port to deliver data to", "The destination MAC address is changed from the server's MAC to the source PC's MAC for the reply"],
+    answer: 1,
+    explanation: "At Layer 2 (Data Link), the NIC verifies the destination MAC, checks the FCS for errors, then strips the Ethernet header and FCS trailer. The remaining IP packet is passed up to Layer 3 for further processing."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "At the Network layer (Layer 3) during Phase 4, what does the Web-Server check?",
+    options: ["The source port number to identify which application sent the request to the server", "The destination IP address to confirm the packet is addressed to this server's IP", "The destination MAC address again to perform a second verification before accepting the packet", "The Ethernet FCS trailer to detect any bit errors introduced during transmission over the LAN"],
+    answer: 1,
+    explanation: "The IP layer reads the destination IP address and confirms it matches the server's own IP (172.16.1.99). It also verifies the TTL is not 0 and checks the header checksum. If everything is valid, the IP header is stripped and the TCP segment is passed to Layer 4."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "What field in the TCP segment tells the Web-Server which application should receive the incoming data?",
+    options: ["The sequence number, which identifies the position of this segment in the data stream", "The destination port number, which identifies the specific listening application or service", "The source IP address, which indicates which client application sent the request", "The TCP flags field, which specifies whether the connection is being established or terminated"],
+    answer: 1,
+    explanation: "The destination port number identifies the application. Port 80 = HTTP web server, port 443 = HTTPS, port 22 = SSH, etc. The OS uses the destination port to deliver the data to the correct listening application or service."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "What is the correct order of de-encapsulation layers at the Web-Server, from lowest to highest?",
+    options: ["Application → Transport → Network → Data Link → Physical", "Physical → Network → Data Link → Transport → Application", "Physical → Data Link → Network → Transport → Application", "Data Link → Physical → Network → Transport → Application"],
+    answer: 2,
+    explanation: "De-encapsulation follows the reverse order of encapsulation, moving up the stack: Physical (bits → frame) → Data Link (strip Ethernet header) → Network (strip IP header) → Transport (strip TCP header) → Application (receive HTTP data)."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "At which layer is a frame immediately discarded if the destination MAC does not match the server's NIC?",
+    options: ["At the Network layer (Layer 3) after the IP header has been read and verified", "At the Transport layer (Layer 4) when no socket is found matching the destination port", "At the Data Link layer (Layer 2) — the NIC discards the frame before the CPU ever processes it", "At the Application layer (Layer 7) after the HTTP server rejects the misaddressed request"],
+    answer: 2,
+    explanation: "If the destination MAC doesn't match the NIC's own MAC (and isn't a broadcast/multicast the NIC accepts), the NIC discards the frame immediately at Layer 2 in hardware. The CPU is never interrupted, making this very efficient."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "After the Web-Server's application receives the HTTP GET request, what does it do next in terms of the network stack?",
+    options: ["It sends a DHCP ACK to confirm the client's IP address is valid before responding", "It generates an HTTP response, which is encapsulated down the TCP/IP stack and sent back to PC-Accounting", "It broadcasts an ARP request to confirm PC-Accounting is still reachable before sending the response", "It terminates the TCP connection with a FIN flag before sending the HTTP response data"],
+    answer: 1,
+    explanation: "The web server processes the HTTP request and generates an HTTP response (e.g. the HTML web page). This response data then undergoes the entire four-phase encapsulation process in reverse — the server is now the source and PC-Accounting is the destination."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "medium",
+    category: "syllabus",
+    text: "What does TCP do when it receives out-of-order segments at the destination?",
+    options: ["TCP immediately discards out-of-order segments and requests the sender to retransmit from the beginning", "TCP uses sequence numbers to buffer and reassemble segments into the correct original order before delivering to the application", "TCP delivers out-of-order segments immediately to the application and relies on the app to reorder them", "TCP cannot handle out-of-order segments — this is why IP fragmentation is used to keep segments in sequence"],
+    answer: 1,
+    explanation: "TCP uses sequence numbers to detect and correct out-of-order delivery. Segments are buffered and reassembled in the correct order before being passed to the application layer. The receiver also sends ACKs to acknowledge receipt and trigger retransmission of any missing segments."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "medium",
+    category: "syllabus",
+    text: "What does TCP send back to PC-Accounting after successfully receiving the data segment in Phase 4?",
+    options: ["An ICMP Echo Reply to confirm the data arrived without errors at the destination", "A TCP ACK (acknowledgement) with an acknowledgement number indicating the next expected byte", "A new ARP request to refresh the ARP cache entry for PC-Accounting after receiving the frame", "An HTTP 200 OK response immediately confirming that the web page will be sent as a reply"],
+    answer: 1,
+    explanation: "TCP sends an ACK (acknowledgement) segment back to the source. The acknowledgement number specifies the next byte sequence number it expects to receive, implicitly confirming all bytes up to that point were received successfully."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "medium",
+    category: "syllabus",
+    text: "What would happen in Phase 4 if the destination port in the incoming TCP segment had no listening application on the server?",
+    options: ["The IP layer would drop the packet and send ICMP Destination Unreachable Host (Type 3, Code 1) to the source", "The TCP layer would respond with a TCP RST (reset) segment telling the client the port is not available", "The NIC would discard the frame because the port mismatch would cause a MAC address verification failure", "The server would silently drop the TCP segment without sending any notification back to the client"],
+    answer: 1,
+    explanation: "If no application is listening on the destination port, the TCP/IP stack sends a TCP RST (Reset) segment back to the source. This immediately terminates the attempted connection and notifies the client that the port is closed or no service is available."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "medium",
+    category: "syllabus",
+    text: "In Phase 4, what does the FCS check at the Data Link layer protect against?",
+    options: ["Unauthorised MAC addresses accessing the network by verifying the source hardware address", "Bit errors introduced during physical transmission — corrupted frames are silently dropped", "IP address spoofing by validating the source and destination IP against a trusted address list", "Port scanning by limiting the number of times the same destination port can be accessed per second"],
+    answer: 1,
+    explanation: "The FCS (Frame Check Sequence) is a CRC value that detects transmission errors. The receiving NIC recalculates the CRC over the received frame and compares it to the FCS field. If they don't match, the frame is silently discarded — bit errors introduced by the physical medium are caught here."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "medium",
+    category: "syllabus",
+    text: "Why is the de-encapsulation process at the server considered the 'reverse' of Phase 1 encapsulation?",
+    options: ["Because the server re-adds all the headers that were stripped during transmission to reconstruct the original data", "Because each layer removes its own header in the opposite order to how they were added at the source, unwrapping the data progressively from Physical to Application", "Because the server sends the exact same frames back to the source in the opposite direction without any modification", "Because de-encapsulation reverses the IP and MAC addresses so the server becomes the new source device"],
+    answer: 1,
+    explanation: "Encapsulation added headers layer by layer going down the stack (Application → Physical). De-encapsulation removes them layer by layer going up the stack (Physical → Application). Each layer at the destination processes exactly the header its counterpart added at the source."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "hard",
+    category: "syllabus",
+    text: "In Phase 4, what identifies the specific TCP connection the incoming segment belongs to, given that the server may handle thousands of concurrent clients?",
+    options: ["The source IP address alone uniquely identifies each client connection to the server's listening port", "The four-tuple of (source IP, source port, destination IP, destination port) uniquely identifies each TCP connection", "The TCP sequence number alone is globally unique and identifies each individual connection on the server", "The Ethernet source MAC address identifies each unique client connection at the socket layer"],
+    answer: 1,
+    explanation: "A TCP connection is uniquely identified by the four-tuple: (source IP, source port, destination IP, destination port). This allows the server to distinguish thousands of simultaneous connections from different clients, even to the same destination port. The OS uses this tuple to route incoming segments to the correct socket."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "hard",
+    category: "syllabus",
+    text: "At which precise moment in Phase 4 does the server's CPU first become involved in processing the incoming data?",
+    options: ["Immediately when the first bit of the preamble arrives at the NIC — the CPU handles all incoming data", "After the NIC hardware has validated the destination MAC and FCS, and raised an interrupt — the CPU then handles the IP and TCP processing", "After all four phases of de-encapsulation are complete and the HTTP data is fully assembled by the NIC", "Only after the server application explicitly polls the NIC for new data at the application layer"],
+    answer: 1,
+    explanation: "Modern NICs perform Layer 1 (bit reception) and Layer 2 (MAC/FCS checks) in hardware without CPU involvement. Only after the NIC accepts the frame (valid MAC and FCS) does it raise a hardware interrupt to involve the CPU for Layer 3 and above processing. This is a key performance optimisation."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "hard",
+    category: "syllabus",
+    text: "If the Web-Server is running TLS (HTTPS on port 443) instead of plain HTTP, how does Phase 4 de-encapsulation differ?",
+    options: ["TLS changes the de-encapsulation order — the Transport layer is processed before the Network layer for encrypted traffic", "The Physical through Transport de-encapsulation is identical; the Application layer additionally performs TLS decryption before the HTTP request is readable", "TLS replaces TCP entirely, so the Transport layer de-encapsulation step is skipped for HTTPS connections", "TLS changes the EtherType field to 0x8868 (HTTPS), requiring a different frame processing path at the Data Link layer"],
+    answer: 1,
+    explanation: "The Physical, Data Link, Network, and Transport layer de-encapsulation is exactly the same for HTTPS. The only difference is that after TCP delivers the data to the application layer, TLS decrypts the payload before the HTTP server can read the plain-text HTTP request. The network stack layers are unaffected by TLS."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "Which address stays the same throughout the entire four-phase journey from PC-Accounting to Web-Server?",
+    options: ["The source and destination MAC addresses, which are preserved end-to-end for reliable delivery", "The source IP address and destination IP address, which identify the endpoints of the communication end-to-end", "The EtherType value in each Ethernet frame, which remains 0x0800 at every hop in the path", "The destination port number and the Ethernet preamble, which are preserved intact across all hops"],
+    answer: 1,
+    explanation: "The source IP (192.168.10.10) and destination IP (172.16.1.99) are set once during Phase 1 and remain unchanged at every router hop. They are end-to-end identifiers. MAC addresses, by contrast, are local-link identifiers that change at every hop."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "easy",
+    category: "syllabus",
+    text: "Which address changes at every router hop during the four-phase packet journey?",
+    options: ["Source and destination IP addresses — updated at each router to reflect current network segment IPs", "Source and destination MAC addresses — replaced with new values for each individual link segment", "Destination port number — incremented at each hop to prevent port number conflicts between routers", "IP protocol field — updated at each router to indicate the remaining number of hops to the destination"],
+    answer: 1,
+    explanation: "MAC addresses are local-link addresses that only have meaning on a single network segment. At every router hop, the router strips the old frame (discarding old MACs) and creates a new frame with new source MAC (router's outgoing interface) and new destination MAC (next-hop device) appropriate for that link."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "medium",
+    category: "syllabus",
+    text: "In the sample scenario, how many distinct Ethernet frames are created during the complete packet journey from PC-Accounting to Web-Server?",
+    options: ["One — the same original frame is forwarded at each hop with updated MAC addresses", "Two — one for each router in the path (R1 and R2) between source and destination", "Three — one for each network segment: PC-to-R1, R1-to-R2, and R2-to-Web-Server", "Four — one per device including PC-Accounting, R1, R2, and Web-Server"],
+    answer: 2,
+    explanation: "Three separate Ethernet frames are created: (1) PC-Accounting builds the first frame (Src=AA-AA, Dst=BB-BB). (2) R1 creates a new frame for the WAN segment (Src=CC-CC, Dst=DD-DD). (3) R2 creates a new frame for the server LAN (Src=11-11, Dst=22-22). Each frame is a fresh construction, not a modification of the previous."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "medium",
+    category: "syllabus",
+    text: "At which phase in the journey does the TTL field first get decremented?",
+    options: ["Phase 1 — the source PC sets TTL to 0 initially and the router increments it on receipt", "Phase 2 — the switch decrements TTL when it looks up the destination in its MAC address table", "Phase 3 — at R1 when the router de-encapsulates the packet and reads the routing table before forwarding", "Phase 4 — the destination web server decrements TTL as the final processing step at the Network layer"],
+    answer: 2,
+    explanation: "The TTL is set by the source PC during Phase 1 (typically to 128 or 64). It is first decremented in Phase 3 when R1 receives the packet, consults the routing table, and processes the IP header before forwarding. Each subsequent router also decrements TTL once."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "medium",
+    category: "syllabus",
+    text: "What is the role of the switch in the sample scenario's packet journey, and at which phase does it operate?",
+    options: ["The switch routes the packet between different IP networks based on the destination IP address in Phase 3", "The switch operates in Phase 2 — it reads the destination MAC from the frame and forwards it to the correct port without modifying any addresses", "The switch generates ARP replies in Phase 2 to help PC-Accounting discover the gateway's MAC address", "The switch decapsulates the frame in Phase 3 to inspect the IP header before forwarding to the router"],
+    answer: 1,
+    explanation: "The switch operates at Layer 2 and simply forwards Ethernet frames based on the destination MAC address. It does not modify any addresses or headers. In Phase 2, after PC-Accounting has completed ARP and built the frame, the switch forwards it to R1's port using its MAC address table."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "hard",
+    category: "syllabus",
+    text: "What would happen in all four phases if PC-Accounting had the wrong default gateway IP configured?",
+    options: ["Only Phase 3 would fail — the router would receive the frame but drop it due to the incorrect gateway entry", "Phase 2 would fail — the host would ARP for a wrong IP (a non-existent or wrong device), never get the router's correct MAC, and the frame would never reach R1", "The packet would still reach the web server because routers correct misconfigured gateway addresses automatically", "Only Phase 4 would fail — the web server would reject the frame due to the incorrect source gateway address"],
+    answer: 1,
+    explanation: "With a wrong default gateway IP, Phase 2 would fail. The host would ARP for the wrong IP. If that device doesn't exist, the ARP times out and no frame is sent. If a different device responds, frames go to the wrong device. The packet never reaches R1, and all subsequent phases never occur."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "hard",
+    category: "syllabus",
+    text: "Comparing Phase 1 and Phase 4: what is the key conceptual symmetry between encapsulation at the source and de-encapsulation at the destination?",
+    options: ["They are identical processes — both add and remove the same headers in the same order simultaneously", "Phase 1 adds headers from Application down to Physical; Phase 4 removes them from Physical up to Application — each layer's counterpart at the destination processes exactly what its peer added at the source", "Phase 1 operates only on IP packets while Phase 4 operates only on Ethernet frames — they process different PDUs", "Phase 1 uses TCP headers while Phase 4 uses UDP headers — each direction of a connection uses a different transport protocol"],
+    answer: 1,
+    explanation: "The TCP/IP stack implements peer-to-peer communication between layers: the Transport layer at the source communicates logically with the Transport layer at the destination. Each layer adds information during encapsulation that its peer at the destination reads during de-encapsulation. This layered symmetry is a fundamental principle of the OSI and TCP/IP models."
+  },
+  {
+    topic: "Assignment 1 — Journey of a Packet", difficulty: "hard",
+    category: "syllabus",
+    text: "In a 'what if' scenario: the destination IP is changed to 192.168.10.20 (same subnet as PC-Accounting). How do all four phases change?",
+    options: ["Only Phase 3 changes — the routing table entries on R1 and R2 are updated to reflect the local destination", "Phase 2 changes entirely — no default gateway is used; PC ARPs for 192.168.10.20 directly. Phases 3 and 4 are unchanged. Phase 1 is unchanged.", "Phase 2 changes — PC ARPs for 192.168.10.20 directly instead of the gateway. Phase 3 is skipped entirely (no router involved). Phases 1 and 4 remain the same.", "All four phases change because a local destination requires a completely different encapsulation and routing strategy"],
+    answer: 2,
+    explanation: "Phase 1 (encapsulation) is identical. Phase 2 changes: the subnet check shows same network, so the PC ARPs for 192.168.10.20 directly, getting its MAC instead of the gateway's MAC. Phase 3 is completely skipped — there is no router hop needed. Phase 4 is the same de-encapsulation process at the destination. This is the most common 'what if' question in the assignment."
+  },
 
 ];
 
@@ -5373,7 +6027,8 @@ function getFilteredPool(topic, diff, cat) {
       || (topic === "topic4" && q.topic.includes("Topic 4"))
       || (topic === "topic5" && q.topic.includes("Topic 5"))
       || (topic === "topic6" && q.topic.includes("Topic 6"))
-      || (topic === "topic7" && q.topic.includes("Topic 7"));
+      || (topic === "topic7" && q.topic.includes("Topic 7"))
+      || (topic === "assign1" && q.topic.includes("Assignment 1"));
 
     // Cumulative: easy = easy only, medium = easy+medium, hard = all
     const diffMatch = diff === "hard"
@@ -5457,7 +6112,7 @@ function switchTab(tab) {
 }
 
 function updateBadges() {
-  const topicLabels = { all: "All Topics", topic1: "Topic 1", topic2: "Topic 2", topic3: "Topic 3", topic4: "Topic 4", topic5: "Topic 5", topic6: "Topic 6", topic7: "Topic 7" };
+  const topicLabels = { all: "All Topics", topic1: "Topic 1", topic2: "Topic 2", topic3: "Topic 3", topic4: "Topic 4", topic5: "Topic 5", topic6: "Topic 6", topic7: "Topic 7", assign1: "Assignment 1" };
   const diffClass   = { easy: "badge-easy", medium: "badge-medium", hard: "badge-hard" };
   const catLabels   = { all: "All Questions", syllabus: "School Syllabus", general: "General" };
   const catClass    = { all: "", syllabus: "badge-syllabus", general: "badge-general" };
