@@ -188,6 +188,195 @@
     body.dark .ov-box.correct { background: #052e16; color: #86efac; }
     body.dark .ov-box.wrong   { background: #2d0a0a; color: #fca5a5; }
 
+    /* ── TAB BAR ───────────────────────────────────────────────────────────── */
+    .tab-bar {
+      display: flex;
+      gap: 0.25rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 0;
+    }
+    .tab-btn {
+      padding: 0.55rem 1.25rem;
+      border: none;
+      background: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #718096;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      border-radius: 4px 4px 0 0;
+      transition: color 0.18s, border-color 0.18s, background 0.18s;
+    }
+    .tab-btn:hover { color: #3182ce; background: #ebf8ff; }
+    .tab-btn.active { color: #3182ce; border-bottom-color: #3182ce; background: none; }
+    body.dark .tab-bar { border-bottom-color: #334155; }
+    body.dark .tab-btn { color: #64748b; }
+    body.dark .tab-btn:hover { color: #60a5fa; background: #1e3a5f; }
+    body.dark .tab-btn.active { color: #60a5fa; border-bottom-color: #3b82f6; }
+
+    /* ── SUMMARY SCREEN ────────────────────────────────────────────────────── */
+    #summary-screen { display: none; }
+
+    .summary-intro {
+      font-size: 0.875rem;
+      color: #718096;
+      margin-bottom: 1.25rem;
+      text-align: center;
+    }
+
+    .topic-details {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      transition: box-shadow 0.18s;
+    }
+    .topic-details[open] { box-shadow: 0 3px 12px rgba(0,0,0,0.10); }
+    body.dark .topic-details {
+      background: #1e293b;
+      border-color: #334155;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.3);
+    }
+
+    .topic-summary-hdr {
+      list-style: none;
+      padding: 0.85rem 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #2d3748;
+      user-select: none;
+      transition: background 0.15s;
+    }
+    .topic-summary-hdr::-webkit-details-marker { display: none; }
+    .topic-summary-hdr::marker { display: none; }
+    .topic-summary-hdr:hover { background: #f7fafc; }
+    body.dark .topic-summary-hdr { color: #e2e8f0; }
+    body.dark .topic-summary-hdr:hover { background: #263247; }
+
+    .topic-chevron {
+      margin-left: auto;
+      font-size: 0.75rem;
+      color: #a0aec0;
+      transition: transform 0.2s;
+    }
+    .topic-details[open] .topic-chevron { transform: rotate(90deg); }
+
+    .topic-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: #ebf8ff;
+      color: #2b6cb0;
+      white-space: nowrap;
+    }
+    body.dark .topic-badge { background: #1e3a5f; color: #93c5fd; }
+
+    .topic-body {
+      padding: 0 1.25rem 1.25rem;
+      font-size: 0.875rem;
+      line-height: 1.65;
+      color: #2d3748;
+    }
+    body.dark .topic-body { color: #cbd5e0; }
+
+    .topic-body h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #2b6cb0;
+      margin: 1.25rem 0 0.5rem;
+      padding-bottom: 0.25rem;
+      border-bottom: 1px solid #bee3f8;
+    }
+    body.dark .topic-body h2 { color: #60a5fa; border-bottom-color: #1e3a5f; }
+    .topic-body h2:first-child { margin-top: 0.5rem; }
+
+    .topic-body h3 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #4a5568;
+      margin: 0.9rem 0 0.35rem;
+    }
+    body.dark .topic-body h3 { color: #94a3b8; }
+
+    .topic-body p { margin: 0.4rem 0 0.6rem; }
+
+    .topic-body ul, .topic-body ol {
+      padding-left: 1.4rem;
+      margin: 0.3rem 0 0.6rem;
+    }
+    .topic-body li { margin-bottom: 0.25rem; }
+
+    .topic-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.6rem 0 0.9rem;
+      font-size: 0.82rem;
+    }
+    .topic-body th {
+      background: #ebf8ff;
+      color: #2b6cb0;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.4rem 0.65rem;
+      border: 1px solid #bee3f8;
+    }
+    body.dark .topic-body th { background: #1e3a5f; color: #93c5fd; border-color: #2d4a7a; }
+    .topic-body td {
+      padding: 0.35rem 0.65rem;
+      border: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    body.dark .topic-body td { border-color: #334155; }
+    .topic-body tr:nth-child(even) td { background: #f7fafc; }
+    body.dark .topic-body tr:nth-child(even) td { background: #263247; }
+
+    .topic-body code {
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 0.8rem;
+      background: #edf2f7;
+      color: #c53030;
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+    }
+    body.dark .topic-body code { background: #334155; color: #f87171; }
+
+    .topic-body pre {
+      background: #1a202c;
+      color: #e2e8f0;
+      padding: 0.75rem 1rem;
+      border-radius: 7px;
+      overflow-x: auto;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      margin: 0.5rem 0 0.75rem;
+      font-family: "SFMono-Regular", Consolas, monospace;
+    }
+    body.dark .topic-body pre { background: #0f172a; border: 1px solid #334155; }
+
+    .topic-body .callout {
+      background: #ebf8ff;
+      border-left: 3px solid #3182ce;
+      border-radius: 0 6px 6px 0;
+      padding: 0.6rem 0.9rem;
+      margin: 0.6rem 0;
+      font-size: 0.83rem;
+      color: #2c5282;
+    }
+    body.dark .topic-body .callout { background: #1e3a5f; color: #bfdbfe; border-color: #3b82f6; }
+
+    .topic-body strong { color: #2d3748; }
+    body.dark .topic-body strong { color: #f1f5f9; }
+
     /* ── FIXED NAV BUTTONS ─────────────────────────────────────────────────── */
     .fixed-nav {
       position: fixed;
@@ -605,6 +794,12 @@
     </div>
   </header>
 
+  <!-- Tab bar -->
+  <div class="tab-bar" id="tab-bar">
+    <button class="tab-btn active" id="tab-quiz"    onclick="switchTab('quiz')">&#127979; Quiz</button>
+    <button class="tab-btn"        id="tab-summary" onclick="switchTab('summary')">&#128214; Notes</button>
+  </div>
+
   <!-- ════════════════════════════════════════════════════════════════════════
        START SCREEN
   ════════════════════════════════════════════════════════════════════════════ -->
@@ -717,6 +912,490 @@
       <button class="btn btn-secondary" onclick="goHome()">&#8592; Change Settings</button>
     </div>
   </div>
+
+  <!-- ════════════════════════════════════════════════════════════════════════
+       SUMMARY / NOTES SCREEN
+  ════════════════════════════════════════════════════════════════════════════ -->
+  <div id="summary-screen">
+    <p class="summary-intro">Click a topic to expand its study notes.</p>
+
+    <!-- ── TOPIC 1 ── -->
+    <details class="topic-details">
+      <summary class="topic-summary-hdr">
+        <span class="topic-badge">Topic 1</span>
+        Introduction to Networking
+        <span class="topic-chevron">&#9654;</span>
+      </summary>
+      <div class="topic-body">
+        <h2>1. Bits &amp; Bytes</h2>
+        <p>Everything a computer does comes down to <strong>binary digits</strong>: <code>0</code> and <code>1</code>. These are called <strong>bits</strong>.</p>
+        <p>A <strong>byte</strong> = 8 bits. Each character you type is stored as one byte (ASCII).</p>
+        <table><tr><th>Character</th><th>Binary (8 bits)</th></tr>
+          <tr><td>A</td><td>01000001</td></tr>
+          <tr><td>9</td><td>00111001</td></tr>
+          <tr><td>#</td><td>00100011</td></tr>
+        </table>
+
+        <h2>2. How Data Travels</h2>
+        <table><tr><th>Signal Type</th><th>Medium</th><th>How it works</th></tr>
+          <tr><td>Electrical</td><td>Copper wire</td><td>Bits as electrical pulses</td></tr>
+          <tr><td>Optical</td><td>Fiber-optic</td><td>Bits as light pulses</td></tr>
+          <tr><td>Wireless</td><td>Air</td><td>Bits as radio/microwave waves</td></tr>
+        </table>
+
+        <h2>3. Bandwidth vs. Throughput</h2>
+        <table><tr><th>Term</th><th>Meaning</th><th>Analogy</th></tr>
+          <tr><td><strong>Bandwidth</strong></td><td>Maximum capacity (theoretical)</td><td>Highway width (number of lanes)</td></tr>
+          <tr><td><strong>Throughput</strong></td><td>Actual speed (real-world)</td><td>Cars actually moving right now</td></tr>
+        </table>
+        <p>Throughput is lower than bandwidth due to latency, congestion, and the <strong>slowest-link rule</strong> — total throughput is capped by the slowest segment in the path.</p>
+        <p><strong>Units:</strong> Kbps (10³) → Mbps (10⁶) → Gbps (10⁹) → Tbps (10¹²)</p>
+
+        <h2>4. Network Components</h2>
+        <ul>
+          <li><strong>End devices</strong> — PCs, phones, printers, servers (start/end of data)</li>
+          <li><strong>Intermediary devices</strong> — switches, routers, APs, firewalls (manage data flow)</li>
+          <li><strong>Network media</strong> — copper (electrical), fiber (light), wireless (radio waves)</li>
+        </ul>
+
+        <h2>5. Network Types</h2>
+        <table><tr><th>Type</th><th>Scope</th><th>Example</th></tr>
+          <tr><td>Home Network</td><td>A few devices</td><td>Home Wi-Fi</td></tr>
+          <tr><td>SOHO</td><td>Small office/home office</td><td>Working from home</td></tr>
+          <tr><td>LAN</td><td>Single building</td><td>School lab</td></tr>
+          <tr><td>WAN</td><td>Multiple cities/countries</td><td>Corporate offices</td></tr>
+          <tr><td>Internet</td><td>Worldwide</td><td>The internet</td></tr>
+        </table>
+        <p>The internet is maintained by standards bodies: <strong>IETF</strong>, <strong>ICANN</strong>, <strong>IAB</strong>. No single person/company owns it.</p>
+
+        <h2>6. The Four Pillars of a Reliable Network</h2>
+        <ul>
+          <li><strong>Fault Tolerance</strong> — keeps working when something breaks; uses packet switching so data can reroute around failures</li>
+          <li><strong>Scalability</strong> — can grow without slowing down everyone else</li>
+          <li><strong>Quality of Service (QoS)</strong> — prioritises critical traffic (voice, video) over less urgent traffic</li>
+          <li><strong>Security (CIA)</strong> — Confidentiality, Integrity, Availability</li>
+        </ul>
+        <div class="callout"><strong>Packet switching vs. circuit switching:</strong> Packet switching breaks data into packets that can take different routes — no single point of failure. Circuit switching creates one dedicated path — if it breaks, the connection drops.</div>
+      </div>
+    </details>
+
+    <!-- ── TOPIC 2 ── -->
+    <details class="topic-details">
+      <summary class="topic-summary-hdr">
+        <span class="topic-badge">Topic 2</span>
+        Communication &amp; Protocols
+        <span class="topic-chevron">&#9654;</span>
+      </summary>
+      <div class="topic-body">
+        <h2>1. Why Protocols Exist</h2>
+        <p><strong>Protocols</strong> are agreed-upon rules that let devices communicate reliably regardless of manufacturer. Before communicating, devices must agree on: the method, the format, and whether to confirm receipt.</p>
+        <p>Every protocol defines: <strong>Message Encoding · Formatting &amp; Encapsulation · Size · Timing · Delivery Options</strong></p>
+
+        <h2>2. Message Delivery Options</h2>
+        <table><tr><th>Mode</th><th>Meaning</th><th>Example</th></tr>
+          <tr><td>Unicast</td><td>One sender → one receiver</td><td>Email to one person</td></tr>
+          <tr><td>Multicast</td><td>One sender → specific group</td><td>Streaming to subscribers</td></tr>
+          <tr><td>Broadcast</td><td>One sender → all devices (IPv4 only)</td><td>ARP request</td></tr>
+        </table>
+        <div class="callout">IPv6 does <strong>not</strong> use broadcast — it uses <strong>Anycast</strong> (nearest device in a group) and multicast instead.</div>
+
+        <h2>3. TCP/IP Model (4 Layers)</h2>
+        <table><tr><th>Layer</th><th>Name</th><th>What it does</th></tr>
+          <tr><td>4</td><td>Application</td><td>Talks to the app; formats data for display</td></tr>
+          <tr><td>3</td><td>Transport</td><td>Segments data; ensures reliable delivery (TCP/UDP)</td></tr>
+          <tr><td>2</td><td>Internet</td><td>Routes data using IP addresses</td></tr>
+          <tr><td>1</td><td>Network Access</td><td>Controls hardware — cables, Wi-Fi, switches</td></tr>
+        </table>
+        <div class="callout">Memory trick: <strong>A</strong>ll <strong>T</strong>raffic <strong>I</strong>s <strong>N</strong>etworked</div>
+
+        <h2>4. OSI Model (7 Layers)</h2>
+        <table><tr><th>Layer</th><th>Name</th><th>What it does</th></tr>
+          <tr><td>7</td><td>Application</td><td>Interface between network and app (HTTP, DNS, FTP)</td></tr>
+          <tr><td>6</td><td>Presentation</td><td>Translate, encrypt, compress data</td></tr>
+          <tr><td>5</td><td>Session</td><td>Open, manage, close sessions</td></tr>
+          <tr><td>4</td><td>Transport</td><td>Segment data; TCP/UDP live here</td></tr>
+          <tr><td>3</td><td>Network</td><td>Route packets using IP addresses</td></tr>
+          <tr><td>2</td><td>Data Link</td><td>Local delivery using MAC addresses</td></tr>
+          <tr><td>1</td><td>Physical</td><td>Cables, signals, electrical pulses</td></tr>
+        </table>
+        <div class="callout">Memory trick (top→bottom): <strong>A</strong>ll <strong>P</strong>eople <strong>S</strong>eem <strong>T</strong>o <strong>N</strong>eed <strong>D</strong>ata <strong>P</strong>rocessing</div>
+
+        <h2>5. Data Encapsulation &amp; PDUs</h2>
+        <p>As data travels <strong>down</strong> the stack (sending), each layer adds a header:</p>
+        <pre>Data  →  Segment (Transport adds header)
+      →  Packet  (Network/Internet adds header)
+      →  Frame   (Data Link adds header + trailer)
+      →  Bits    (Physical transmits)</pre>
+        <p>Receiving reverses this — each layer strips its header (<strong>de-encapsulation</strong>).</p>
+
+        <h2>6. IP vs. MAC Addresses</h2>
+        <table><tr><th></th><th>IP Address</th><th>MAC Address</th></tr>
+          <tr><td>Layer</td><td>Layer 3 (Network)</td><td>Layer 2 (Data Link)</td></tr>
+          <tr><td>Purpose</td><td>Identifies final destination (global)</td><td>Identifies next hop (local)</td></tr>
+          <tr><td>Scope</td><td>Stays the same end-to-end</td><td>Changes at every router hop</td></tr>
+          <tr><td>Assigned by</td><td>DHCP or manual config</td><td>Burned into NIC by manufacturer</td></tr>
+        </table>
+
+        <h2>7. Default Gateway</h2>
+        <p>When a device needs to reach a <strong>different network</strong>, it sends traffic to its <strong>default gateway</strong> (the router's local IP). The router then routes it toward the destination.</p>
+        <pre>Same network:     PC → Switch → Destination (MAC address used)
+Different network: PC → Router (gateway) → Internet → Destination</pre>
+        <div class="callout">The <strong>IP address never changes</strong> hop-to-hop. The <strong>MAC address changes at every router</strong> because it only applies to the current link.</div>
+      </div>
+    </details>
+
+    <!-- ── TOPIC 3 ── -->
+    <details class="topic-details">
+      <summary class="topic-summary-hdr">
+        <span class="topic-badge">Topic 3</span>
+        Physical Layer
+        <span class="topic-chevron">&#9654;</span>
+      </summary>
+      <div class="topic-body">
+        <h2>1. What is the Physical Layer?</h2>
+        <p>Layer 1 — the foundation of networking. Takes a <strong>frame</strong> from Layer 2, converts it into <strong>signals</strong> (electrical, light, or radio), and sends it across the medium. Requires a physical connection via a <strong>NIC (Network Interface Card)</strong>.</p>
+
+        <h2>2. Three Standards Areas</h2>
+        <table><tr><th>Area</th><th>What it covers</th></tr>
+          <tr><td>Physical Components</td><td>NICs, cables, connectors, ports</td></tr>
+          <tr><td>Encoding</td><td>How bits are structured into recognisable patterns before sending</td></tr>
+          <tr><td>Signalling</td><td>How 1s and 0s are physically represented (voltage, light pulse, radio wave)</td></tr>
+        </table>
+        <div class="callout"><strong>Encoding vs. Signalling:</strong> Encoding is the pattern system (like Morse code). Signalling is how you transmit it — sound, light flashes, or flags.</div>
+
+        <h2>3. The Three Media Types</h2>
+        <table><tr><th>Media</th><th>Signal</th><th>Key trait</th></tr>
+          <tr><td>Copper (twisted-pair/coax)</td><td>Electrical</td><td>Cheap, common, short-medium distance</td></tr>
+          <tr><td>Fiber-optic (glass/plastic)</td><td>Light</td><td>Very fast, very long distance, immune to EMI</td></tr>
+          <tr><td>Wireless (air)</td><td>Electromagnetic waves</td><td>No cables, but limited range and vulnerable</td></tr>
+        </table>
+
+        <h2>4. Fiber vs. Copper</h2>
+        <table><tr><th>Feature</th><th>UTP Copper</th><th>Fiber-Optic</th></tr>
+          <tr><td>Bandwidth</td><td>10 Mb/s – 10 Gb/s</td><td>10 Mb/s – 100 Gb/s</td></tr>
+          <tr><td>Max distance</td><td>1 – 100 m</td><td>Up to 100 km</td></tr>
+          <tr><td>EMI immunity</td><td>Low</td><td>Complete</td></tr>
+          <tr><td>Cost</td><td>Lowest</td><td>Highest</td></tr>
+          <tr><td>Install skill</td><td>Easy</td><td>Specialist required</td></tr>
+        </table>
+        <p><strong>Single-mode fiber</strong>: ~9 µm core, laser light, long distance (up to 100 km). <strong>Multimode fiber</strong>: 50–62.5 µm core, LED light, shorter distances (up to ~550 m). Modal dispersion limits multimode distance.</p>
+
+        <h2>5. Wireless Limitations</h2>
+        <ul>
+          <li><strong>Coverage area</strong> — walls, metal, machinery reduce range</li>
+          <li><strong>Interference</strong> — other wireless devices disrupt the signal</li>
+          <li><strong>Security</strong> — anyone in range can potentially intercept</li>
+          <li><strong>Half-duplex shared medium</strong> — only one device transmits at a time; more users = less bandwidth per user</li>
+        </ul>
+
+        <h2>6. Wireless Standards</h2>
+        <table><tr><th>Standard</th><th>IEEE</th><th>Primary Use</th></tr>
+          <tr><td>Wi-Fi</td><td>802.11</td><td>General WLAN (home, office)</td></tr>
+          <tr><td>Bluetooth</td><td>802.15</td><td>Short-range personal devices</td></tr>
+          <tr><td>WiMAX</td><td>802.16</td><td>Broadband wireless</td></tr>
+          <tr><td>Zigbee</td><td>802.15.4</td><td>IoT / low-power devices</td></tr>
+        </table>
+
+        <h2>7. Encoding Schemes</h2>
+        <ul>
+          <li><strong>Manchester</strong> — combines clock and data in each bit transition; self-clocking</li>
+          <li><strong>4B/5B</strong> — maps 4 data bits → 5-bit code word; ensures enough transitions for clock sync (+25% overhead)</li>
+          <li><strong>8B/10B</strong> — maps 8 data bits → 10-bit code word; DC balance and clock recovery (+25% overhead)</li>
+          <li><strong>NRZ</strong> — signal stays high or low for each bit; simple but no guaranteed transitions</li>
+          <li><strong>AMI (bipolar)</strong> — successive 1s alternate +V / −V; 0 = zero voltage; provides DC balance</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- ── TOPIC 4 ── -->
+    <details class="topic-details">
+      <summary class="topic-summary-hdr">
+        <span class="topic-badge">Topic 4</span>
+        Ethernet &amp; MAC Addresses
+        <span class="topic-chevron">&#9654;</span>
+      </summary>
+      <div class="topic-body">
+        <h2>1. Data Link Layer (Layer 2)</h2>
+        <p>Handles communication between <strong>directly connected devices</strong>. Encapsulates Layer 3 packets into <strong>frames</strong>, performs error detection, and controls media access.</p>
+        <table><tr><th>Sublayer</th><th>Full Name</th><th>Role</th></tr>
+          <tr><td>LLC</td><td>Logical Link Control</td><td>Identifies which L3 protocol (IPv4, IPv6) is carried</td></tr>
+          <tr><td>MAC</td><td>Media Access Control</td><td>Frame encapsulation, physical addressing, medium access</td></tr>
+        </table>
+
+        <h2>2. Ethernet Frame Structure</h2>
+        <table><tr><th>Field</th><th>Size</th><th>Purpose</th></tr>
+          <tr><td>Preamble</td><td>8 bytes</td><td>Synchronises receiver clock (not shown in Wireshark)</td></tr>
+          <tr><td>Destination MAC</td><td>6 bytes</td><td>Who to deliver to</td></tr>
+          <tr><td>Source MAC</td><td>6 bytes</td><td>Who sent it (always unicast)</td></tr>
+          <tr><td>EtherType</td><td>2 bytes</td><td>Layer 3 protocol (0x0800=IPv4, 0x0806=ARP, 0x86DD=IPv6)</td></tr>
+          <tr><td>Data (payload)</td><td>46–1500 bytes</td><td>Encapsulated L3 packet; padded if &lt;46 bytes</td></tr>
+          <tr><td>FCS</td><td>4 bytes</td><td>Error detection (CRC)</td></tr>
+        </table>
+        <div class="callout">Min valid Ethernet frame = <strong>64 bytes</strong> (required for CSMA/CD collision detection). Frames under 64 bytes are called <em>runts</em> and are discarded.</div>
+
+        <h2>3. MAC Addresses</h2>
+        <p><strong>48 bits</strong> = 6 bytes = 12 hex digits. Example: <code>F0-1F-AF-50-FD-C8</code></p>
+        <table><tr><th>Portion</th><th>Length</th><th>Identifies</th></tr>
+          <tr><td>OUI</td><td>First 3 bytes</td><td>Manufacturer (assigned by IEEE)</td></tr>
+          <tr><td>Vendor-Assigned</td><td>Last 3 bytes</td><td>Specific NIC</td></tr>
+        </table>
+        <table><tr><th>Type</th><th>Destination MAC</th><th>Who receives</th></tr>
+          <tr><td>Unicast</td><td>Specific device MAC</td><td>One device</td></tr>
+          <tr><td>Broadcast</td><td>FF-FF-FF-FF-FF-FF</td><td>All devices on the LAN</td></tr>
+          <tr><td>Multicast (IPv4)</td><td>01-00-5E-xx-xx-xx</td><td>Specific group</td></tr>
+        </table>
+
+        <h2>4. ARP — Resolving IP → MAC</h2>
+        <ol>
+          <li>Device broadcasts: <em>"Who has IP x.x.x.x?"</em></li>
+          <li>Matching device replies unicast with its MAC</li>
+          <li>Sender caches the result in its <strong>ARP table</strong></li>
+        </ol>
+        <p><strong>IPv6</strong> uses <strong>Neighbour Discovery (ND)</strong> instead of ARP.</p>
+
+        <h2>5. Router Behaviour at Each Hop</h2>
+        <ol>
+          <li>Accept incoming frame</li>
+          <li>De-encapsulate → extract IP packet</li>
+          <li>Re-encapsulate into <strong>new frame</strong> with new source/destination MACs</li>
+          <li>Forward on next interface</li>
+        </ol>
+        <div class="callout">IP address stays the same end-to-end. MAC address changes at every router hop.</div>
+
+        <h2>6. LAN Topologies</h2>
+        <table><tr><th>Topology</th><th>Description</th></tr>
+          <tr><td>Star</td><td>All devices → central switch (most common modern LAN)</td></tr>
+          <tr><td>Extended star</td><td>Multiple switches in a hierarchy</td></tr>
+          <tr><td>Bus</td><td>All devices on a single cable (legacy)</td></tr>
+          <tr><td>Ring</td><td>Devices in a closed loop (legacy Token Ring)</td></tr>
+        </table>
+
+        <h2>7. Half-Duplex vs. Full-Duplex</h2>
+        <table><tr><th>Mode</th><th>Meaning</th><th>Where used</th></tr>
+          <tr><td>Half-duplex</td><td>Send OR receive at a time (not both)</td><td>WLANs, legacy hubs</td></tr>
+          <tr><td>Full-duplex</td><td>Send AND receive simultaneously</td><td>Modern Ethernet switches</td></tr>
+        </table>
+        <p>Modern switches run full-duplex → no CSMA/CD needed → no collisions.</p>
+
+        <h2>8. Wireshark Quick Reference</h2>
+        <table><tr><th>EtherType</th><th>Protocol</th></tr>
+          <tr><td>0x0800</td><td>IPv4</td></tr>
+          <tr><td>0x0806</td><td>ARP</td></tr>
+          <tr><td>0x86DD</td><td>IPv6</td></tr>
+        </table>
+        <p>When pinging a remote host: destination MAC = <strong>your default gateway's MAC</strong> (not the remote host's).</p>
+      </div>
+    </details>
+
+    <!-- ── TOPIC 5 ── -->
+    <details class="topic-details">
+      <summary class="topic-summary-hdr">
+        <span class="topic-badge">Topic 5</span>
+        Ethernet Switching
+        <span class="topic-chevron">&#9654;</span>
+      </summary>
+      <div class="topic-body">
+        <h2>1. Hub vs. Switch</h2>
+        <table><tr><th></th><th>Hub</th><th>Switch</th></tr>
+          <tr><td>Layer</td><td>Layer 1 (Physical)</td><td>Layer 2 (Data Link)</td></tr>
+          <tr><td>Forwarding</td><td>Floods ALL ports (no intelligence)</td><td>Forwards to correct port using MAC table</td></tr>
+          <tr><td>Collision domains</td><td>One shared collision domain</td><td>One per port (eliminates collisions)</td></tr>
+          <tr><td>Duplex</td><td>Half-duplex only</td><td>Full-duplex per port</td></tr>
+        </table>
+        <div class="callout">All ports on a standard switch still share one <strong>broadcast domain</strong>. A router (or VLAN) is required to create separate broadcast domains.</div>
+
+        <h2>2. How a Switch Forwards Frames — The MAC Address Table (CAM Table)</h2>
+        <p>A switch builds its MAC address table dynamically by reading the <strong>source MAC</strong> of every incoming frame:</p>
+        <ol>
+          <li><strong>Learn</strong> — record {source MAC → ingress port} in the MAC table</li>
+          <li><strong>Forward/Filter</strong> — look up destination MAC:
+            <ul>
+              <li>Found → send only to that port (<em>forwarding</em>)</li>
+              <li>Not found → <em>flood</em> out all other ports (<em>unknown unicast flooding</em>)</li>
+            </ul>
+          </li>
+        </ol>
+        <p>MAC entries age out (default ~300 s) if no frames are seen from that device.</p>
+        <div class="callout">A switch floods for: <strong>unknown unicast</strong>, <strong>broadcast</strong> (FF:FF:FF:FF:FF:FF), and <strong>multicast</strong> (unless multicast snooping is enabled).</div>
+
+        <h2>3. Switching Methods</h2>
+        <table><tr><th>Method</th><th>When it forwards</th><th>Trade-off</th></tr>
+          <tr><td>Store-and-forward</td><td>After receiving the entire frame and verifying FCS</td><td>Higher latency; drops corrupt frames</td></tr>
+          <tr><td>Cut-through (fast-forward)</td><td>After reading destination MAC (first 6 bytes)</td><td>Lowest latency; may forward corrupt frames</td></tr>
+          <tr><td>Fragment-free</td><td>After first 64 bytes (past collision window)</td><td>Compromise; filters runts but not all errors</td></tr>
+        </table>
+        <div class="callout">Use <strong>store-and-forward</strong> when reliability matters (detects errors). Use <strong>cut-through</strong> when speed is the top priority.</div>
+
+        <h2>4. Memory Buffering</h2>
+        <table><tr><th>Type</th><th>How it works</th></tr>
+          <tr><td>Port-based</td><td>Fixed buffer per port — a busy port can't use another port's spare capacity</td></tr>
+          <tr><td>Shared memory</td><td>One pool for all ports — allocated dynamically to whichever port needs it</td></tr>
+        </table>
+
+        <h2>5. Duplex &amp; Speed — Auto-Negotiation</h2>
+        <p><strong>Auto-negotiation</strong> lets two connected devices agree on the highest mutually supported speed and duplex setting automatically.</p>
+        <p><strong>Duplex mismatch:</strong> If one side is full-duplex and the other is half-duplex, the half-duplex side interprets simultaneous frames as collisions → <em>late collisions</em> appear in interface counters → drastically reduced throughput.</p>
+
+        <h2>6. Collision Domains &amp; Broadcast Domains</h2>
+        <table><tr><th>Domain type</th><th>Separated by</th><th>Example</th></tr>
+          <tr><td>Collision domain</td><td>Switch port (or router)</td><td>Each switch port = own collision domain</td></tr>
+          <tr><td>Broadcast domain</td><td>Router (or VLAN)</td><td>All switch ports = one broadcast domain by default</td></tr>
+        </table>
+
+        <h2>7. Security Attacks on Switches</h2>
+        <ul>
+          <li><strong>MAC flooding</strong> — attacker fills the CAM table with thousands of fake MACs → switch degrades to hub behaviour → attacker sees all traffic</li>
+          <li><strong>ARP poisoning</strong> — sends fake ARP replies to corrupt hosts' ARP caches → traffic redirected to attacker (man-in-the-middle)</li>
+        </ul>
+        <div class="callout"><strong>Countermeasures:</strong> Port security (limits MACs per port), Dynamic ARP Inspection (DAI), DHCP snooping.</div>
+      </div>
+    </details>
+
+    <!-- ── TOPIC 6 ── -->
+    <details class="topic-details">
+      <summary class="topic-summary-hdr">
+        <span class="topic-badge">Topic 6</span>
+        IPv4
+        <span class="topic-chevron">&#9654;</span>
+      </summary>
+      <div class="topic-body">
+        <h2>1. IPv4 Characteristics</h2>
+        <ul>
+          <li><strong>Connectionless</strong> — no dedicated connection is established before sending; each packet is routed independently</li>
+          <li><strong>Best effort</strong> — no guarantee of delivery; packets can be lost, delayed, or arrive out of order</li>
+          <li><strong>Media independent</strong> — operates over any physical medium (copper, fiber, wireless)</li>
+          <li><strong>Hierarchical</strong> — addresses have a network portion and a host portion, enabling scalable routing</li>
+        </ul>
+
+        <h2>2. IPv4 Address Structure</h2>
+        <p><strong>32 bits</strong> written in <strong>dotted-decimal notation</strong> (four octets): e.g. <code>192.168.1.50</code></p>
+        <table><tr><th>Portion</th><th>Identifies</th><th>Example</th></tr>
+          <tr><td>Network</td><td>Which network</td><td>192.168.1 (the /24 network)</td></tr>
+          <tr><td>Host</td><td>Which device on that network</td><td>.50 (the specific device)</td></tr>
+        </table>
+        <p>The <strong>subnet mask</strong> (or <strong>prefix length</strong>) tells you where the network ends and the host begins.</p>
+        <table><tr><th>Notation</th><th>Example</th><th>Network bits</th></tr>
+          <tr><td>Dotted decimal</td><td>255.255.255.0</td><td>24</td></tr>
+          <tr><td>Prefix (CIDR)</td><td>/24</td><td>24</td></tr>
+        </table>
+
+        <h2>3. Special IPv4 Addresses</h2>
+        <table><tr><th>Address</th><th>Purpose</th></tr>
+          <tr><td>Network address (e.g. 192.168.1.0/24)</td><td>Identifies the network; cannot be assigned to a host</td></tr>
+          <tr><td>Directed broadcast (e.g. 192.168.1.255/24)</td><td>Reaches all hosts on that subnet</td></tr>
+          <tr><td>Limited broadcast (255.255.255.255)</td><td>Reaches all hosts on local network (not forwarded by routers)</td></tr>
+          <tr><td>Loopback (127.0.0.1)</td><td>Tests local TCP/IP stack without sending on network</td></tr>
+          <tr><td>APIPA (169.254.x.x)</td><td>Auto-assigned when DHCP fails</td></tr>
+        </table>
+
+        <h2>4. Private IPv4 Ranges (RFC 1918)</h2>
+        <table><tr><th>Range</th><th>Prefix</th><th>Common use</th></tr>
+          <tr><td>10.0.0.0 – 10.255.255.255</td><td>/8</td><td>Large enterprise</td></tr>
+          <tr><td>172.16.0.0 – 172.31.255.255</td><td>/12</td><td>Medium enterprise</td></tr>
+          <tr><td>192.168.0.0 – 192.168.255.255</td><td>/16</td><td>Home/SOHO</td></tr>
+        </table>
+        <div class="callout">Private addresses are <strong>not routable on the public internet</strong>. NAT translates them to a public IP before leaving the local network.</div>
+
+        <h2>5. NAT (Network Address Translation)</h2>
+        <p>NAT translates private internal IPs to a public IP for internet communication. This <strong>conserves the limited IPv4 public address space</strong> — millions of devices can share one public IP.</p>
+
+        <h2>6. IPv4 Header Fields</h2>
+        <table><tr><th>Field</th><th>Purpose</th></tr>
+          <tr><td>Version</td><td>IP version (4 for IPv4)</td></tr>
+          <tr><td>TTL (Time to Live)</td><td>Decremented by 1 at each router hop; packet discarded at 0 → prevents infinite loops</td></tr>
+          <tr><td>Protocol</td><td>Upper-layer protocol: TCP=6, UDP=17, ICMP=1</td></tr>
+          <tr><td>Source IP</td><td>Sender's IP address</td></tr>
+          <tr><td>Destination IP</td><td>Recipient's IP address</td></tr>
+          <tr><td>Identification + Fragment Offset + MF flag</td><td>Used to reassemble fragmented packets</td></tr>
+          <tr><td>DSCP</td><td>QoS — marks packet priority</td></tr>
+          <tr><td>Header Checksum</td><td>Verifies header integrity</td></tr>
+        </table>
+
+        <h2>7. How a Host Decides: Local or Remote?</h2>
+        <p>A host performs a logical AND of its IP address and subnet mask to get the network address. It does the same for the destination IP. If the results match → <strong>same network</strong> (send directly via ARP). If they differ → <strong>different network</strong> (send to default gateway).</p>
+        <pre>Host IP:  192.168.1.50   AND   255.255.255.0  =  192.168.1.0
+Dest IP:  192.168.1.20   AND   255.255.255.0  =  192.168.1.0  → Same! Send directly.
+Dest IP:  10.0.0.5       AND   255.255.255.0  =  10.0.0.0     → Different! Use gateway.</pre>
+
+        <h2>8. ICMP</h2>
+        <p>ICMP carries error messages and operational info (not data). Common uses:</p>
+        <ul>
+          <li><strong>ping</strong> — ICMP Echo Request / Echo Reply (tests reachability)</li>
+          <li><strong>traceroute</strong> — uses TTL manipulation to map hops</li>
+          <li><strong>ICMP Type 11 Time Exceeded</strong> — sent when TTL reaches 0</li>
+          <li><strong>ICMP Type 3 Destination Unreachable</strong> — sent when a packet can't be delivered</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- ── TOPIC 7 ── -->
+    <details class="topic-details">
+      <summary class="topic-summary-hdr">
+        <span class="topic-badge">Topic 7</span>
+        Gateways &amp; ARP
+        <span class="topic-chevron">&#9654;</span>
+      </summary>
+      <div class="topic-body">
+        <h2>1. Default Gateway</h2>
+        <p>The <strong>default gateway</strong> is the IP address of the router interface on the local subnet. When a host needs to send traffic to a <strong>different network</strong>, it sends the frame to the gateway's MAC address.</p>
+        <div class="callout">The IP destination address always shows the final destination. The MAC destination address shows where the frame goes <em>on this hop</em> — which is the gateway's MAC for remote destinations.</div>
+
+        <h2>2. ARP — Address Resolution Protocol</h2>
+        <p>ARP maps a known <strong>IP address → MAC address</strong> on the local network.</p>
+        <ul>
+          <li>EtherType: <code>0x0806</code></li>
+          <li>ARP operates at the boundary of Layer 2 and Layer 3</li>
+        </ul>
+        <h3>The 3-Step ARP Process</h3>
+        <ol>
+          <li><strong>ARP Request</strong> — broadcast (FF:FF:FF:FF:FF:FF): <em>"Who has IP x.x.x.x?"</em></li>
+          <li><strong>ARP Reply</strong> — unicast from the matching device: <em>"I have that IP; my MAC is xx:xx:xx:xx:xx:xx"</em></li>
+          <li><strong>Cache</strong> — sender stores the IP→MAC mapping in its ARP table</li>
+        </ol>
+        <div class="callout">ARP entries age out (typically 20 min on Windows/Linux). A stale entry sends frames to the wrong MAC — connection fails until the entry expires or is manually cleared.</div>
+
+        <h2>3. Local vs. Remote — Which IP Does a Host ARP For?</h2>
+        <table><tr><th>Destination</th><th>Host ARPs for...</th><th>Frame destination MAC</th></tr>
+          <tr><td>Same subnet</td><td>Destination host's IP directly</td><td>Destination host's MAC</td></tr>
+          <tr><td>Different subnet (remote)</td><td>Default gateway's IP</td><td>Default gateway's MAC</td></tr>
+        </table>
+
+        <h2>4. ARP Commands</h2>
+        <table><tr><th>Command</th><th>Platform</th><th>What it shows</th></tr>
+          <tr><td><code>arp -a</code></td><td>Windows / Linux / macOS</td><td>Current ARP cache (IP → MAC mappings)</td></tr>
+          <tr><td><code>arp -d *</code></td><td>Windows</td><td>Clears all dynamic ARP entries</td></tr>
+          <tr><td><code>show ip arp</code></td><td>Cisco IOS</td><td>Router's ARP table (IP, MAC, interface, age)</td></tr>
+        </table>
+
+        <h2>5. What Changes at Each Router Hop</h2>
+        <table><tr><th>Field</th><th>Changes?</th></tr>
+          <tr><td>Source IP / Destination IP</td><td>No — same end-to-end</td></tr>
+          <tr><td>Source MAC</td><td>Yes — becomes the router's outgoing interface MAC</td></tr>
+          <tr><td>Destination MAC</td><td>Yes — becomes the next-hop device's MAC</td></tr>
+          <tr><td>TTL</td><td>Yes — decremented by 1 at each router</td></tr>
+        </table>
+        <p>Routers de-encapsulate and re-encapsulate at every hop because different links may use completely different Layer 2 protocols (Ethernet, PPP, MPLS, etc.).</p>
+
+        <h2>6. Special ARP Types</h2>
+        <table><tr><th>Type</th><th>What it does</th><th>When used</th></tr>
+          <tr><td>Gratuitous ARP</td><td>Host announces its own IP→MAC mapping without being asked (source IP = target IP)</td><td>IP conflict detection; after DHCP; HSRP failover</td></tr>
+          <tr><td>Proxy ARP</td><td>Router replies to ARP requests on behalf of hosts on a different network</td><td>When hosts have no gateway configured</td></tr>
+          <tr><td>RARP (Reverse ARP)</td><td>Maps a known MAC → IP (legacy; replaced by DHCP)</td><td>Diskless workstations</td></tr>
+        </table>
+
+        <h2>7. ARP Security</h2>
+        <table><tr><th>Attack</th><th>How it works</th><th>Countermeasure</th></tr>
+          <tr><td>ARP Poisoning / Spoofing</td><td>Sends fake ARP replies → poisons hosts' ARP caches → traffic redirected through attacker (MITM)</td><td>Dynamic ARP Inspection (DAI)</td></tr>
+          <tr><td>ARP Broadcast Storms</td><td>Excessive ARP traffic floods the network, consuming bandwidth and CPU on every device</td><td>Network segmentation, rate-limiting</td></tr>
+        </table>
+        <div class="callout"><strong>Dynamic ARP Inspection (DAI)</strong> — validates ARP packets against the DHCP snooping binding table. Only ARP replies matching known DHCP-assigned IP–MAC pairs are forwarded. Configured per-VLAN on enterprise switches.</div>
+
+        <h2>8. Router as Boundary Device</h2>
+        <p>The wireless router / default gateway separates the <strong>private internal network</strong> from the <strong>public internet</strong>. It performs NAT, acts as the default gateway, runs DHCP, and provides firewall functions. Broadcasts do not cross the router — each interface is its own broadcast domain.</p>
+      </div>
+    </details>
+
+  </div><!-- /summary-screen -->
 
 </div><!-- /container -->
 
@@ -4394,8 +5073,26 @@ function showScreen(name) {
   document.getElementById("start-screen").style.display  = name === "start" ? "block" : "none";
   document.getElementById("quiz-wrapper").style.display  = name === "quiz"  ? "block" : "none";
   document.getElementById("score-screen").style.display  = name === "score" ? "block" : "none";
+  document.getElementById("summary-screen").style.display = "none";
   document.getElementById("session-badges").style.display = name !== "start" ? "flex" : "none";
   document.getElementById("fixed-nav").style.display     = name === "quiz"  ? "flex"  : "none";
+  // Show tab bar only on start/score (not during active quiz)
+  document.getElementById("tab-bar").style.display = name === "quiz" ? "none" : "flex";
+  // Reset tab to Quiz when returning to start/score
+  if (name !== "summary") {
+    document.getElementById("tab-quiz").classList.add("active");
+    document.getElementById("tab-summary").classList.remove("active");
+  }
+  document.querySelector("header").scrollIntoView({ behavior: "smooth" });
+}
+
+function switchTab(tab) {
+  const isQuiz = tab === "quiz";
+  document.getElementById("start-screen").style.display   = isQuiz ? "block" : "none";
+  document.getElementById("score-screen").style.display   = "none";
+  document.getElementById("summary-screen").style.display = isQuiz ? "none" : "block";
+  document.getElementById("tab-quiz").classList.toggle("active", isQuiz);
+  document.getElementById("tab-summary").classList.toggle("active", !isQuiz);
   document.querySelector("header").scrollIntoView({ behavior: "smooth" });
 }
 
