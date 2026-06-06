@@ -377,6 +377,95 @@
     .topic-body strong { color: #2d3748; }
     body.dark .topic-body strong { color: #f1f5f9; }
 
+    /* ── NOTES SECTION DIVIDER ─────────────────────────────────────────────── */
+    .notes-section-label {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #a0aec0;
+      margin: 1.5rem 0 0.6rem;
+    }
+    .notes-section-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #e2e8f0;
+    }
+    body.dark .notes-section-label { color: #475569; }
+    body.dark .notes-section-label::after { background: #334155; }
+
+    .topic-badge.badge-assignment {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    body.dark .topic-badge.badge-assignment { background: #451a03; color: #fcd34d; }
+
+    /* phase blocks inside assignment notes */
+    .phase-block {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      margin: 0.75rem 0 1rem;
+      overflow: hidden;
+    }
+    body.dark .phase-block { border-color: #334155; }
+
+    .phase-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.55rem 0.85rem;
+      background: #f7fafc;
+      font-weight: 700;
+      font-size: 0.875rem;
+    }
+    body.dark .phase-header { background: #263247; }
+
+    .phase-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.6rem;
+      height: 1.6rem;
+      border-radius: 50%;
+      background: #3182ce;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .phase-body { padding: 0.75rem 0.85rem 0.85rem; }
+
+    .concise-box {
+      background: #f0fdf4;
+      border-left: 3px solid #38a169;
+      border-radius: 0 6px 6px 0;
+      padding: 0.5rem 0.8rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.82rem;
+      color: #276749;
+      font-weight: 500;
+    }
+    body.dark .concise-box { background: #052e16; color: #86efac; border-color: #38a169; }
+
+    .flow-map {
+      background: #1a202c;
+      color: #e2e8f0;
+      padding: 0.75rem 1rem;
+      border-radius: 7px;
+      overflow-x: auto;
+      font-size: 0.75rem;
+      line-height: 1.6;
+      margin: 0.6rem 0 0.25rem;
+      font-family: "SFMono-Regular", Consolas, monospace;
+      white-space: pre;
+    }
+    body.dark .flow-map { background: #0f172a; border: 1px solid #334155; }
+
     /* ── FIXED NAV BUTTONS ─────────────────────────────────────────────────── */
     .fixed-nav {
       position: fixed;
@@ -1392,6 +1481,277 @@ Dest IP:  10.0.0.5       AND   255.255.255.0  =  10.0.0.0     → Different! Use
 
         <h2>8. Router as Boundary Device</h2>
         <p>The wireless router / default gateway separates the <strong>private internal network</strong> from the <strong>public internet</strong>. It performs NAT, acts as the default gateway, runs DHCP, and provides firewall functions. Broadcasts do not cross the router — each interface is its own broadcast domain.</p>
+      </div>
+    </details>
+
+    <!-- ── TESTS & ASSIGNMENTS SECTION ── -->
+    <div class="notes-section-label">Tests &amp; Assignments</div>
+
+    <details class="topic-details">
+      <summary class="topic-summary-hdr">
+        <span class="topic-badge badge-assignment">Assignment 1</span>
+        Technical Interview — The Journey of a Packet
+        <span class="topic-chevron">&#9654;</span>
+      </summary>
+      <div class="topic-body">
+
+        <div class="callout">
+          <strong>Format:</strong> Group technical interview (max 4 students). 25 minutes total — 5 min prep, 8 min walkthrough (2 min/phase), 12 min individual Q&amp;A (3 min/student). Grade is <strong>individual</strong>.<br>
+          <strong>Task:</strong> Given a network topology, walk through the end-to-end journey of a data packet across four phases. Use the diagram — point to interfaces and devices as you speak.
+        </div>
+
+        <h2>Assignment Overview</h2>
+        <p>Your group receives a network scenario (e.g. a PC in one building fetching a web page from a server in another building). Each member owns one phase and must explain it clearly — both the concept and its specific details in that scenario. Expect the tutor to change a variable mid-Q&amp;A (e.g. "what if the destination was local instead?").</p>
+
+        <h3>Sample Scenario Reference — SME Web Portal</h3>
+        <table>
+          <tr><th>Device</th><th>Role</th><th>IP / Mask</th><th>MAC</th></tr>
+          <tr><td>PC-Accounting</td><td>Source host</td><td>192.168.10.10 /24</td><td>AA-AA</td></tr>
+          <tr><td>R1 G0/0/0</td><td>LAN-side gateway</td><td>192.168.10.1 /24</td><td>BB-BB</td></tr>
+          <tr><td>R1 S0/1/0</td><td>WAN interface</td><td>10.1.1.1 /30</td><td>CC-CC</td></tr>
+          <tr><td>R2 S0/1/0</td><td>WAN interface</td><td>10.1.1.2 /30</td><td>DD-DD</td></tr>
+          <tr><td>R2 G0/0/0</td><td>Server-side LAN</td><td>172.16.1.1 /24</td><td>11-11</td></tr>
+          <tr><td>Web-Server</td><td>Destination</td><td>172.16.1.99 /24</td><td>22-22</td></tr>
+        </table>
+
+        <!-- ── PHASE 1 ── -->
+        <div class="phase-block">
+          <div class="phase-header">
+            <span class="phase-num">1</span>
+            Phase 1 — Source Packaging
+          </div>
+          <div class="phase-body">
+            <div class="concise-box">
+              <strong>One-liner:</strong> The application's data is wrapped in headers layer by layer — Transport (port numbers), Network (IP addresses), then Data Link (MAC addresses) — producing a frame ready to put on the wire.
+            </div>
+
+            <h3>Detailed Explanation</h3>
+            <p>When the user's browser sends an HTTP GET request, the data starts at the <strong>Application layer</strong> and travels <em>down</em> the TCP/IP stack. Each layer adds its own header (and in the case of Layer 2, a trailer), a process called <strong>encapsulation</strong>.</p>
+            <ul>
+              <li><strong>Transport layer (Layer 4)</strong> — TCP wraps the HTTP data into a <strong>segment</strong>. It adds: source port (random ephemeral, e.g. 49200), destination port (80 for HTTP), sequence number (tracks order), acknowledgement number, and flags (SYN/ACK/etc.). TCP also establishes the 3-way handshake before data flows.</li>
+              <li><strong>Network layer (Layer 3)</strong> — IP wraps the segment into a <strong>packet</strong>. It adds: source IP (192.168.10.10), destination IP (172.16.1.99), TTL (e.g. 128), and Protocol field (6 = TCP). This addressing is end-to-end and never changes along the path.</li>
+              <li><strong>Data Link layer (Layer 2)</strong> — Ethernet wraps the packet into a <strong>frame</strong>. It adds: destination MAC, source MAC (AA-AA), EtherType (0x0800 for IPv4), and an FCS trailer for error detection. The destination MAC at this stage is <em>not</em> the web server's — it is the default gateway's MAC (determined in Phase 2).</li>
+              <li><strong>Physical layer (Layer 1)</strong> — The frame is converted into <strong>bits</strong> (electrical pulses, light, or radio waves) and transmitted onto the medium.</li>
+            </ul>
+            <p>The resulting PDU names: Data → Segment → Packet → Frame → Bits.</p>
+
+            <div class="flow-map">APPLICATION DATA  (HTTP GET request)
+       │
+       ▼  ── Transport (TCP) ──────────────────────────
+  SEGMENT  [ Src Port: 49200 | Dst Port: 80 | Seq# | Flags ]
+       │        └─ ensures ordered, reliable delivery
+       │
+       ▼  ── Network (IP) ──────────────────────────────
+  PACKET   [ Src IP: 192.168.10.10 | Dst IP: 172.16.1.99 | TTL: 128 | Proto: 6 ]
+       │        └─ end-to-end addressing; unchanged across hops
+       │
+       ▼  ── Data Link (Ethernet) ──────────────────────
+  FRAME    [ Dst MAC: BB-BB | Src MAC: AA-AA | Type: 0x0800 | ... | FCS ]
+       │        └─ local link addressing; changes at every router hop
+       │
+       ▼  ── Physical ────────────────────────────────────
+  BITS  ══════════════════════════════════► onto the wire</div>
+
+            <h3>Key Points for Q&amp;A</h3>
+            <ul>
+              <li>The destination IP is always the final server's IP — it never changes.</li>
+              <li>The destination MAC at this stage is the <em>router's</em> MAC, not the server's.</li>
+              <li>If data is larger than the MTU (1500 bytes), IP will fragment it.</li>
+              <li>TCP vs UDP: TCP is used for HTTP because reliability matters; UDP is used for DNS, streaming.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ── PHASE 2 ── -->
+        <div class="phase-block">
+          <div class="phase-header">
+            <span class="phase-num">2</span>
+            Phase 2 — Local Discovery
+          </div>
+          <div class="phase-body">
+            <div class="concise-box">
+              <strong>One-liner:</strong> The host ANDs its IP with the subnet mask to decide if the destination is local or remote. Since it's remote, it ARPs for the default gateway's MAC address, then builds the Ethernet frame using the gateway's MAC as the destination.
+            </div>
+
+            <h3>Detailed Explanation</h3>
+            <p>Before building the Ethernet frame, the PC must answer one question: <em>is the destination on my network or not?</em> It does this with a logical AND operation:</p>
+            <ul>
+              <li>My IP AND my mask: <code>192.168.10.10 AND /24 = 192.168.10.0</code></li>
+              <li>Dest IP AND my mask: <code>172.16.1.99 AND /24 = 172.16.0.0</code></li>
+              <li>Results differ → <strong>remote network</strong> → must use the default gateway.</li>
+            </ul>
+            <p>Now the PC needs the <strong>gateway's MAC address</strong> (192.168.10.1). It checks its <strong>ARP cache</strong> first. If there's no entry, it sends an <strong>ARP Request</strong>:</p>
+            <ul>
+              <li>ARP Request is a <strong>broadcast</strong> (Dst MAC: FF-FF-FF-FF-FF-FF) — every device on the LAN receives it.</li>
+              <li>R1's G0/0/0 interface recognises its own IP in the request and sends a unicast <strong>ARP Reply</strong> containing its MAC (BB-BB).</li>
+              <li>The PC stores <code>192.168.10.1 → BB-BB</code> in its ARP cache for future use.</li>
+            </ul>
+            <p>The PC can now build the complete Ethernet frame: Src IP/Dst IP are the end-to-end addresses; Src MAC/Dst MAC are the local-link addresses for <em>this hop only</em>.</p>
+
+            <div class="flow-map">PC-Accounting (192.168.10.10 /24)
+       │
+       │  STEP 1 — Subnet check
+       │   My network  : 192.168.10.10 AND 255.255.255.0 = 192.168.10.0
+       │   Dst network : 172.16.1.99   AND 255.255.255.0 = 172.16.1.0
+       │   ✗ Different → destination is REMOTE → use default gateway
+       │
+       │  STEP 2 — ARP for default gateway (192.168.10.1)
+       │
+       │   PC ──[broadcast FF-FF-FF-FF-FF-FF]──► all devices on LAN
+       │          "Who has 192.168.10.1? Tell AA-AA"
+       │
+       │   R1 ──[unicast to AA-AA]──────────────► PC
+       │          "192.168.10.1 is at BB-BB"
+       │
+       │   PC stores ARP cache entry: 192.168.10.1 → BB-BB
+       │
+       │  STEP 3 — Build Ethernet Frame
+       │   ┌──────────────┬──────────────┬──────────────────────────┐
+       │   │  Dst MAC     │  Src MAC     │  IP Packet               │
+       │   │  BB-BB (R1)  │  AA-AA (PC)  │  Src: .10.10 Dst: .1.99  │
+       │   └──────────────┴──────────────┴──────────────────────────┘
+       ▼
+  [Switch] ─────────────────────────────────────► R1 G0/0/0</div>
+
+            <h3>Key Points for Q&amp;A</h3>
+            <ul>
+              <li>If the destination <em>were</em> local (same subnet), the PC would ARP for the destination host's IP directly — not the gateway.</li>
+              <li>ARP cache entries age out (≈20 min Windows). A stale entry sends frames to the wrong device.</li>
+              <li>Only Layer 2 addressing changes hop-to-hop; Layer 3 (IP) stays the same throughout.</li>
+              <li>ARP is an IPv4 protocol; IPv6 uses Neighbour Discovery Protocol (NDP) instead.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ── PHASE 3 ── -->
+        <div class="phase-block">
+          <div class="phase-header">
+            <span class="phase-num">3</span>
+            Phase 3 — The Gateway Transition
+          </div>
+          <div class="phase-body">
+            <div class="concise-box">
+              <strong>One-liner:</strong> The router strips the incoming Ethernet frame (de-encapsulation), reads the destination IP, consults its routing table to find the next hop, decrements TTL, then wraps the IP packet in a brand-new frame with updated MAC addresses for the outgoing link (re-encapsulation).
+            </div>
+
+            <h3>Detailed Explanation</h3>
+            <p>When R1 receives the frame on G0/0/0, it performs a three-step process:</p>
+            <ol>
+              <li><strong>De-encapsulation</strong> — R1 checks the destination MAC (BB-BB) and confirms it matches its own interface. It strips the Layer 2 frame, discarding the old Ethernet header and FCS. It is now holding only the IP packet.</li>
+              <li><strong>Path determination</strong> — R1 reads the destination IP (172.16.1.99) and searches its <strong>routing table</strong>. It finds a matching entry: the 172.16.0.0/16 network is reachable via its S0/1/0 interface with next hop 10.1.1.2. R1 decrements the <strong>TTL</strong> by 1 (e.g. 128 → 127) and recalculates the IP checksum. If TTL reached 0, the packet would be discarded and an ICMP Time Exceeded message sent back.</li>
+              <li><strong>Re-encapsulation</strong> — R1 needs the MAC address of the next hop (10.1.1.2 = R2 S0/1/0). It may ARP for it (or use a known entry). It builds a <strong>new Ethernet frame</strong>: Src MAC = CC-CC (R1's S0/1/0), Dst MAC = DD-DD (R2's S0/1/0). The IP packet inside is unchanged (same Src/Dst IP). The new frame is sent out of S0/1/0.</li>
+            </ol>
+            <p>This de/re-encapsulate cycle happens at <em>every router</em> in the path because different links can use entirely different Layer 2 technologies (Ethernet, PPP, MPLS, Frame Relay), each with its own frame format.</p>
+
+            <div class="flow-map">R1 receives frame on G0/0/0
+       │
+       │  STEP 1 — De-encapsulation
+       │   Check Dst MAC = BB-BB ✓ (that's me)
+       │   Strip Ethernet header + FCS
+       │   Now holding: [ IP Packet | Src:192.168.10.10 → Dst:172.16.1.99 ]
+       │
+       │  STEP 2 — Path Determination
+       │   Read Dst IP = 172.16.1.99
+       │   Routing table lookup:
+       │     172.16.0.0/16  →  next-hop 10.1.1.2  via S0/1/0  ✓
+       │   Decrement TTL: 128 → 127
+       │   Recalculate IP header checksum
+       │
+       │  STEP 3 — Re-encapsulation
+       │   ARP / cache lookup: 10.1.1.2 → MAC DD-DD
+       │   Build NEW Ethernet frame:
+       │   ┌─────────────────┬─────────────────┬──────────────────────────┐
+       │   │  Dst MAC        │  Src MAC        │  IP Packet (unchanged)   │
+       │   │  DD-DD (R2)     │  CC-CC (R1)     │  Src:.10.10 Dst:.1.99    │
+       │   └─────────────────┴─────────────────┴──────────────────────────┘
+       ▼
+  R1 S0/1/0 ────────────────────────────────────► R2 S0/1/0
+
+  (R2 repeats the same process — lookup, decrement TTL,
+   re-encapsulate with Src:11-11, Dst:22-22 for the final LAN hop)</div>
+
+            <h3>Key Points for Q&amp;A</h3>
+            <ul>
+              <li>The IP source/destination addresses are <em>never changed</em> by a router (except with NAT).</li>
+              <li>The MAC addresses are completely replaced at every hop — they only have local significance.</li>
+              <li>If no route matches and there is no default route, the router drops the packet and sends ICMP Destination Unreachable back to the source.</li>
+              <li>TTL prevents packets looping forever. Each router decrements by 1; at 0 the packet is dropped.</li>
+              <li>The routing table can be populated by static routes or dynamic routing protocols (OSPF, EIGRP, RIP).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ── PHASE 4 ── -->
+        <div class="phase-block">
+          <div class="phase-header">
+            <span class="phase-num">4</span>
+            Phase 4 — Arrival &amp; De-encapsulation
+          </div>
+          <div class="phase-body">
+            <div class="concise-box">
+              <strong>One-liner:</strong> The server's NIC accepts the frame (Dst MAC matches), strips each header going up the stack — Ethernet → IP → TCP — and delivers the original HTTP request data to the web server application.
+            </div>
+
+            <h3>Detailed Explanation</h3>
+            <p>R2 has forwarded the final frame onto the 172.16.1.0/24 LAN. The frame now has Dst MAC = 22-22 (Web-Server's NIC). The server processes it bottom-up — the reverse of encapsulation:</p>
+            <ol>
+              <li><strong>Physical layer</strong> — The NIC receives the electrical/optical bits and reconstructs the raw frame.</li>
+              <li><strong>Data Link layer (Layer 2)</strong> — The NIC reads the destination MAC address. It matches <code>22-22</code> (its own MAC). The frame is accepted. The Ethernet header and FCS are stripped. The remaining IP packet is passed up.</li>
+              <li><strong>Network layer (Layer 3)</strong> — IP reads the destination IP address (172.16.1.99) — it matches the server's own IP. The IP header is stripped. The TTL and checksum are verified. The TCP segment is passed up.</li>
+              <li><strong>Transport layer (Layer 4)</strong> — TCP reads the destination port (80). The server has a listening socket on port 80 (HTTP). TCP reassembles any out-of-order segments using sequence numbers, verifies the checksum, and sends an acknowledgement (ACK) back to the source. The payload is passed to the application.</li>
+              <li><strong>Application layer</strong> — The HTTP server process receives the GET request, processes it, and sends back an HTTP response (e.g. the web page HTML) — which begins the entire encapsulation journey in reverse, back to the PC.</li>
+            </ol>
+            <p>If the destination MAC had <em>not</em> matched, the NIC would have silently discarded the frame without involving the CPU at all.</p>
+
+            <div class="flow-map">R2 G0/0/0 ─────────────────────────────► Web-Server NIC
+                                               │
+                                               │  LAYER 1 — Physical
+                                               │  Bits received → reconstruct frame
+                                               │
+                                               │  LAYER 2 — Data Link (Ethernet)
+                                               │  Read Dst MAC = 22-22
+                                               │  ✓ Matches my NIC → Accept
+                                               │  Strip Ethernet header + FCS
+                                               │
+                                               │  LAYER 3 — Network (IP)
+                                               │  Read Dst IP = 172.16.1.99
+                                               │  ✓ Matches my IP → Accept
+                                               │  Verify TTL + checksum
+                                               │  Strip IP header
+                                               │
+                                               │  LAYER 4 — Transport (TCP)
+                                               │  Read Dst Port = 80 (HTTP)
+                                               │  ✓ Active listener on port 80
+                                               │  Reassemble segments (seq #s)
+                                               │  Send ACK back to source
+                                               │  Strip TCP header
+                                               │
+                                               ▼
+                                        APPLICATION LAYER
+                                        HTTP Server receives GET request
+                                        Processes & sends HTTP response ──► back to PC</div>
+
+            <h3>Key Points for Q&amp;A</h3>
+            <ul>
+              <li>If Dst MAC doesn't match, the NIC drops the frame immediately — the CPU never sees it.</li>
+              <li>If Dst IP doesn't match the server's IP, the IP layer drops the packet silently.</li>
+              <li>TCP's three-way handshake (SYN → SYN-ACK → ACK) was completed <em>before</em> this data packet was sent.</li>
+              <li>Port 80 = HTTP (unencrypted). Port 443 = HTTPS (TLS encrypted). The de-encapsulation process is the same; the application layer then handles decryption.</li>
+              <li>The server's HTTP response repeats this entire four-phase journey in reverse — the server becomes the source and the PC becomes the destination.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Marking guide summary -->
+        <h2>Marking Rubric Summary (25 marks total)</h2>
+        <table>
+          <tr><th>Criterion</th><th>Marks</th><th>What they're looking for</th></tr>
+          <tr><td>Conceptual Understanding</td><td>/10</td><td>Deep insight into MAC/IP interaction and router behaviour; no major misconceptions</td></tr>
+          <tr><td>Response to Q&amp;A</td><td>/10</td><td>Confident, precise answers; can adapt if the tutor changes a scenario variable</td></tr>
+          <tr><td>Clarity &amp; Presentation</td><td>/5</td><td>Professional terminology; logical walkthrough using the topology diagram</td></tr>
+        </table>
+        <div class="callout"><strong>Tip:</strong> During Q&amp;A, if the tutor asks "what if the destination IP was local (same subnet)?", the answer changes Phase 2: the PC ARPs for the destination host directly, the gateway is never involved, and the frame goes straight from PC to destination without a router hop.</div>
+
       </div>
     </details>
 
