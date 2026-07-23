@@ -874,7 +874,7 @@
 
   <header>
     <h1>Network Technology Quiz</h1>
-    <p>Topics: Introduction to Networking &bull; Communication &amp; Protocols &bull; Physical Layer &bull; Ethernet &amp; MAC Addresses &bull; Ethernet Switching &bull; IPv4</p>
+    <p>Topics: Introduction to Networking &bull; Communication &amp; Protocols &bull; Physical Layer &bull; Ethernet &amp; MAC Addresses &bull; Ethernet Switching &bull; IPv4 &bull; Gateways &amp; ARP &bull; IPv4 Subnetting (Maths &amp; Implementation) &bull; IPv6 &bull; Application Layer</p>
     <div class="badge-row" id="session-badges" style="display:none">
       <span class="badge badge-set"   id="badge-set"></span>
       <span class="badge badge-topic" id="badge-topic"></span>
@@ -914,6 +914,10 @@
         <button class="sel-btn" data-topic="topic5">Topic 5 — Ethernet Switching</button>
         <button class="sel-btn" data-topic="topic6">Topic 6 — IPv4</button>
         <button class="sel-btn" data-topic="topic7">Topic 7 — Gateways &amp; ARP</button>
+        <button class="sel-btn" data-topic="topic9">Topic 9 — Subnetting (Maths)</button>
+        <button class="sel-btn" data-topic="topic10">Topic 10 — Subnetting (Implementation)</button>
+        <button class="sel-btn" data-topic="topic11">Topic 11 — IPv6</button>
+        <button class="sel-btn" data-topic="topic14">Topic 14 — Application Layer</button>
         <button class="sel-btn" data-topic="assign1">Assignment 1 — Journey of a Packet</button>
       </div>
     </div>
@@ -1482,6 +1486,246 @@ Dest IP:  10.0.0.5       AND   255.255.255.0  =  10.0.0.0     → Different! Use
 
         <h2>8. Router as Boundary Device</h2>
         <p>The wireless router / default gateway separates the <strong>private internal network</strong> from the <strong>public internet</strong>. It performs NAT, acts as the default gateway, runs DHCP, and provides firewall functions. Broadcasts do not cross the router — each interface is its own broadcast domain.</p>
+      </div>
+    </details>
+
+    <!-- ── TOPIC 9 ── -->
+    <details class="topic-details">
+      <summary class="topic-summary-hdr">
+        <span class="topic-badge">Topic 9</span>
+        IPv4 Subnetting (Maths)
+        <span class="topic-chevron">&#9654;</span>
+      </summary>
+      <div class="topic-body">
+        <h2>1. Why Subnet?</h2>
+        <p>Many protocols rely on broadcasts or multicasts (ARP requests, DHCP discovers). A <strong>switch</strong> forwards a broadcast out every port except the one it arrived on; a <strong>router does not propagate broadcasts</strong> — each router interface is the boundary of its own broadcast domain.</p>
+        <p>A large flat network means a large broadcast domain, and excessive broadcast traffic slows every host down. <strong>Subnetting</strong> divides one large network into smaller broadcast domains. Reasons to subnet include:</p>
+        <ul>
+          <li>Reducing overall broadcast traffic and improving performance</li>
+          <li>Applying different security policies between subnets</li>
+          <li>Grouping devices by location, department/function, or device type</li>
+        </ul>
+
+        <h2>2. The Core Subnetting Formulas</h2>
+        <p>Subnetting works by <strong>borrowing bits</strong> from the host portion of an address and giving them to the network portion.</p>
+        <table><tr><th>Quantity</th><th>Formula</th><th>Why</th></tr>
+          <tr><td>Number of subnets created</td><td>2<sup>n</sup> (n = bits borrowed)</td><td>Each borrowed bit doubles the number of possible subnets</td></tr>
+          <tr><td>Usable hosts per subnet</td><td>2<sup>h</sup> − 2 (h = remaining host bits)</td><td>Subtract the network address and the broadcast address — neither can be assigned to a host</td></tr>
+        </table>
+        <div class="callout">The <strong>subnet mask</strong> (or prefix length, e.g. <code>/26</code>) is what tells a host, switch, or router where the network portion ends and the host portion begins.</div>
+
+        <h2>3. Subnetting on an Octet Boundary</h2>
+        <p>The easiest subnetting happens at <code>/8</code>, <code>/16</code>, and <code>/24</code> — the mask lines up exactly with an octet.</p>
+        <table><tr><th>Prefix</th><th>Mask</th><th>Host bits</th><th>Usable hosts</th></tr>
+          <tr><td>/8</td><td>255.0.0.0</td><td>24</td><td>16,777,214</td></tr>
+          <tr><td>/16</td><td>255.255.0.0</td><td>16</td><td>65,534</td></tr>
+          <tr><td>/24</td><td>255.255.255.0</td><td>8</td><td>254</td></tr>
+        </table>
+
+        <h2>4. Subnetting Within an Octet Boundary</h2>
+        <p>Borrowing bits from inside the last octet of a /24 network gives finer-grained control over subnet size:</p>
+        <table><tr><th>Prefix</th><th>Mask</th><th>Bits borrowed</th><th># Subnets</th><th>Usable hosts</th></tr>
+          <tr><td>/25</td><td>255.255.255.128</td><td>1</td><td>2</td><td>126</td></tr>
+          <tr><td>/26</td><td>255.255.255.192</td><td>2</td><td>4</td><td>62</td></tr>
+          <tr><td>/27</td><td>255.255.255.224</td><td>3</td><td>8</td><td>30</td></tr>
+          <tr><td>/28</td><td>255.255.255.240</td><td>4</td><td>16</td><td>14</td></tr>
+          <tr><td>/29</td><td>255.255.255.248</td><td>5</td><td>32</td><td>6</td></tr>
+          <tr><td>/30</td><td>255.255.255.252</td><td>6</td><td>64</td><td>2</td></tr>
+        </table>
+        <div class="callout"><strong>Worked example:</strong> Borrowing exactly 3 bits from a /24 gives a /27. That's 2<sup>3</sup> = 8 subnets, each with 2<sup>5</sup> − 2 = 30 usable hosts.</div>
+
+        <h2>5. Finding the Network Address — The ANDing Process</h2>
+        <p>To find which subnet a host belongs to, perform a bitwise logical <strong>AND</strong> between the host's IP address and its subnet mask.</p>
+        <div class="flow-map">Host:  192.168.10.150     →  10010110  (last octet)
+Mask:  255.255.255.192   →  11000000  (last octet, /26)
+AND:                         10000000  =  128
+
+Network Address = 192.168.10.128 /26
+Block size = 256 − 192 = 64  →  subnets fall on 0, 64, 128, 192
+150 falls in the 128–191 block, so its network address is .128</div>
+        <p>Once you have the network address, the rest of the subnet follows directly: <strong>first usable host</strong> = network address + 1, <strong>broadcast address</strong> = next network address − 1, <strong>last usable host</strong> = broadcast − 1.</p>
+        <table><tr><th></th><th>192.168.10.128 /26</th></tr>
+          <tr><td>Network address</td><td>192.168.10.128</td></tr>
+          <tr><td>First usable host</td><td>192.168.10.129</td></tr>
+          <tr><td>Last usable host</td><td>192.168.10.190</td></tr>
+          <tr><td>Broadcast address</td><td>192.168.10.191</td></tr>
+        </table>
+        <div class="callout">A host address that equals a subnet's broadcast address (e.g. <strong>172.16.5.63</strong> on subnet 172.16.5.0/26) can <strong>never</strong> be assigned to a device — it's reserved to reach every host on that subnet at once.</div>
+
+        <h2>6. Subnetting to Meet a Requirement</h2>
+        <p>To subnet a /16 or /8 into a specific number of subnets, borrow just enough bits so that 2<sup>n</sup> ≥ the number of subnets required.</p>
+        <table><tr><th>Requirement</th><th>Base network</th><th>Bits to borrow</th><th>Resulting prefix</th><th>Subnets created</th></tr>
+          <tr><td>≥ 100 subnets</td><td>172.16.0.0/16</td><td>7 (2<sup>7</sup>=128 ≥ 100)</td><td>/23</td><td>128 (510 hosts each)</td></tr>
+          <tr><td>≥ 1000 subnets</td><td>10.0.0.0/8</td><td>10 (2<sup>10</sup>=1024 ≥ 1000)</td><td>/18</td><td>1024 (16,382 hosts each)</td></tr>
+        </table>
+
+        <h2>7. Private vs. Public Space, and Efficient Design</h2>
+        <p>An enterprise network typically has an <strong>intranet</strong> (internal, private IPv4 addresses) and a <strong>DMZ</strong> (internet-facing servers using public IPv4 addresses). When planning subnets, minimise wasted host addresses by matching each subnet's size to its actual requirement rather than using one fixed mask everywhere.</p>
+        <div class="callout"><strong>Worked example:</strong> Head office is allocated 172.16.0.0/22 (1,022 hosts) by its ISP. It needs 10 subnets, the largest requiring 40 addresses. A /26 mask (62 usable hosts) satisfies the 40-host requirement, and borrowing 4 bits from the /22 provides 16 possible /26 subnets — comfortably covering the 10 required.</div>
+      </div>
+    </details>
+
+    <!-- ── TOPIC 10 ── -->
+    <details class="topic-details">
+      <summary class="topic-summary-hdr">
+        <span class="topic-badge">Topic 10</span>
+        IPv4 Subnetting (Implementation)
+        <span class="topic-chevron">&#9654;</span>
+      </summary>
+      <div class="topic-body">
+        <h2>1. The Problem With Fixed-Length Subnetting (FLSM)</h2>
+        <p>Traditional subnetting applies <strong>one subnet mask to every subnet</strong> in a topology (Fixed Length Subnet Masking). Consider a topology needing 4 LANs (up to 28 hosts each) and 3 point-to-point WAN links (2 hosts each). A single /27 mask (30 usable hosts) supports every segment — but each WAN link then wastes 28 of its 30 addresses.</p>
+        <div class="callout">Applying the same mask everywhere is simple but wasteful whenever subnet size requirements vary a lot — exactly the case with LANs vs. point-to-point WAN links.</div>
+
+        <h2>2. VLSM — Variable Length Subnet Masking</h2>
+        <p><strong>VLSM subnets a subnet.</strong> Instead of one mask for the whole topology, each subnet gets a mask sized to its own host requirement — so a WAN link can use a /30 (2 usable hosts) while a LAN uses a /26 or /25.</p>
+        <table><tr><th></th><th>FLSM</th><th>VLSM</th></tr>
+          <tr><td>Mask per subnet</td><td>Same everywhere</td><td>Sized to each subnet's needs</td></tr>
+          <tr><td>Address efficiency</td><td>Wasteful when needs vary</td><td>Minimises unused addresses</td></tr>
+          <tr><td>Design complexity</td><td>Simple</td><td>Requires careful planning order</td></tr>
+        </table>
+
+        <h2>3. VLSM Design Procedure</h2>
+        <p><strong>Always subnet starting with the largest host requirement first</strong>, then continue subnetting the remaining address space for progressively smaller requirements, down to the smallest (typically the point-to-point WAN links, which need only 2 hosts → a /30).</p>
+        <div class="flow-map">1. List every subnet requirement, largest host count → smallest
+2. Assign the largest requirement the first available block
+3. Subnet what's left over for the next-largest requirement
+4. Repeat until every requirement (down to /30 WAN links) is satisfied</div>
+        <div class="callout"><strong>Worked example:</strong> Given 172.16.10.0/24, requirements in size order — LAN-A needs 100 hosts (/25, 126 hosts), LAN-B needs 50 hosts (/26, 62 hosts), LAN-C needs 25 hosts (/27, 30 hosts), then the WAN link needs 2 hosts (/30). Satisfying the largest block first prevents a small subnet from fragmenting space a larger one still needs.</div>
+
+        <h2>4. IPv4 Network Address Planning</h2>
+        <p>Before assigning any addresses, a designer must determine: how many subnets are needed, how many hosts each subnet requires, which devices belong to each subnet, which portions of the network use private vs. public addressing, and the DHCP pool / VLAN boundaries for each subnet.</p>
+
+        <h2>5. Device Address Assignment</h2>
+        <table><tr><th>Device type</th><th>Addressing approach</th><th>Why</th></tr>
+          <tr><td>End-user clients</td><td>DHCP (or DHCPv6 / SLAAC for IPv6)</td><td>Reduces configuration errors and support burden</td></tr>
+          <tr><td>Servers &amp; peripherals</td><td>Static</td><td>Need a predictable, unchanging address</td></tr>
+          <tr><td>Internet-facing servers</td><td>Static public IPv4 (often via NAT)</td><td>Must be reachable from outside the network</td></tr>
+          <tr><td>Intermediary devices (switches, routers, APs)</td><td>Static</td><td>Needed for management, monitoring, and security</td></tr>
+          <tr><td>Gateway</td><td>Static</td><td>Must be a fixed, known address for every host on the subnet</td></tr>
+        </table>
+        <div class="callout">A consistent, documented addressing pattern per device type makes a network far easier to troubleshoot and scale.</div>
+      </div>
+    </details>
+
+    <!-- ── TOPIC 11 ── -->
+    <details class="topic-details">
+      <summary class="topic-summary-hdr">
+        <span class="topic-badge">Topic 11</span>
+        IPv6
+        <span class="topic-chevron">&#9654;</span>
+      </summary>
+      <div class="topic-body">
+        <h2>1. Why IPv6?</h2>
+        <p>IPv4's 32-bit address space (~4.3 billion addresses) is exhausted by a growing internet population, the IoT, and NAT workarounds. <strong>IPv6</strong> is the successor, with a <strong>128-bit</strong> address space — approximately 340 undecillion addresses.</p>
+
+        <h2>2. IPv4/IPv6 Coexistence</h2>
+        <p>IPv4 and IPv6 will coexist for years. The IETF defines three migration techniques:</p>
+        <table><tr><th>Technique</th><th>How it works</th></tr>
+          <tr><td>Dual stack</td><td>A device runs both IPv4 and IPv6 protocol stacks simultaneously</td></tr>
+          <tr><td>Tunneling</td><td>An IPv6 packet is encapsulated inside an IPv4 packet to cross an IPv4-only network</td></tr>
+          <tr><td>Translation (NAT64)</td><td>Translates between IPv6-only and IPv4-only devices, similar in concept to NAT</td></tr>
+        </table>
+        <div class="callout">Tunneling and translation are transition tools only — the long-term goal is native IPv6 end-to-end.</div>
+
+        <h2>3. IPv6 Address Representation</h2>
+        <p>A 128-bit address is written as <strong>8 groups of 4 hex digits ("hextets")</strong>, separated by colons: <code>2001:0db8:0000:1111:0000:0000:0000:0200</code>. Each hex digit represents 4 bits. IPv6 addresses are not case-sensitive.</p>
+        <table><tr><th>Rule</th><th>Effect</th><th>Example</th></tr>
+          <tr><td>Rule 1 — Omit leading zeros</td><td>Leading 0s in each hextet can be dropped (trailing zeros cannot)</td><td><code>00ab</code> → <code>ab</code></td></tr>
+          <tr><td>Rule 2 — Double colon (::)</td><td>One contiguous run of all-zero hextets can be replaced with <code>::</code>, but only once per address</td><td><code>2001:db8:0:1111:0:0:0:200</code> → <code>2001:db8:0:1111::200</code></td></tr>
+        </table>
+        <div class="callout">Using <code>::</code> twice would make the address ambiguous — the compression is only unambiguous when it stands for exactly one run of zero hextets.</div>
+
+        <h2>4. IPv6 Address Types</h2>
+        <table><tr><th>Type</th><th>Meaning</th></tr>
+          <tr><td>Unicast</td><td>Uniquely identifies one interface on one device</td></tr>
+          <tr><td>Multicast</td><td>Delivers a single packet to a specific group of destinations</td></tr>
+          <tr><td>Anycast</td><td>A unicast address assigned to multiple devices; the packet routes to the nearest one</td></tr>
+        </table>
+        <div class="callout">IPv6 has <strong>no broadcast address</strong>. The IPv6 <em>all-nodes multicast</em> address achieves the same practical result.</div>
+
+        <h2>5. Prefix Length, GUA, ULA, and LLA</h2>
+        <p>Prefix length (0–128) marks the network portion, written in slash notation. <strong>/64 is the recommended prefix for LANs</strong> — SLAAC (stateless address autoconfiguration) relies on a 64-bit interface ID.</p>
+        <table><tr><th>Address type</th><th>Range</th><th>Scope</th><th>IPv4 equivalent</th></tr>
+          <tr><td>Global Unicast (GUA)</td><td>2000::/3</td><td>Globally unique, internet-routable</td><td>Public address</td></tr>
+          <tr><td>Unique Local (ULA)</td><td>fc00::/7 – fdff::/7</td><td>Site-local, not globally routed</td><td>Similar to RFC 1918 private — but NOT meant to secure/hide a network</td></tr>
+          <tr><td>Link-Local (LLA)</td><td>fe80::/10</td><td>Confined to one link; never routed</td><td>No equivalent — every IPv6 interface must have one</td></tr>
+        </table>
+        <p>A GUA breaks down into three parts: the <strong>Global Routing Prefix</strong> (assigned by the ISP), the <strong>Subnet ID</strong> (used internally to identify subnets), and the <strong>Interface ID</strong> (host portion — typically 64 bits).</p>
+        <div class="callout">Every IPv6-enabled interface has <strong>at least two</strong> unicast addresses: a GUA (like a public IPv4 address) and an LLA (auto-generated if not configured manually, used only on the local link).</div>
+
+        <h2>6. IPv6 Multicast Addresses</h2>
+        <p>IPv6 multicast addresses use the prefix <code>ff00::/8</code> and can only ever be a <strong>destination</strong>, never a source.</p>
+        <table><tr><th>Address</th><th>Group</th></tr>
+          <tr><td>ff02::1</td><td>All-nodes — every IPv6 interface on the link</td></tr>
+          <tr><td>ff02::2</td><td>All-routers — every router with <code>ipv6 unicast-routing</code> enabled</td></tr>
+        </table>
+        <p><strong>Solicited-node multicast</strong> addresses map to a special Ethernet multicast MAC, letting the NIC filter frames in hardware without passing every packet up to the IPv6 process.</p>
+
+        <h2>7. Static GUA/LLA Configuration (Cisco IOS)</h2>
+        <div class="flow-map">R1(config)# interface gigabitethernet 0/0/0
+R1(config-if)# ipv6 address 2001:db8:acad:1::1/64
+R1(config-if)# no shutdown
+
+! Manually setting a memorable link-local address:
+R1(config-if)# ipv6 address fe80::1:1 link-local</div>
+        <div class="callout">Best practice is to use the router's <strong>LLA</strong> (not its GUA) as a host's default gateway. When DHCPv6 or SLAAC is used, the router's LLA is automatically supplied as the default gateway.</div>
+      </div>
+    </details>
+
+    <!-- ── TOPIC 14 ── -->
+    <details class="topic-details">
+      <summary class="topic-summary-hdr">
+        <span class="topic-badge">Topic 14</span>
+        Application Layer
+        <span class="topic-chevron">&#9654;</span>
+      </summary>
+      <div class="topic-body">
+        <h2>1. Application, Presentation &amp; Session</h2>
+        <p>The top three OSI layers map onto the single TCP/IP <strong>Application layer</strong>. It provides the interface between an application and the underlying network. Common protocols: HTTP, FTP, TFTP, IMAP, DNS.</p>
+        <table><tr><th>OSI Layer</th><th>Role</th></tr>
+          <tr><td>Presentation</td><td>Formats data for the destination device; compresses and decompresses; encrypts and decrypts</td></tr>
+          <tr><td>Session</td><td>Creates, maintains, and restarts dialogs between source and destination applications</td></tr>
+        </table>
+
+        <h2>2. Key TCP/IP Application Layer Protocols</h2>
+        <table><tr><th>Protocol</th><th>Transport / Port</th><th>Purpose</th></tr>
+          <tr><td>DNS</td><td>TCP/UDP 53</td><td>Translates domain names (e.g. cisco.com) into IP addresses</td></tr>
+          <tr><td>DHCP</td><td>UDP client 68 / server 67</td><td>Dynamically assigns and reclaims IPv4 addresses</td></tr>
+          <tr><td>HTTP</td><td>TCP 80 / 8080</td><td>Rules for exchanging web text, images, video, and other media</td></tr>
+        </table>
+
+        <h2>3. Client-Server vs. Peer-to-Peer</h2>
+        <p>In the <strong>client-server</strong> model, the device requesting information is the <strong>client</strong>; the device responding is the <strong>server</strong>. In a <strong>peer-to-peer (P2P)</strong> network, every connected device (a <strong>peer</strong>) can act as both client and server — with no dedicated server required. A single device can be a server for one transaction and a client for another, simultaneously.</p>
+        <p>Some P2P applications use a <strong>hybrid model</strong>, where peers query an index server to locate a resource that is actually stored on another peer. Common P2P networks: BitTorrent, Direct Connect, eDonkey, Freenet.</p>
+
+        <h2>4. Domain Name System (DNS)</h2>
+        <p>DNS converts human-friendly <strong>fully-qualified domain names (FQDNs)</strong> (e.g. <code>www.cisco.com</code>) into numeric IP addresses, defining an automated query/response service.</p>
+        <table><tr><th>Record type</th><th>Resolves to</th></tr>
+          <tr><td>A</td><td>An end device's IPv4 address</td></tr>
+          <tr><td>AAAA</td><td>An end device's IPv6 address ("quad-A")</td></tr>
+          <tr><td>NS</td><td>An authoritative name server</td></tr>
+          <tr><td>MX</td><td>A mail exchange server</td></tr>
+        </table>
+        <p>Every DNS message shares one format regardless of query/response/error type:</p>
+        <table><tr><th>Section</th><th>Contents</th></tr>
+          <tr><td>Question</td><td>The question being asked of the name server</td></tr>
+          <tr><td>Answer</td><td>Resource records that answer the question</td></tr>
+          <tr><td>Authority</td><td>Resource records pointing to an authoritative server</td></tr>
+          <tr><td>Additional</td><td>Resource records with extra supporting information</td></tr>
+        </table>
+        <p>DNS is <strong>hierarchical</strong> — each server manages only its own zone, and forwards requests outside that zone to another server (e.g. top-level domains <code>.com</code>, <code>.org</code>, <code>.au</code>). A resolved answer is cached locally so a repeated query doesn't need to traverse the hierarchy again.</p>
+        <div class="callout"><code>nslookup</code> lets a user manually query configured DNS servers to resolve a hostname — useful for troubleshooting name resolution and verifying server status.</div>
+
+        <h2>5. DHCP Operation — the DORA Process</h2>
+        <p>DHCP automates assignment of IPv4 addresses, masks, gateways, and other parameters, as an alternative to error-prone static configuration.</p>
+        <ol>
+          <li><strong>Discover</strong> (DHCPDISCOVER) — client broadcasts to find any DHCP server</li>
+          <li><strong>Offer</strong> (DHCPOFFER) — a server offers a lease from its address pool</li>
+          <li><strong>Request</strong> (DHCPREQUEST) — client broadcasts acceptance of one specific offer</li>
+          <li><strong>Acknowledge</strong> (DHCPACK) — the chosen server confirms the lease is finalised</li>
+        </ol>
+        <div class="callout">If the selected lease is no longer valid, the server sends <strong>DHCPNAK</strong> and the client restarts the process from Discover. <strong>DHCPv6</strong> uses an analogous set of messages — SOLICIT, ADVERTISE, INFORMATION REQUEST, REPLY — but never supplies a default gateway; that only comes from the router's Router Advertisement.</div>
       </div>
     </details>
 
@@ -5321,6 +5565,662 @@ const questionPool = [
 
 
   // ══════════════════════════════════════════════════════════════════════════
+  // TOPIC 9 — IPv4 Subnetting (Maths)  (20 questions)
+  // ══════════════════════════════════════════════════════════════════════════
+  {
+    topic: "Topic 9 — IPv4 Subnetting (Maths)", difficulty: "easy",
+    category: "syllabus",
+    text: "What is the main problem large broadcast domains cause on a network?",
+    options: ["Physical damage to network cables over time", "Excessive broadcast traffic that slows down every host on the segment", "Routers being unable to forward unicast traffic entirely", "Every device being forced to use a static IP address"],
+    answer: 1,
+    explanation: "A large broadcast domain means many hosts all receive every broadcast (ARP, DHCP discovers, etc.), consuming bandwidth and CPU on every device. Subnetting reduces broadcast domain size to fix this."
+  },
+  {
+    topic: "Topic 9 — IPv4 Subnetting (Maths)", difficulty: "easy",
+    category: "syllabus",
+    text: "Which device stops a broadcast frame from propagating any further?",
+    options: ["A Layer 2 switch", "A wireless access point", "A router", "A multi-port hub"],
+    answer: 2,
+    explanation: "Routers do not forward broadcasts — each router interface is the boundary of its own broadcast domain. Switches and hubs both flood broadcasts out every other port."
+  },
+  {
+    topic: "Topic 9 — IPv4 Subnetting (Maths)", difficulty: "easy",
+    category: "syllabus",
+    text: "What does a subnet mask (or prefix length) actually tell a device?",
+    options: ["Which bits of the address are the network portion vs. the host portion", "The physical location of the device on the network", "The maximum bandwidth available to that device", "Which VLAN the device's traffic belongs to"],
+    answer: 0,
+    explanation: "The subnet mask/prefix length marks where the network portion of an address ends and the host portion begins, which is what lets a host determine which addresses are local."
+  },
+  {
+    topic: "Topic 9 — IPv4 Subnetting (Maths)", difficulty: "easy",
+    category: "syllabus",
+    text: "What is the subnet mask for a /26 prefix?",
+    options: ["255.255.255.128", "255.255.255.192", "255.255.255.224", "255.255.255.240"],
+    answer: 1,
+    explanation: "/26 means 26 network bits, leaving 6 host bits in the last octet: 11000000 in binary = 192. So the mask is 255.255.255.192."
+  },
+  {
+    topic: "Topic 9 — IPv4 Subnetting (Maths)", difficulty: "easy",
+    category: "syllabus",
+    text: "How many usable host addresses are available on a /28 subnet?",
+    options: ["16", "30", "14", "6"],
+    answer: 2,
+    explanation: "/28 leaves 4 host bits: 2^4 = 16 total addresses, minus the network and broadcast address = 14 usable hosts."
+  },
+  {
+    topic: "Topic 9 — IPv4 Subnetting (Maths)", difficulty: "easy",
+    category: "syllabus",
+    text: "Which prefix lengths line up exactly on an octet boundary?",
+    options: ["/8, /16, /24", "/12, /20, /28", "/4, /12, /20", "/10, /18, /26"],
+    answer: 0,
+    explanation: "/8, /16, and /24 each land exactly at the end of a full octet (byte), making them the simplest subnet boundaries to work with."
+  },
+  {
+    topic: "Topic 9 — IPv4 Subnetting (Maths)", difficulty: "easy",
+    category: "syllabus",
+    text: "In the formula for usable hosts (2^h − 2), why is 2 subtracted?",
+    options: ["One address is reserved for the default gateway and one for DNS", "The network address and the broadcast address cannot be assigned to hosts", "IPv4 always reserves the first two addresses of any block for the OS", "Two addresses are needed for redundancy in every subnet"],
+    answer: 1,
+    explanation: "Every subnet has exactly one network address (identifies the subnet itself) and one broadcast address (reaches every host on it) — neither can be assigned to an individual device."
+  },
+  {
+    topic: "Topic 9 — IPv4 Subnetting (Maths)", difficulty: "easy",
+    category: "general",
+    text: "Which of the following is NOT typically a reason to segment a network into subnets?",
+    options: ["Grouping devices by department or function", "Applying different security policies between groups", "Reducing the number of devices affected by broadcast storms", "Increasing the total number of public IPv4 addresses available"],
+    answer: 3,
+    explanation: "Subnetting divides an existing address block — it doesn't create new public address space. It groups devices, isolates broadcast traffic, and enables per-subnet security policy."
+  },
+  {
+    topic: "Topic 9 — IPv4 Subnetting (Maths)", difficulty: "medium",
+    category: "syllabus",
+    text: "If exactly 3 bits are borrowed from the host portion of a /24 network, how many usable subnets are created?",
+    options: ["2", "6", "8", "16"],
+    answer: 2,
+    explanation: "Borrowing n bits creates 2^n subnets. 2^3 = 8 subnets (prefix becomes /27)."
+  },
+  {
+    topic: "Topic 9 — IPv4 Subnetting (Maths)", difficulty: "medium",
+    category: "syllabus",
+    text: "Following on from a /24 network with 3 bits borrowed (a /27), how many usable hosts does each resulting subnet have?",
+    options: ["30", "62", "126", "14"],
+    answer: 0,
+    explanation: "A /27 leaves 5 host bits: 2^5 − 2 = 30 usable hosts per subnet."
+  },
+  {
+    topic: "Topic 9 — IPv4 Subnetting (Maths)", difficulty: "medium",
+    category: "syllabus",
+    text: "A host has IP 192.168.10.150 with mask 255.255.255.192 (/26). What is its network address?",
+    options: ["192.168.10.0", "192.168.10.64", "192.168.10.128", "192.168.10.192"],
+    answer: 2,
+    explanation: "Block size = 256 − 192 = 64, so subnets fall on .0, .64, .128, .192. Host .150 falls in the .128–.191 range, so the network address is 192.168.10.128."
+  },
+  {
+    topic: "Topic 9 — IPv4 Subnetting (Maths)", difficulty: "medium",
+    category: "syllabus",
+    text: "On the 192.168.10.128/26 subnet, what is the broadcast address?",
+    options: ["192.168.10.190", "192.168.10.191", "192.168.10.254", "192.168.10.255"],
+    answer: 1,
+    explanation: "With a block size of 64, the subnet runs from .128 to .191. The last address in the range, .191, is the broadcast address."
+  },
+  {
+    topic: "Topic 9 — IPv4 Subnetting (Maths)", difficulty: "medium",
+    category: "syllabus",
+    text: "Why can't the IPv4 address 172.16.5.63 be manually assigned to a host if the local subnet is 172.16.5.0/26?",
+    options: ["It falls outside the subnet's valid address range entirely", "It is reserved as the subnet's directed broadcast address", "It is reserved as the subnet's default gateway address", "It belongs to a different VLSM block than the host"],
+    answer: 1,
+    explanation: "With a /26 mask (block size 64), the first subnet runs .0–.63. Address .63 is the last address in that block — the broadcast address — so it can never be assigned to a host."
+  },
+  {
+    topic: "Topic 9 — IPv4 Subnetting (Maths)", difficulty: "medium",
+    category: "syllabus",
+    text: "An enterprise wants at least 100 subnets from 172.16.0.0/16. How many bits must be borrowed at minimum?",
+    options: ["5 bits (32 subnets)", "6 bits (64 subnets)", "7 bits (128 subnets)", "8 bits (256 subnets)"],
+    answer: 2,
+    explanation: "2^6 = 64 is not enough; 2^7 = 128 is the smallest power of two ≥ 100, so 7 bits must be borrowed, producing a /23 prefix."
+  },
+  {
+    topic: "Topic 9 — IPv4 Subnetting (Maths)", difficulty: "medium",
+    category: "syllabus",
+    text: "A small ISP needs 1000 subnets from 10.0.0.0/8. What is the minimum number of bits to borrow, and the resulting prefix?",
+    options: ["9 bits, resulting in a /17 prefix", "10 bits, resulting in a /18 prefix", "11 bits, resulting in a /19 prefix", "10 bits, resulting in a /24 prefix"],
+    answer: 1,
+    explanation: "2^9 = 512 is not enough; 2^10 = 1024 ≥ 1000, so 10 bits must be borrowed. Added to the original /8, that gives a /18 prefix."
+  },
+  {
+    topic: "Topic 9 — IPv4 Subnetting (Maths)", difficulty: "medium",
+    category: "general",
+    text: "What distinguishes a company's intranet from its DMZ, in terms of IPv4 addressing?",
+    options: ["The intranet uses private addresses; the DMZ uses public addresses for internet-facing servers", "The intranet uses IPv6 exclusively while the DMZ uses IPv4", "The DMZ never uses a subnet mask, only static routes", "The intranet requires more borrowed bits than the DMZ in every case"],
+    answer: 0,
+    explanation: "An intranet is the company's internal network, typically using RFC 1918 private addresses. The DMZ hosts internet-facing servers, which need public IPv4 addresses to be reachable."
+  },
+  {
+    topic: "Topic 9 — IPv4 Subnetting (Maths)", difficulty: "hard",
+    category: "syllabus",
+    text: "192.168.100.0/24 is divided into exactly 4 equal subnets. What is the network address of the 3rd subnet?",
+    options: ["192.168.100.64", "192.168.100.96", "192.168.100.128", "192.168.100.192"],
+    answer: 2,
+    explanation: "4 subnets require borrowing 2 bits (2^2 = 4), giving a /26 with block size 64. The subnets fall on .0, .64, .128, .192 — the 3rd subnet's network address is .128."
+  },
+  {
+    topic: "Topic 9 — IPv4 Subnetting (Maths)", difficulty: "hard",
+    category: "syllabus",
+    text: "Continuing the same design (192.168.100.0/24 split into four /26 subnets), what is the last usable host address in the 2nd subnet (192.168.100.64/26)?",
+    options: ["192.168.100.62", "192.168.100.126", "192.168.100.127", "192.168.100.128"],
+    answer: 1,
+    explanation: "The 2nd subnet runs .64–.127. Its broadcast address is .127, so the last usable host is one below that: .126."
+  },
+  {
+    topic: "Topic 9 — IPv4 Subnetting (Maths)", difficulty: "hard",
+    category: "general",
+    text: "Head office is allocated 172.16.0.0/22 by its ISP and needs 10 subnets, the largest requiring 40 host addresses. Which subnet mask satisfies this most efficiently?",
+    options: ["/24 (254 hosts, only 4 subnets available from a /22)", "/25 (126 hosts, 8 subnets available from a /22)", "/26 (62 hosts, 16 subnets available from a /22)", "/27 (30 hosts, 32 subnets available — too few hosts per subnet)"],
+    answer: 2,
+    explanation: "/27 fails outright since 30 hosts < the 40-host requirement. /26 gives 62 usable hosts (enough) and borrowing 4 bits from the /22 yields 16 possible subnets — comfortably covering the 10 needed, more efficiently than /24 or /25."
+  },
+  {
+    topic: "Topic 9 — IPv4 Subnetting (Maths)", difficulty: "hard",
+    category: "general",
+    text: "What is the key difference between subnetting 'on an octet boundary' (e.g. /24 → /16) versus 'within an octet boundary' (e.g. /24 → /27)?",
+    options: ["On-octet-boundary subnetting borrows whole bytes at once; within-octet subnetting borrows individual bits inside a single octet for finer control over subnet size", "Within-octet subnetting is only possible using IPv6 addressing, not IPv4", "On-octet-boundary subnetting cannot be represented using CIDR slash notation", "Within-octet subnetting always produces fewer usable hosts than on-octet subnetting regardless of bits borrowed"],
+    answer: 0,
+    explanation: "Octet-boundary subnetting (/8, /16, /24) aligns cleanly with whole bytes. Subnetting within an octet borrows a handful of bits inside one octet, giving much finer-grained control over how many subnets vs. hosts-per-subnet you get."
+  },
+
+  // ══════════════════════════════════════════════════════════════════════════
+  // TOPIC 10 — IPv4 Subnetting (Implementation)  (20 questions)
+  // ══════════════════════════════════════════════════════════════════════════
+  {
+    topic: "Topic 10 — IPv4 Subnetting (Implementation)", difficulty: "easy",
+    category: "syllabus",
+    text: "What does VLSM stand for?",
+    options: ["Variable Length Subnet Masking", "Virtual LAN Segment Mapping", "Very Large Subnet Model", "Variable Link State Multicasting"],
+    answer: 0,
+    explanation: "VLSM = Variable Length Subnet Masking — subnetting a subnet so different segments can use differently-sized masks."
+  },
+  {
+    topic: "Topic 10 — IPv4 Subnetting (Implementation)", difficulty: "easy",
+    category: "syllabus",
+    text: "What is the main advantage of VLSM over traditional fixed-length subnetting (FLSM)?",
+    options: ["It automates DHCP address distribution across all subnets", "It lets each subnet use a mask sized to its own host requirement, reducing wasted addresses", "It removes the need for routers between separate LANs", "It increases the maximum throughput of serial WAN links"],
+    answer: 1,
+    explanation: "VLSM avoids the address waste of applying one large mask everywhere by matching each subnet's mask to its actual host requirement."
+  },
+  {
+    topic: "Topic 10 — IPv4 Subnetting (Implementation)", difficulty: "easy",
+    category: "syllabus",
+    text: "In VLSM design, which requirement should always be satisfied first?",
+    options: ["The point-to-point WAN links", "The infrastructure management pool", "The largest subnet, based on host count", "Whichever subnet is listed first in the addressing table"],
+    answer: 2,
+    explanation: "VLSM design always starts with the largest host requirement first, then continues subnetting the remaining space for progressively smaller requirements."
+  },
+  {
+    topic: "Topic 10 — IPv4 Subnetting (Implementation)", difficulty: "easy",
+    category: "syllabus",
+    text: "What subnet mask is most efficient for a point-to-point WAN link that needs exactly 2 usable host addresses?",
+    options: ["/24", "/28", "/29", "/30"],
+    answer: 3,
+    explanation: "/30 leaves 2 host bits: 2^2 − 2 = 2 usable hosts — exactly enough for a point-to-point link, with no wasted addresses."
+  },
+  {
+    topic: "Topic 10 — IPv4 Subnetting (Implementation)", difficulty: "easy",
+    category: "syllabus",
+    text: "Which type of device should generally receive a predictable, static IP address?",
+    options: ["A visiting guest's smartphone", "A network printer or core server", "A standard DHCP-configured desktop", "A temporary laptop on the guest VLAN"],
+    answer: 1,
+    explanation: "Servers and peripherals should have predictable static addresses since other devices need to reliably find them. End-user clients typically use DHCP instead."
+  },
+  {
+    topic: "Topic 10 — IPv4 Subnetting (Implementation)", difficulty: "easy",
+    category: "syllabus",
+    text: "What is the maximum number of usable hosts on a subnet configured with a /27 prefix?",
+    options: ["32", "16", "30", "14"],
+    answer: 2,
+    explanation: "/27 leaves 5 host bits: 2^5 − 2 = 30 usable hosts."
+  },
+  {
+    topic: "Topic 10 — IPv4 Subnetting (Implementation)", difficulty: "easy",
+    category: "syllabus",
+    text: "Under a traditional FLSM design, what happens to the unused addresses on a point-to-point WAN link subnetted with the same large mask used for the LANs?",
+    options: ["They are automatically reclaimed and reassigned by DHCP", "They are wasted — reserved but never assigned to any device", "They are merged into the neighbouring LAN's address pool", "They become part of the subnet's broadcast range"],
+    answer: 1,
+    explanation: "If a WAN link only needs 2 hosts but is given the same mask as a 30-host LAN, the other 28 addresses in that block simply go unused."
+  },
+  {
+    topic: "Topic 10 — IPv4 Subnetting (Implementation)", difficulty: "medium",
+    category: "syllabus",
+    text: "A company has four LANs of 25 hosts each and three WAN links needing 2 hosts each. If a single /27 mask (30 usable hosts) is applied to all seven segments using FLSM, how many addresses are wasted across just the three WAN links?",
+    options: ["28", "56", "84", "120"],
+    answer: 2,
+    explanation: "Each /27 WAN link subnet has 30 usable hosts but only uses 2, wasting 28 addresses. Across three WAN links: 28 × 3 = 84 wasted addresses."
+  },
+  {
+    topic: "Topic 10 — IPv4 Subnetting (Implementation)", difficulty: "medium",
+    category: "syllabus",
+    text: "Given 192.168.1.192/26 as a starting block, what is the network address of the first /30 subnet created within it?",
+    options: ["192.168.1.192", "192.168.1.196", "192.168.1.200", "192.168.1.224"],
+    answer: 0,
+    explanation: "A /30 has a block size of 4. The first block inside the /26 (which itself starts at .192) is simply .192 itself."
+  },
+  {
+    topic: "Topic 10 — IPv4 Subnetting (Implementation)", difficulty: "medium",
+    category: "syllabus",
+    text: "What is the network address of the second /30 subnet carved out of 192.168.1.192/26?",
+    options: ["192.168.1.193", "192.168.1.194", "192.168.1.196", "192.168.1.200"],
+    answer: 2,
+    explanation: "With a /30 block size of 4, the blocks fall at .192, .196, .200... The second block's network address is .196."
+  },
+  {
+    topic: "Topic 10 — IPv4 Subnetting (Implementation)", difficulty: "medium",
+    category: "syllabus",
+    text: "Given base network 172.16.10.0/24, with LAN-A needing 100 hosts, LAN-B 50, LAN-C 25, and a WAN link 2 hosts — which mask should LAN-A receive to satisfy its requirement most efficiently?",
+    options: ["/24 (254 hosts)", "/25 (126 hosts)", "/26 (62 hosts)", "/27 (30 hosts)"],
+    answer: 1,
+    explanation: "100 hosts requires at least 7 host bits (2^7 − 2 = 126). A /26 (62 hosts) is too small. /25 is the smallest mask that satisfies the 100-host requirement."
+  },
+  {
+    topic: "Topic 10 — IPv4 Subnetting (Implementation)", difficulty: "medium",
+    category: "syllabus",
+    text: "Continuing the same design, which mask should LAN-B (50 hosts) receive?",
+    options: ["/25 (126 hosts)", "/26 (62 hosts)", "/27 (30 hosts)", "/28 (14 hosts)"],
+    answer: 1,
+    explanation: "50 hosts requires at least 6 host bits (2^6 − 2 = 62). A /27 (30 hosts) is too small, so /26 is the smallest mask that fits."
+  },
+  {
+    topic: "Topic 10 — IPv4 Subnetting (Implementation)", difficulty: "medium",
+    category: "syllabus",
+    text: "Continuing the same design, which mask should LAN-C (25 hosts) receive?",
+    options: ["/26 (62 hosts)", "/27 (30 hosts)", "/28 (14 hosts)", "/29 (6 hosts)"],
+    answer: 1,
+    explanation: "25 hosts requires at least 5 host bits (2^5 − 2 = 30). A /28 (14 hosts) is too small, so /27 is the smallest mask that fits."
+  },
+  {
+    topic: "Topic 10 — IPv4 Subnetting (Implementation)", difficulty: "medium",
+    category: "general",
+    text: "Why must VLSM design always begin with the largest host requirement rather than the smallest?",
+    options: ["Because the largest subnet must occupy a contiguous, unfragmented block that smaller subnets carved out first could break up", "Because Cisco IOS enforces size ordering when addresses are configured", "Because DHCP pools are only created for the first subnet defined", "Because smaller subnets always require a longer prefix length than larger ones, regardless of size"],
+    answer: 0,
+    explanation: "If small subnets are carved out first, they can fragment the remaining address space so a large contiguous block is no longer available for the biggest requirement. Starting largest-first avoids this."
+  },
+  {
+    topic: "Topic 10 — IPv4 Subnetting (Implementation)", difficulty: "medium",
+    category: "syllabus",
+    text: "What is the key difference between an end-user client and a gateway router when it comes to IPv4 address assignment recommendations?",
+    options: ["Clients typically use DHCP for convenience; the gateway should be static since every host on the subnet depends on it", "Both should always use DHCP to guarantee address consistency", "The gateway must use a private address while clients must use public addresses", "Clients require a /30 mask while the gateway requires a /24 mask"],
+    answer: 0,
+    explanation: "End-user clients typically use DHCP to reduce configuration burden. The default gateway must be static and predictable, since every host on the subnet is configured to send off-subnet traffic to it."
+  },
+  {
+    topic: "Topic 10 — IPv4 Subnetting (Implementation)", difficulty: "hard",
+    category: "syllabus",
+    text: "In the VLSM design above (172.16.10.0/24; LAN-A 100 hosts, LAN-B 50, LAN-C 25, WAN 2 hosts), what network address does LAN-B receive if LAN-A is assigned 172.16.10.0/25?",
+    options: ["172.16.10.64", "172.16.10.128", "172.16.10.192", "172.16.10.160"],
+    answer: 1,
+    explanation: "LAN-A's /25 occupies 172.16.10.0–.127 (128 addresses). The next available block for LAN-B's /26 (64 addresses) starts immediately after, at .128."
+  },
+  {
+    topic: "Topic 10 — IPv4 Subnetting (Implementation)", difficulty: "hard",
+    category: "syllabus",
+    text: "Continuing that same design, after LAN-A (172.16.10.0/25) and LAN-B (172.16.10.128/26), what network address does LAN-C (/27, 30 hosts) receive?",
+    options: ["172.16.10.160", "172.16.10.176", "172.16.10.192", "172.16.10.224"],
+    answer: 2,
+    explanation: "LAN-B's /26 occupies .128–.191 (64 addresses). The next available block for LAN-C's /27 (32 addresses) starts at .192."
+  },
+  {
+    topic: "Topic 10 — IPv4 Subnetting (Implementation)", difficulty: "hard",
+    category: "syllabus",
+    text: "In that same design, where does the final WAN link subnet (/30) fall, immediately after LAN-C (172.16.10.192/27)?",
+    options: ["172.16.10.220", "172.16.10.224", "172.16.10.228", "172.16.10.240"],
+    answer: 1,
+    explanation: "LAN-C's /27 occupies .192–.223 (32 addresses). The next available block for the /30 WAN link (4 addresses) starts at .224."
+  },
+  {
+    topic: "Topic 10 — IPv4 Subnetting (Implementation)", difficulty: "hard",
+    category: "general",
+    text: "A network designer is choosing between FLSM and VLSM for a topology with a 500-host LAN alongside several 2-host WAN links. What is the strongest justification for choosing VLSM here?",
+    options: ["VLSM is mandatory whenever more than one router is present in the topology", "FLSM cannot support a subnet larger than 254 hosts under any circumstances", "A single fixed mask large enough for the 500-host LAN would waste huge numbers of addresses on every 2-host WAN link", "VLSM removes the need to configure a default gateway on any subnet"],
+    answer: 2,
+    explanation: "FLSM would need a mask sized for 500 hosts applied everywhere, wasting almost the entire block on each 2-host WAN link. VLSM lets each segment use its own appropriately-sized mask instead."
+  },
+  {
+    topic: "Topic 10 — IPv4 Subnetting (Implementation)", difficulty: "hard",
+    category: "general",
+    text: "Which statement best explains why 'structured design' (documenting DHCP pools, VLAN pools, and static-vs-dynamic policy per device type) matters as much as the VLSM math itself?",
+    options: ["Without it, the numeric addressing scheme still works but becomes unpredictable and hard to manage or troubleshoot at scale", "Structured design is only relevant for IPv6 networks, not IPv4", "It replaces the need to calculate subnet masks entirely", "It is required only when a network has fewer than 10 hosts in total"],
+    answer: 0,
+    explanation: "The VLSM math produces valid subnets, but without a documented, consistent policy for which device types get static vs. dynamic addresses, a network becomes far harder to manage, scale, and troubleshoot."
+  },
+
+  // ══════════════════════════════════════════════════════════════════════════
+  // TOPIC 11 — IPv6  (20 questions)
+  // ══════════════════════════════════════════════════════════════════════════
+  {
+    topic: "Topic 11 — IPv6", difficulty: "easy",
+    category: "syllabus",
+    text: "How many bits long is an IPv6 address?",
+    options: ["32", "64", "128", "256"],
+    answer: 2,
+    explanation: "IPv6 addresses are 128 bits long, written as 8 groups of 4 hexadecimal digits — vastly larger than IPv4's 32-bit space."
+  },
+  {
+    topic: "Topic 11 — IPv6", difficulty: "easy",
+    category: "syllabus",
+    text: "How many bits does a single hexadecimal digit represent?",
+    options: ["1", "4", "8", "16"],
+    answer: 1,
+    explanation: "Each hex digit (0–F) represents exactly 4 bits, so a 16-bit hextet is written as 4 hex digits."
+  },
+  {
+    topic: "Topic 11 — IPv6", difficulty: "easy",
+    category: "syllabus",
+    text: "What is the primary factor driving the transition from IPv4 to IPv6?",
+    options: ["IPv6 headers are simpler and faster for routers to parse", "Exhaustion of the 32-bit IPv4 address space amid a growing internet and IoT", "IPv6 eliminates the need for routers entirely", "IPv6 allows faster serialization over copper cabling"],
+    answer: 1,
+    explanation: "IPv4's ~4.3 billion addresses are running out due to internet growth, IoT devices, and reliance on NAT. IPv6's 128-bit space resolves this."
+  },
+  {
+    topic: "Topic 11 — IPv6", difficulty: "easy",
+    category: "syllabus",
+    text: "Which IPv4-to-IPv6 coexistence technique runs both protocol stacks on the same device at the same time?",
+    options: ["Tunneling", "NAT64 translation", "Dual stack", "Subnet mask scaling"],
+    answer: 2,
+    explanation: "Dual stack means a device runs IPv4 and IPv6 simultaneously. Tunneling encapsulates IPv6 inside IPv4, and NAT64 translates between the two."
+  },
+  {
+    topic: "Topic 11 — IPv6", difficulty: "easy",
+    category: "syllabus",
+    text: "What replaces IPv4 broadcast in IPv6?",
+    options: ["IPv6 has no equivalent mechanism at all", "The all-nodes multicast address", "A dedicated anycast broadcast address", "Every packet is automatically sent to every device"],
+    answer: 1,
+    explanation: "IPv6 has no broadcast address. The all-nodes multicast address (ff02::1) achieves the same practical result of reaching every device on the link."
+  },
+  {
+    topic: "Topic 11 — IPv6", difficulty: "easy",
+    category: "syllabus",
+    text: "Which prefix range identifies IPv6 Unique Local Addresses (ULA)?",
+    options: ["2000::/3", "fe80::/10", "fc00::/7 – fdff::/7", "ff00::/8"],
+    answer: 2,
+    explanation: "ULAs fall in the fc00::/7–fdff::/7 range, and are used for local addressing within a site — similar in spirit to RFC 1918 private IPv4 addresses."
+  },
+  {
+    topic: "Topic 11 — IPv6", difficulty: "easy",
+    category: "syllabus",
+    text: "What is the recommended IPv6 prefix length for a typical LAN?",
+    options: ["/48", "/56", "/64", "/128"],
+    answer: 2,
+    explanation: "/64 is recommended for LANs since SLAAC relies on a 64-bit Interface ID to auto-generate host addresses."
+  },
+  {
+    topic: "Topic 11 — IPv6", difficulty: "medium",
+    category: "syllabus",
+    text: "What is the compressed form of FE80:0000:0000:0000:000B:0000:0000:00A4?",
+    options: ["FE80::B:0:0:A4", "FE80:0:0:0:B::A4", "FE80::0:B:0:0:A4", "FE80::B::A4"],
+    answer: 0,
+    explanation: "After omitting leading zeros: FE80:0:0:0:B:0:0:A4. The longest run of all-zero hextets is the three at the start (positions 2-4), so :: replaces those: FE80::B:0:0:A4. (Option D is invalid — :: can only appear once.)"
+  },
+  {
+    topic: "Topic 11 — IPv6", difficulty: "medium",
+    category: "syllabus",
+    text: "What is the fully compressed form of 2001:0DB8:0000:00F3:0000:0000:0000:0001?",
+    options: ["2001:DB8:0:F3::1", "2001:DB8::F3:0:0:0:1", "2001::DB8:0:F3:1", "2001:DB8:0:F3:0:0:0:1"],
+    answer: 0,
+    explanation: "After omitting leading zeros: 2001:DB8:0:F3:0:0:0:1. The longest run of all-zero hextets is the last three, so :: replaces those: 2001:DB8:0:F3::1."
+  },
+  {
+    topic: "Topic 11 — IPv6", difficulty: "medium",
+    category: "syllabus",
+    text: "An enterprise host is assigned GUA 2001:DB8:ACAD:A100::50/64. Which portion forms the Interface ID?",
+    options: ["2001:DB8:ACAD:A100", "0000:0000:0000:0050", "ACAD:A100:0000:0050", "The entire address is the Interface ID"],
+    answer: 1,
+    explanation: "With a /64 prefix, the first 64 bits (2001:DB8:ACAD:A100) are the network portion; the last 64 bits (0000:0000:0000:0050) form the Interface ID."
+  },
+  {
+    topic: "Topic 11 — IPv6", difficulty: "medium",
+    category: "syllabus",
+    text: "In that same address (2001:DB8:ACAD:A100::50/64), which hextet is typically the organization-assigned Subnet ID?",
+    options: ["2001:DB8", "ACAD", "A100", "0050"],
+    answer: 2,
+    explanation: "The Global Routing Prefix (assigned by the ISP) is usually the first 48 bits (2001:DB8:ACAD). The next 16 bits, A100, form the Subnet ID that the organization uses internally."
+  },
+  {
+    topic: "Topic 11 — IPv6", difficulty: "medium",
+    category: "syllabus",
+    text: "Which Cisco IOS command activates a previously-configured but administratively down interface?",
+    options: ["ipv6 address", "ipv6 unicast-routing", "no shutdown", "interface gigabitethernet 0/0/0"],
+    answer: 2,
+    explanation: "'no shutdown' brings an interface up. 'ipv6 address' assigns the address; 'ipv6 unicast-routing' enables IPv6 routing globally; 'interface...' just selects the interface to configure."
+  },
+  {
+    topic: "Topic 11 — IPv6", difficulty: "medium",
+    category: "syllabus",
+    text: "What makes an IPv6 anycast address different from a standard unicast address?",
+    options: ["It can only ever be used as a source address, never a destination", "The same anycast address is assigned to multiple devices, and traffic routes to the nearest one", "It requires a /128 prefix length on every interface", "It is only valid within the fe80::/10 link-local range"],
+    answer: 1,
+    explanation: "Anycast addresses are unicast addresses assigned to multiple devices. A packet sent to an anycast address is delivered to whichever of those devices is 'nearest' in terms of routing distance."
+  },
+  {
+    topic: "Topic 11 — IPv6", difficulty: "medium",
+    category: "syllabus",
+    text: "Why is /64 specifically recommended for most IPv6 LAN subnets rather than a shorter or longer prefix?",
+    options: ["Router hardware physically cannot process any other prefix length", "SLAAC relies on a 64-bit Interface ID to auto-generate host addresses, and it also simplifies subnet management", "IPv6 addresses shorter than /64 are reserved exclusively for multicast", "DHCPv6 requires exactly /64 to supply a default gateway"],
+    answer: 1,
+    explanation: "SLAAC (stateless address autoconfiguration) is built around a 64-bit Interface ID. Standardising on /64 everywhere also makes subnetting and address planning far simpler."
+  },
+  {
+    topic: "Topic 11 — IPv6", difficulty: "medium",
+    category: "syllabus",
+    text: "What is the well-known IPv6 all-routers multicast address, and when does a router join it?",
+    options: ["ff02::1 — joined automatically by every IPv6-enabled interface", "ff02::2 — joined when a router is enabled with 'ipv6 unicast-routing'", "fe80::2 — joined when a router boots with an LLA configured", "ff00::2 — joined only when NAT64 translation is active"],
+    answer: 1,
+    explanation: "ff02::2 is the all-routers multicast group. A router becomes a member of it once IPv6 routing is enabled with the 'ipv6 unicast-routing' command. (ff02::1 is the separate all-nodes group.)"
+  },
+  {
+    topic: "Topic 11 — IPv6", difficulty: "hard",
+    category: "syllabus",
+    text: "A packet is sent to an IPv6 solicited-node multicast address. What is the practical benefit of this over simply using the all-nodes multicast address?",
+    options: ["It lets the receiving NIC filter the frame in hardware by destination MAC, without passing every packet up to the IPv6 process to check if it's the intended target", "It guarantees delivery even across a NAT64 boundary", "It replaces the need for a Global Unicast Address on the destination device", "It allows the packet to be routed across the public internet without a Global Routing Prefix"],
+    answer: 0,
+    explanation: "Solicited-node multicast addresses map to a special Ethernet multicast MAC. The NIC can filter on that MAC in hardware, avoiding the overhead of passing every all-nodes packet up to software just to check relevance."
+  },
+  {
+    topic: "Topic 11 — IPv6", difficulty: "hard",
+    category: "general",
+    text: "Why is Unique Local Address (ULA) space NOT considered a true security mechanism, despite resembling RFC 1918 private addressing?",
+    options: ["ULAs are automatically encrypted end-to-end, so hiding them serves no purpose", "ULAs were never intended to secure or hide a network from external risks — that's a misunderstanding carried over from IPv4 private-address habits", "ULAs are always translated to a public GUA at the network edge, exposing the internal structure anyway", "ULAs cannot be used internally, only as transit addresses between ISPs"],
+    answer: 1,
+    explanation: "Many sites treat ULAs like RFC 1918 addresses and assume the lack of internet routability provides security. This was never the intended purpose of ULAs — they exist for local addressing, not as a security boundary."
+  },
+  {
+    topic: "Topic 11 — IPv6", difficulty: "hard",
+    category: "syllabus",
+    text: "A router interface has 'ipv6 address fe80::1:1 link-local' configured on two different interfaces of the same router. Is this valid, and why?",
+    options: ["No — every LLA in the entire network must be globally unique, exactly like a GUA", "Yes — an LLA only needs to be unique on its own link, so the same LLA can appear on separate interfaces/links of the same router", "No — link-local addresses cannot be configured manually under any circumstance", "Yes, but only if the router is also running dual stack with IPv4"],
+    answer: 1,
+    explanation: "LLAs are only required to be unique on their own link. Since each router interface connects to a different link, the same manually-configured LLA can be reused across a router's interfaces without conflict."
+  },
+  {
+    topic: "Topic 11 — IPv6", difficulty: "hard",
+    category: "general",
+    text: "Currently, which IPv6 Global Unicast Addresses are actually being assigned, and what fraction of the total IPv6 space does this represent?",
+    options: ["Addresses beginning with fe80::/10 — representing half of the total address space", "Addresses within 2000::/3 (starting with a decimal 2 or 3) — about one-eighth of the total address space", "Addresses within ff00::/8 — representing the entire multicast range", "All possible 128-bit combinations are currently assignable as GUAs"],
+    answer: 1,
+    explanation: "Only GUAs beginning with binary 001 (2000::/3) are currently being assigned — addresses starting with a decimal 2 or 3 — which is only 1/8th of the total available IPv6 space."
+  },
+  {
+    topic: "Topic 11 — IPv6", difficulty: "hard",
+    category: "syllabus",
+    text: "Both DHCPv4 and DHCPv6 automate address assignment, but what is one functional gap in DHCPv6 that DHCPv4 does not have?",
+    options: ["DHCPv6 cannot assign a subnet mask or prefix length to a client", "DHCPv6 does not provide a default gateway address — that must come from the router's Router Advertisement instead", "DHCPv6 can only be used with static addressing, never dynamic leases", "DHCPv6 cannot operate on the same network as DHCPv4"],
+    answer: 1,
+    explanation: "Unlike DHCPv4, DHCPv6 never supplies a default gateway. IPv6 clients learn their default gateway dynamically only from the router's Router Advertisement (RA) message."
+  },
+
+  // ══════════════════════════════════════════════════════════════════════════
+  // TOPIC 14 — Application Layer  (20 questions)
+  // ══════════════════════════════════════════════════════════════════════════
+  {
+    topic: "Topic 14 — Application Layer", difficulty: "easy",
+    category: "syllabus",
+    text: "Which three OSI layers does the single TCP/IP Application layer represent?",
+    options: ["Physical, Data Link, Network", "Network, Transport, Session", "Application, Presentation, Session", "Transport, Session, Presentation"],
+    answer: 2,
+    explanation: "The upper three OSI layers — Application, Presentation, and Session — together define the functions of the single TCP/IP Application layer."
+  },
+  {
+    topic: "Topic 14 — Application Layer", difficulty: "easy",
+    category: "syllabus",
+    text: "Which application layer protocol translates domain names into IP addresses?",
+    options: ["HTTP", "DHCP", "DNS", "FTP"],
+    answer: 2,
+    explanation: "DNS (Domain Name System) resolves human-readable domain names like cisco.com into their corresponding IP addresses."
+  },
+  {
+    topic: "Topic 14 — Application Layer", difficulty: "easy",
+    category: "syllabus",
+    text: "Which port does a DHCP client use?",
+    options: ["53", "67", "68", "80"],
+    answer: 2,
+    explanation: "DHCP uses UDP port 68 on the client side and UDP port 67 on the server side."
+  },
+  {
+    topic: "Topic 14 — Application Layer", difficulty: "easy",
+    category: "syllabus",
+    text: "Which port(s) does DNS use?",
+    options: ["TCP/UDP 53", "UDP 67/68", "TCP 80/8080", "TCP 443 only"],
+    answer: 0,
+    explanation: "DNS uses both TCP and UDP on port 53 — UDP for typical short queries, TCP for larger responses like zone transfers."
+  },
+  {
+    topic: "Topic 14 — Application Layer", difficulty: "easy",
+    category: "syllabus",
+    text: "In the client-server model, which device is the 'client'?",
+    options: ["The device responding to a request", "The device requesting information", "The device forwarding traffic between networks", "The device that only ever acts as a server"],
+    answer: 1,
+    explanation: "The client is the device that requests information; the server is the device that responds to that request."
+  },
+  {
+    topic: "Topic 14 — Application Layer", difficulty: "easy",
+    category: "syllabus",
+    text: "In a peer-to-peer (P2P) network, what can each connected device (peer) do?",
+    options: ["Act only as a client, never as a server", "Act as both a client and a server, depending on the transaction", "Only relay traffic without participating in file sharing", "Function exclusively as a dedicated central server"],
+    answer: 1,
+    explanation: "In P2P networking, every peer can act as both a server and a client — the role is set on a per-request basis, sometimes even simultaneously for different transactions."
+  },
+  {
+    topic: "Topic 14 — Application Layer", difficulty: "easy",
+    category: "general",
+    text: "Which of these is a common peer-to-peer application/network?",
+    options: ["BitTorrent", "HTTP", "DHCP", "DNS"],
+    answer: 0,
+    explanation: "BitTorrent is a well-known P2P file-sharing network. HTTP, DHCP, and DNS are all client-server application protocols."
+  },
+  {
+    topic: "Topic 14 — Application Layer", difficulty: "medium",
+    category: "syllabus",
+    text: "What are the three primary functions of the Presentation layer?",
+    options: ["Formatting/converting, compressing, and encrypting data", "Establishing, maintaining, and terminating sessions", "Assigning IP addresses, routing packets, and forwarding frames", "Segmenting data, sequencing, and acknowledging delivery"],
+    answer: 0,
+    explanation: "The Presentation layer formats data into a compatible form for the destination, compresses it for efficient transfer, and encrypts/decrypts it for secure transmission."
+  },
+  {
+    topic: "Topic 14 — Application Layer", difficulty: "medium",
+    category: "syllabus",
+    text: "What is the role of the Session layer?",
+    options: ["It formats and encrypts data for the destination application", "It creates, maintains, and restarts dialogs between source and destination applications", "It assigns port numbers to distinguish between applications", "It resolves domain names into IP addresses"],
+    answer: 1,
+    explanation: "The Session layer opens, manages, and closes ongoing dialogs (sessions) between applications, and can restart sessions that are disrupted or idle for too long."
+  },
+  {
+    topic: "Topic 14 — Application Layer", difficulty: "medium",
+    category: "syllabus",
+    text: "Which DNS resource record type holds an end device's IPv6 address?",
+    options: ["A", "NS", "AAAA", "MX"],
+    answer: 2,
+    explanation: "AAAA ('quad-A') records hold an IPv6 address. A records hold IPv4 addresses; NS records identify name servers; MX records identify mail servers."
+  },
+  {
+    topic: "Topic 14 — Application Layer", difficulty: "medium",
+    category: "syllabus",
+    text: "Which DNS resource record type identifies an authoritative name server?",
+    options: ["A", "NS", "AAAA", "MX"],
+    answer: 1,
+    explanation: "NS (Name Server) records identify the authoritative name server responsible for a domain."
+  },
+  {
+    topic: "Topic 14 — Application Layer", difficulty: "medium",
+    category: "syllabus",
+    text: "Which section of a DNS message contains the resource records that actually answer the query?",
+    options: ["Question", "Answer", "Authority", "Additional"],
+    answer: 1,
+    explanation: "The Answer section holds the resource records that directly answer the client's question. Question restates the query; Authority points to an authoritative server; Additional carries extra supporting records."
+  },
+  {
+    topic: "Topic 14 — Application Layer", difficulty: "medium",
+    category: "syllabus",
+    text: "What happens when a DNS server receives a query for a name outside its own zone?",
+    options: ["It fails the query immediately with no further action", "It forwards the request to another DNS server responsible for that zone", "It caches the query indefinitely until a match appears", "It falls back to resolving the name via DHCP instead"],
+    answer: 1,
+    explanation: "DNS is hierarchical — each server only manages its own zone. A request outside that zone gets forwarded to the appropriate server further up or across the hierarchy."
+  },
+  {
+    topic: "Topic 14 — Application Layer", difficulty: "medium",
+    category: "syllabus",
+    text: "What is the purpose of the nslookup command?",
+    options: ["To manually query configured DNS servers and troubleshoot name resolution", "To manually renew a DHCP lease on a client", "To display a device's ARP cache", "To trace the route packets take to a destination"],
+    answer: 0,
+    explanation: "nslookup lets a user manually query the DNS servers configured on their device to resolve a hostname, and is useful for troubleshooting name resolution issues."
+  },
+  {
+    topic: "Topic 14 — Application Layer", difficulty: "medium",
+    category: "syllabus",
+    text: "In the DHCP DORA process, what does the client do immediately after receiving a DHCPOFFER?",
+    options: ["It immediately begins using the offered address without further messages", "It sends a DHCPREQUEST identifying the specific server and lease it accepts", "It broadcasts a second DHCPDISCOVER to compare more offers", "It sends a DHCPACK to confirm the lease itself"],
+    answer: 1,
+    explanation: "After receiving one or more DHCPOFFER messages, the client sends a DHCPREQUEST naming the specific server and lease it has chosen to accept."
+  },
+  {
+    topic: "Topic 14 — Application Layer", difficulty: "hard",
+    category: "syllabus",
+    text: "A client receives DHCP offers from two different servers. What must it do next, and what message confirms the final lease?",
+    options: ["It must accept both offers simultaneously; DHCPACK confirms each", "It chooses one offer, sends a DHCPREQUEST naming that server, and receives a DHCPACK from the chosen server", "It rejects both and falls back to APIPA automatically", "It sends DHCPDISCOVER again until only one server responds"],
+    answer: 1,
+    explanation: "When multiple offers arrive, the client must choose one, then broadcasts a DHCPREQUEST identifying that specific server and offer. The chosen server then finalises the lease with a DHCPACK."
+  },
+  {
+    topic: "Topic 14 — Application Layer", difficulty: "hard",
+    category: "syllabus",
+    text: "Why might a chosen DHCP server respond with DHCPNAK instead of DHCPACK after receiving a DHCPREQUEST?",
+    options: ["Because the client's hardware does not support DHCPv6", "Because the offered lease is no longer valid, forcing the client to restart with a new DHCPDISCOVER", "Because the client requested an IPv6 address instead of IPv4", "Because the DNS server could not resolve the client's hostname"],
+    answer: 1,
+    explanation: "If the previously offered lease has since become invalid (e.g. already assigned elsewhere), the server responds with DHCPNAK, and the client must restart the whole process from DHCPDISCOVER."
+  },
+  {
+    topic: "Topic 14 — Application Layer", difficulty: "hard",
+    category: "general",
+    text: "How does a hybrid P2P application typically locate a resource stored on another peer?",
+    options: ["It queries an index server for the resource's location, then transfers the file directly peer-to-peer", "It relies exclusively on a dedicated central file server for every transfer", "It broadcasts an ARP request across the entire internet", "It uses DNS resource records to store the actual file content"],
+    answer: 0,
+    explanation: "Hybrid P2P systems use an index server only to look up where a resource is located; the actual file transfer then happens directly between peers, not through the index server."
+  },
+  {
+    topic: "Topic 14 — Application Layer", difficulty: "hard",
+    category: "syllabus",
+    text: "Why does DHCPv6 not supply a default gateway address to a client, unlike DHCPv4?",
+    options: ["IPv6 clients never require a default gateway at all", "The default gateway can only come dynamically from the router's Router Advertisement message", "DHCPv6 assigns the gateway using a separate DHCPACKv6 message type", "IPv6 gateways are always manually configured on every client"],
+    answer: 1,
+    explanation: "DHCPv6 provides addressing information but never a default gateway — that information is only ever obtained dynamically from the router's Router Advertisement (RA) message."
+  },
+  {
+    topic: "Topic 14 — Application Layer", difficulty: "hard",
+    category: "general",
+    text: "What is the fundamental architectural difference between how the client-server model and peer-to-peer model assign the 'server' role?",
+    options: ["Client-server fixes the server role to one dedicated device; P2P lets any peer act as a server on a per-request basis", "P2P always requires a dedicated central server, exactly like client-server", "Client-server networks cannot use TCP, only P2P networks can", "P2P networks never allow a device to act as a client, only as a server"],
+    answer: 0,
+    explanation: "Client-server architecture fixes one device as the dedicated server. P2P has no dedicated server — any peer can act as server or client depending on the specific request, sometimes both at once."
+  },
+
+  // ══════════════════════════════════════════════════════════════════════════
   // ASSIGNMENT 1 — Journey of a Packet
   // ══════════════════════════════════════════════════════════════════════════
   {
@@ -6021,13 +6921,17 @@ document.querySelectorAll("#diff-group .sel-btn").forEach(btn => {
 function getFilteredPool(topic, diff, cat) {
   return questionPool.filter(q => {
     const topicMatch = topic === "all"
-      || (topic === "topic1" && q.topic.includes("Topic 1"))
+      || (topic === "topic1" && q.topic.includes("Topic 1 "))
       || (topic === "topic2" && q.topic.includes("Topic 2"))
       || (topic === "topic3" && q.topic.includes("Topic 3"))
       || (topic === "topic4" && q.topic.includes("Topic 4"))
       || (topic === "topic5" && q.topic.includes("Topic 5"))
       || (topic === "topic6" && q.topic.includes("Topic 6"))
       || (topic === "topic7" && q.topic.includes("Topic 7"))
+      || (topic === "topic9" && q.topic.includes("Topic 9"))
+      || (topic === "topic10" && q.topic.includes("Topic 10"))
+      || (topic === "topic11" && q.topic.includes("Topic 11"))
+      || (topic === "topic14" && q.topic.includes("Topic 14"))
       || (topic === "assign1" && q.topic.includes("Assignment 1"));
 
     // Cumulative: easy = easy only, medium = easy+medium, hard = all
@@ -6112,7 +7016,7 @@ function switchTab(tab) {
 }
 
 function updateBadges() {
-  const topicLabels = { all: "All Topics", topic1: "Topic 1", topic2: "Topic 2", topic3: "Topic 3", topic4: "Topic 4", topic5: "Topic 5", topic6: "Topic 6", topic7: "Topic 7", assign1: "Assignment 1" };
+  const topicLabels = { all: "All Topics", topic1: "Topic 1", topic2: "Topic 2", topic3: "Topic 3", topic4: "Topic 4", topic5: "Topic 5", topic6: "Topic 6", topic7: "Topic 7", topic9: "Topic 9", topic10: "Topic 10", topic11: "Topic 11", topic14: "Topic 14", assign1: "Assignment 1" };
   const diffClass   = { easy: "badge-easy", medium: "badge-medium", hard: "badge-hard" };
   const catLabels   = { all: "All Questions", syllabus: "School Syllabus", general: "General" };
   const catClass    = { all: "", syllabus: "badge-syllabus", general: "badge-general" };
