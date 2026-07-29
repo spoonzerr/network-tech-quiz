@@ -8346,23 +8346,23 @@ const questionPool = [
     topic: "Written Test 2 — Exam Practice", difficulty: "easy",
     category: "syllabus",
     text: "[Section A] What is the dotted-decimal subnet mask for a /26 prefix?",
-    options: ["255.255.255.192", "255.255.255.240", "255.255.255.128", "255.255.255.224"],
-    answer: 0,
+    options: ["255.255.255.224", "255.255.255.240", "255.255.255.192", "255.255.255.128"],
+    answer: 2,
     explanation: "/26 leaves 6 host bits in the final octet: 11000000 = 192. The mask is 255.255.255.192."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "easy",
     category: "syllabus",
     text: "[Section A] How many usable host addresses does a /29 subnet provide?",
-    options: ["14", "4", "8", "6"],
-    answer: 3,
+    options: ["8", "6", "4", "14"],
+    answer: 1,
     explanation: "/29 leaves 3 host bits: 2^3 − 2 = 6 usable hosts, after removing the network and broadcast addresses."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "easy",
     category: "syllabus",
     text: "[Section A] What is the block size of a /27 subnet?",
-    options: ["32", "8", "16", "64"],
+    options: ["32", "8", "64", "16"],
     answer: 0,
     explanation: "Block size = 256 − 224 = 32, since a /27 mask is 255.255.255.224. Subnets start at .0, .32, .64, .96, and so on."
   },
@@ -8370,63 +8370,63 @@ const questionPool = [
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section A] How many /28 subnets can be created from a single /24 network?",
-    options: ["8", "32", "14", "16"],
-    answer: 3,
+    options: ["16", "8", "14", "32"],
+    answer: 0,
     explanation: "Moving from /24 to /28 borrows 4 bits: 2^4 = 16 subnets, each with 14 usable hosts."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "easy",
     category: "syllabus",
     text: "[Section A] Which prefix length provides exactly 2 usable host addresses for a point-to-point WAN link?",
-    options: ["/31", "/28", "/30", "/29"],
-    answer: 2,
+    options: ["/30", "/29", "/31", "/28"],
+    answer: 0,
     explanation: "/30 leaves 2 host bits: 2^2 − 2 = 2 usable addresses — exactly what a point-to-point link between two routers needs."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section A] When designing a VLSM scheme, which requirement must be allocated first?",
-    options: ["The subnet needing the most hosts", "The point-to-point WAN links", "The subnet listed first in the table", "The management VLAN for switches"],
-    answer: 0,
+    options: ["The point-to-point WAN links", "The subnet needing the most hosts", "The management VLAN for switches", "The subnet listed first in the table"],
+    answer: 1,
     explanation: "VLSM always allocates largest-first. Starting with small subnets fragments the address space so no contiguous block remains for the biggest requirement."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "easy",
     category: "syllabus",
     text: "[Section A] How many bits long is an IPv6 address?",
-    options: ["64", "128", "32", "256"],
-    answer: 1,
+    options: ["256", "32", "128", "64"],
+    answer: 2,
     explanation: "IPv6 addresses are 128 bits, written as 8 hextets of 4 hexadecimal digits each. IPv4 uses 32 bits."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "easy",
     category: "syllabus",
     text: "[Section A] Which prefix identifies an IPv6 link-local address?",
-    options: ["2000::/3", "fe80::/10", "ff02::/16", "fc00::/7"],
-    answer: 1,
+    options: ["fe80::/10", "2000::/3", "fc00::/7", "ff02::/16"],
+    answer: 0,
     explanation: "Link-local addresses fall in fe80::/10. Every IPv6-enabled interface has one, and it is never routed off the local link."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section A] Which IPv6 range is currently being assigned for global unicast addresses?",
-    options: ["fc00::/7", "fe80::/10", "2000::/3", "ff00::/8"],
-    answer: 2,
+    options: ["2000::/3", "ff00::/8", "fe80::/10", "fc00::/7"],
+    answer: 0,
     explanation: "Only 2000::/3 (addresses beginning with a decimal 2 or 3) is currently allocated for GUAs — about one-eighth of the total IPv6 space."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section A] Which IPv6 multicast address reaches every IPv6-enabled interface on a link?",
-    options: ["fe80::1", "ff02::5", "ff02::1", "ff02::2"],
-    answer: 2,
+    options: ["ff02::5", "fe80::1", "ff02::2", "ff02::1"],
+    answer: 3,
     explanation: "ff02::1 is the all-nodes multicast group, joined automatically by every IPv6 interface. ff02::2 is the narrower all-routers group."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section A] How many times may the double colon (::) appear in a single IPv6 address?",
-    options: ["Any number of times", "Not permitted at all", "Once only", "Twice at most"],
+    options: ["Twice at most", "Not permitted at all", "Once only", "Any number of times"],
     answer: 2,
     explanation: "The :: symbol stands for one run of all-zero hextets, and its length is inferred from what remains. Using it twice would make the address ambiguous."
   },
@@ -8434,55 +8434,55 @@ const questionPool = [
     topic: "Written Test 2 — Exam Practice", difficulty: "easy",
     category: "syllabus",
     text: "[Section A] How many bits does one hexadecimal digit represent in an IPv6 address?",
-    options: ["4", "2", "16", "8"],
-    answer: 0,
+    options: ["16", "4", "8", "2"],
+    answer: 1,
     explanation: "Each hex digit represents 4 bits, so a 16-bit hextet is written using 4 hexadecimal digits."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "easy",
     category: "syllabus",
     text: "[Section A] Which DNS resource record maps a hostname to an IPv6 address?",
-    options: ["A", "AAAA", "MX/SOA", "NS"],
-    answer: 1,
+    options: ["NS", "A", "MX/SOA", "AAAA"],
+    answer: 3,
     explanation: "AAAA ('quad-A') records hold IPv6 addresses. A records hold IPv4 addresses, MX identifies mail servers, and NS identifies name servers."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section A] Which port does a DHCP client use when requesting an address?",
-    options: ["80", "53", "68", "67"],
-    answer: 2,
+    options: ["53", "80", "67", "68"],
+    answer: 3,
     explanation: "DHCP uses UDP port 68 on the client and UDP port 67 on the server side."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "easy",
     category: "syllabus",
     text: "[Section A] What is the correct order of the four DHCP messages?",
-    options: ["Discover, Offer, Request, Ack", "Offer, Discover, Ack, Request", "Request, Discover, Offer, Ack", "Discover, Request, Offer, Ack"],
-    answer: 0,
+    options: ["Discover, Request, Offer, Ack", "Discover, Offer, Request, Ack", "Offer, Discover, Ack, Request", "Request, Discover, Offer, Ack"],
+    answer: 1,
     explanation: "The DORA sequence is Discover (client broadcast), Offer (server), Request (client), Acknowledge (server finalises the lease)."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "easy",
     category: "syllabus",
     text: "[Section A] Which port number does DNS use for standard name queries?",
-    options: ["25", "80", "53", "67"],
-    answer: 2,
+    options: ["67", "53", "25", "80"],
+    answer: 1,
     explanation: "DNS uses port 53 — UDP for typical short queries and TCP for larger responses such as zone transfers."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section A] Which OSI layer is responsible for encryption, compression, and data formatting?",
-    options: ["Transport", "Session", "Application layer", "Presentation"],
-    answer: 3,
+    options: ["Session", "Transport", "Presentation", "Application layer"],
+    answer: 2,
     explanation: "The Presentation layer performs three functions: formatting data for the destination, compressing it, and encrypting or decrypting it."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section A] In a peer-to-peer network, what role can each connected device take?",
-    options: ["Neither, only relaying", "Client only, never server", "Both client and server", "Server only, never client"],
+    options: ["Server only, never client", "Client only, never server", "Both client and server", "Neither, only relaying"],
     answer: 2,
     explanation: "In P2P, every peer can act as both client and server, with the role set per request. No dedicated server is required."
   },
@@ -8490,15 +8490,15 @@ const questionPool = [
     topic: "Written Test 2 — Exam Practice", difficulty: "easy",
     category: "syllabus",
     text: "[Section A] Which device stops a broadcast from propagating any further?",
-    options: ["A Layer 2 switch", "An access point", "A network hub", "A router"],
-    answer: 3,
+    options: ["A router", "A network hub", "A Layer 2 switch", "An access point"],
+    answer: 0,
     explanation: "Routers do not forward broadcasts. Each router interface bounds its own broadcast domain, whereas switches and hubs flood broadcasts out every other port."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "easy",
     category: "syllabus",
     text: "[Section A] What does ARP resolve?",
-    options: ["A port number to a service", "An IP address to a MAC", "A hostname to an IP", "A MAC address to an IP"],
+    options: ["A hostname to an IP", "An IP address to a MAC", "A MAC address to an IP", "A port number to a service"],
     answer: 1,
     explanation: "ARP maps a known IPv4 address to the MAC address of the device holding it. RARP performs the reverse, and DNS resolves hostnames."
   },
@@ -8506,23 +8506,23 @@ const questionPool = [
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section A] When does a host send traffic to its default gateway?",
-    options: ["Only for DNS and DHCP traffic", "When the destination is on another network", "For every packet it sends out", "Only when an ARP request has already timed out"],
-    answer: 1,
+    options: ["Only for DNS and DHCP traffic", "For every packet it sends out", "Only when an ARP request has already timed out", "When the destination is on another network"],
+    answer: 3,
     explanation: "The host ANDs its own address and the destination with the subnet mask. If the network portions differ, the destination is remote and the frame goes to the gateway's MAC."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section A] What does a switch do with a frame whose destination MAC is not in its table?",
-    options: ["Discards the frame immediately", "Forwards it to the default gateway", "Returns it to the sending device", "Floods it out all other ports"],
-    answer: 3,
+    options: ["Discards the frame immediately", "Floods it out all other ports", "Returns it to the sending device", "Forwards it to the default gateway"],
+    answer: 1,
     explanation: "This is unknown unicast flooding: the switch sends the frame out every port except the one it arrived on, hoping the destination replies so it can learn the MAC."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section A] Which EtherType value indicates that an Ethernet frame carries an IPv4 packet?",
-    options: ["0x8100", "0x86DD", "0x0800", "0x0806"],
+    options: ["0x86DD", "0x0806", "0x0800", "0x8100"],
     answer: 2,
     explanation: "0x0800 = IPv4, 0x0806 = ARP, 0x86DD = IPv6, and 0x8100 marks an 802.1Q VLAN-tagged frame."
   },
@@ -8530,16 +8530,16 @@ const questionPool = [
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section A] Which device decrements the TTL field of an IP packet?",
-    options: ["Every switch in the path", "Every router in the path", "Only the source host", "Only the destination host"],
-    answer: 1,
+    options: ["Every router in the path", "Only the destination host", "Only the source host", "Every switch in the path"],
+    answer: 0,
     explanation: "Each router decrements TTL by 1. At zero the packet is discarded and an ICMP Time Exceeded message goes back to the source, preventing infinite routing loops."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section A] Which address does a host self-assign when no DHCP server responds?",
-    options: ["192.168.0.1", "255.255.255.255", "169.254.x.x", "127.0.0.1"],
-    answer: 2,
+    options: ["169.254.x.x", "255.255.255.255", "127.0.0.1", "192.168.0.1"],
+    answer: 0,
     explanation: "APIPA assigns an address from 169.254.0.0/16. It permits link-local communication only — there is no gateway, so the host cannot reach other networks."
   },
 
@@ -8714,23 +8714,23 @@ const questionPool = [
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section B · Scenario 1] Base network 192.168.100.0/24. Requirements: Sales 50 hosts, Admin 25, IT 10, WAN link 2. Which mask does Sales receive?",
-    options: ["/26 — 62 usable hosts", "/25 — 126 usable hosts", "/27 — 30 usable hosts", "/24 — 254 usable hosts"],
-    answer: 0,
+    options: ["/24 — 254 usable hosts", "/27 — 30 usable hosts", "/25 — 126 usable hosts", "/26 — 62 usable hosts"],
+    answer: 3,
     explanation: "50 hosts needs 6 host bits (2^6 − 2 = 62). A /27 gives only 30, which is too few. /26 is the smallest mask that satisfies 50 hosts."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section B · Scenario 1] Continuing, Sales is allocated 192.168.100.0/26. What is the network address for Admin (25 hosts)?",
-    options: ["192.168.100.128", "192.168.100.96", "192.168.100.64", "192.168.100.32"],
-    answer: 2,
+    options: ["192.168.100.32", "192.168.100.64", "192.168.100.96", "192.168.100.128"],
+    answer: 1,
     explanation: "The /26 occupies .0–.63, so the next free address is .64. Admin needs 25 hosts, which fits a /27 (30 usable): 192.168.100.64/27."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section B · Scenario 1] What is the broadcast address of the Admin subnet 192.168.100.64/27?",
-    options: ["192.168.100.96", "192.168.100.95", "192.168.100.127", "192.168.100.94"],
+    options: ["192.168.100.96", "192.168.100.95", "192.168.100.94", "192.168.100.127"],
     answer: 1,
     explanation: "A /27 has a block size of 32, so the subnet spans .64–.95. The last address in the block, .95, is the broadcast address."
   },
@@ -8738,7 +8738,7 @@ const questionPool = [
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section B · Scenario 1] What is the network address of the IT subnet (10 hosts), allocated after Admin?",
-    options: ["192.168.100.112", "192.168.100.128", "192.168.100.80", "192.168.100.96"],
+    options: ["192.168.100.80", "192.168.100.128", "192.168.100.112", "192.168.100.96"],
     answer: 3,
     explanation: "Admin's /27 ends at .95, so the next free address is .96. IT needs 10 hosts, which fits a /28 (14 usable): 192.168.100.96/28."
   },
@@ -8746,39 +8746,39 @@ const questionPool = [
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section B · Scenario 1] What is the last usable host address in the IT subnet 192.168.100.96/28?",
-    options: ["192.168.100.109", "192.168.100.111", "192.168.100.112", "192.168.100.110"],
-    answer: 3,
+    options: ["192.168.100.110", "192.168.100.109", "192.168.100.112", "192.168.100.111"],
+    answer: 0,
     explanation: "A /28 block size is 16, so the subnet spans .96–.111. The broadcast is .111, making .110 the last usable host address."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section B · Scenario 1] Where does the 2-host WAN link fall, allocated last?",
-    options: ["192.168.100.116/30", "192.168.100.108/30", "192.168.100.120/30", "192.168.100.112/30"],
-    answer: 3,
+    options: ["192.168.100.108/30", "192.168.100.112/30", "192.168.100.120/30", "192.168.100.116/30"],
+    answer: 1,
     explanation: "IT's /28 ends at .111, so the next free address is .112. A 2-host link needs a /30 (block size 4): 192.168.100.112/30, spanning .112–.115."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "hard",
     category: "syllabus",
     text: "[Section B · Scenario 1] After all four subnets are allocated, what is the first address still free for future growth?",
-    options: ["192.168.100.116", "192.168.100.120", "192.168.100.115", "192.168.100.128"],
-    answer: 0,
+    options: ["192.168.100.128", "192.168.100.120", "192.168.100.116", "192.168.100.115"],
+    answer: 2,
     explanation: "The WAN /30 spans .112–.115, with .115 as its broadcast. The next entirely unallocated address is .116."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "hard",
     category: "syllabus",
     text: "[Section B · Scenario 2] Base network 172.16.0.0/22. Requirements: HQ 500 hosts, Branch 200, Lab 100, WAN 2. Which mask does HQ receive?",
-    options: ["/24 — 254 usable hosts", "/23 — 510 usable hosts", "/22 — 1022 usable hosts", "/25 — 126 usable hosts"],
-    answer: 1,
+    options: ["/25 — 126 usable hosts", "/24 — 254 usable hosts", "/22 — 1022 usable hosts", "/23 — 510 usable hosts"],
+    answer: 3,
     explanation: "500 hosts requires 9 host bits (2^9 − 2 = 510). That is a /23. A /24 provides only 254, which is insufficient."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "hard",
     category: "syllabus",
     text: "[Section B · Scenario 2] HQ takes 172.16.0.0/23. What is its broadcast address?",
-    options: ["172.16.2.255", "172.16.1.254", "172.16.0.255", "172.16.1.255"],
+    options: ["172.16.0.255", "172.16.2.255", "172.16.1.254", "172.16.1.255"],
     answer: 3,
     explanation: "A /23 spans two full third-octet blocks: 172.16.0.0 through 172.16.1.255. The final address, 172.16.1.255, is the broadcast."
   },
@@ -8786,47 +8786,47 @@ const questionPool = [
     topic: "Written Test 2 — Exam Practice", difficulty: "hard",
     category: "syllabus",
     text: "[Section B · Scenario 2] What network address does Branch (200 hosts) receive next?",
-    options: ["172.16.2.0/25", "172.16.2.0/24", "172.16.1.0/24", "172.16.3.0/24"],
-    answer: 1,
+    options: ["172.16.2.0/24", "172.16.2.0/25", "172.16.1.0/24", "172.16.3.0/24"],
+    answer: 0,
     explanation: "HQ's /23 ends at 172.16.1.255, so the next free address is 172.16.2.0. Branch needs 200 hosts, which fits a /24 (254 usable)."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "hard",
     category: "syllabus",
     text: "[Section B · Scenario 2] What network address and mask does Lab (100 hosts) receive?",
-    options: ["172.16.2.128/25", "172.16.4.0/25", "172.16.3.0/26", "172.16.3.0/25"],
-    answer: 3,
+    options: ["172.16.3.0/26", "172.16.3.0/25", "172.16.4.0/25", "172.16.2.128/25"],
+    answer: 1,
     explanation: "Branch's /24 ends at 172.16.2.255, so the next free address is 172.16.3.0. 100 hosts needs 7 host bits (126 usable), giving 172.16.3.0/25."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "hard",
     category: "syllabus",
     text: "[Section B · Scenario 2] Where does the WAN /30 fall, and does it still fit inside the original /22?",
-    options: ["172.16.3.128/30 — no, it overflows the /22", "172.16.3.126/30 — yes, it fits", "172.16.4.0/30 — yes, it fits", "172.16.3.128/30 — yes, it fits"],
-    answer: 3,
+    options: ["172.16.3.128/30 — yes, it fits", "172.16.3.126/30 — yes, it fits", "172.16.3.128/30 — no, it overflows the /22", "172.16.4.0/30 — yes, it fits"],
+    answer: 0,
     explanation: "Lab's /25 ends at 172.16.3.127, so the WAN takes 172.16.3.128/30. The /22 spans 172.16.0.0–172.16.3.255, so this allocation fits with room to spare."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section B] A host is configured as 192.168.40.130 /26. What is its network address?",
-    options: ["192.168.40.64", "192.168.40.128", "192.168.40.192", "192.168.40.130"],
-    answer: 1,
+    options: ["192.168.40.130", "192.168.40.64", "192.168.40.128", "192.168.40.192"],
+    answer: 2,
     explanation: "A /26 has a block size of 64, so subnets start at .0, .64, .128, .192. Address .130 falls inside the .128–.191 block."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section B] For host 192.168.40.130 /26, what is the broadcast address of its subnet?",
-    options: ["192.168.40.255", "192.168.40.191", "192.168.40.190", "192.168.40.192"],
-    answer: 1,
+    options: ["192.168.40.255", "192.168.40.190", "192.168.40.191", "192.168.40.192"],
+    answer: 2,
     explanation: "The subnet spans .128–.191, so .191 is the broadcast address and .190 is the last usable host."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section B] A host is configured as 10.5.68.200 /21. What is its network address?",
-    options: ["10.5.68.0", "10.5.0.0", "10.5.72.0", "10.5.64.0"],
+    options: ["10.5.68.0", "10.5.72.0", "10.5.0.0", "10.5.64.0"],
     answer: 3,
     explanation: "A /21 gives a third-octet block size of 8: 64, 72, 80... The value 68 falls inside the 64–71 block, so the network address is 10.5.64.0."
   },
@@ -8834,104 +8834,104 @@ const questionPool = [
     topic: "Written Test 2 — Exam Practice", difficulty: "hard",
     category: "syllabus",
     text: "[Section B] Continuing, what is the broadcast address for 10.5.68.200 /21?",
-    options: ["10.5.68.255", "10.5.72.255", "10.5.71.254", "10.5.71.255"],
-    answer: 3,
+    options: ["10.5.71.254", "10.5.71.255", "10.5.68.255", "10.5.72.255"],
+    answer: 1,
     explanation: "The /21 spans 10.5.64.0 through 10.5.71.255, so the broadcast address is 10.5.71.255 and the last usable host is 10.5.71.254."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section B] Are 192.168.1.100/26 and 192.168.1.150/26 in the same subnet?",
-    options: ["No — .100 is in .64–.127 and .150 is in .128–.191", "Yes — both are inside 192.168.1.0", "No — .150 is reserved as the subnet broadcast address", "Yes — a /26 covers all 254 addresses"],
-    answer: 0,
+    options: ["No — .150 is reserved as the subnet broadcast address", "Yes — both are inside 192.168.1.0", "No — .100 is in .64–.127 and .150 is in .128–.191", "Yes — a /26 covers all 254 addresses"],
+    answer: 2,
     explanation: "With a block size of 64 the subnets are .0–.63, .64–.127, .128–.191 and .192–.255. The two hosts land in different blocks, so a router is required between them."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section B] 192.168.7.0/24 is divided into /27 subnets. What is the network address of the 5th subnet?",
-    options: ["192.168.7.128", "192.168.7.112", "192.168.7.160", "192.168.7.96"],
-    answer: 0,
+    options: ["192.168.7.112", "192.168.7.96", "192.168.7.160", "192.168.7.128"],
+    answer: 3,
     explanation: "A /27 block size is 32, so subnets start at .0, .32, .64, .96, .128. The 5th subnet's network address is 192.168.7.128."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section B] How many usable host addresses in total are lost to network and broadcast addresses when a /24 is split into eight /27 subnets?",
-    options: ["2 addresses", "8 addresses", "32 addresses", "16 addresses"],
-    answer: 3,
+    options: ["16 addresses", "8 addresses", "2 addresses", "32 addresses"],
+    answer: 0,
     explanation: "Each of the 8 subnets loses 2 addresses (network + broadcast), so 8 × 2 = 16 addresses are unusable in total — 254 usable drops to 240."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "hard",
     category: "syllabus",
     text: "[Section B] Four LANs of 25 hosts and three WAN links of 2 hosts each are given a uniform /27 mask. How many addresses are wasted on the WAN links?",
-    options: ["90 addresses", "28 addresses", "84 addresses", "56 addresses"],
-    answer: 2,
+    options: ["84 addresses", "28 addresses", "90 addresses", "56 addresses"],
+    answer: 0,
     explanation: "Each /27 provides 32 total addresses but a WAN link needs only 4 (a /30). That wastes 28 per link, and 28 × 3 = 84 addresses across the three links."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "hard",
     category: "syllabus",
     text: "[Section B] An organisation needs at least 40 subnets from 172.20.0.0/16 while keeping subnets as large as possible. Which prefix should it use?",
-    options: ["/23 — 128 subnets of 510 hosts", "/24 — 256 subnets of 254 hosts", "/22 — 64 subnets of 1022 hosts", "/21 — 32 subnets of 2046 hosts"],
-    answer: 2,
+    options: ["/21 — 32 subnets of 2046 hosts", "/22 — 64 subnets of 1022 hosts", "/24 — 256 subnets of 254 hosts", "/23 — 128 subnets of 510 hosts"],
+    answer: 1,
     explanation: "Borrowing 5 bits gives only 32 subnets, short of 40. Borrowing 6 gives 2^6 = 64 subnets (a /22) with 1022 hosts each — the fewest bits borrowed that meets the requirement, so hosts per subnet stay maximal."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "hard",
     category: "syllabus",
     text: "[Section B] Given 192.168.1.192/26, what are the first two /30 subnets created inside it?",
-    options: ["192.168.1.196/30 and 192.168.1.200/30", "192.168.1.192/30 and 192.168.1.194/30", "192.168.1.192/30 and 192.168.1.196/30", "192.168.1.193/30 and 192.168.1.197/30"],
-    answer: 2,
+    options: ["192.168.1.192/30 and 192.168.1.196/30", "192.168.1.193/30 and 192.168.1.197/30", "192.168.1.196/30 and 192.168.1.200/30", "192.168.1.192/30 and 192.168.1.194/30"],
+    answer: 0,
     explanation: "A /30 has a block size of 4, so blocks inside the /26 start at .192, .196, .200 and so on. The first two are 192.168.1.192/30 and 192.168.1.196/30."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "hard",
     category: "syllabus",
     text: "[Section B] 10.0.0.0/8 is subnetted with a /20 mask. How many subnets result, and how many usable hosts does each hold?",
-    options: ["4,096 subnets of 4,096 hosts", "2,048 subnets of 8,190 hosts", "1,024 subnets of 4,094 hosts", "4,096 subnets of 4,094 hosts"],
-    answer: 3,
+    options: ["1,024 subnets of 4,094 hosts", "4,096 subnets of 4,096 hosts", "4,096 subnets of 4,094 hosts", "2,048 subnets of 8,190 hosts"],
+    answer: 2,
     explanation: "Going from /8 to /20 borrows 12 bits: 2^12 = 4,096 subnets. Twelve host bits remain: 2^12 − 2 = 4,094 usable hosts each."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section B] Performing 192.168.10.150 AND 255.255.255.192, what result does the ANDing produce?",
-    options: ["192.168.10.192", "192.168.10.128", "192.168.10.64", "192.168.10.150"],
-    answer: 1,
+    options: ["192.168.10.128", "192.168.10.64", "192.168.10.192", "192.168.10.150"],
+    answer: 0,
     explanation: "In the last octet 150 = 10010110 and 192 = 11000000. ANDing gives 10000000 = 128, so the network address is 192.168.10.128."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "hard",
     category: "syllabus",
     text: "[Section B] A subnet must support 300 hosts. What is the longest prefix (smallest subnet) that will work?",
-    options: ["/23 — 510 usable hosts", "/25 — 126 usable hosts", "/22 — 1022 usable hosts", "/24 — 254 usable hosts"],
-    answer: 0,
+    options: ["/22 — 1022 usable hosts", "/25 — 126 usable hosts", "/24 — 254 usable hosts", "/23 — 510 usable hosts"],
+    answer: 3,
     explanation: "A /24 offers only 254 usable hosts, which is short of 300. Nine host bits give 2^9 − 2 = 510, so /23 is the smallest subnet that fits."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "hard",
     category: "syllabus",
     text: "[Section B · Scenario 3] Base 10.10.10.0/24. After LAN-A /26, LAN-B /27 and LAN-C /28 are allocated in order, two /30 WAN links follow. What are their network addresses?",
-    options: ["10.10.10.116/30 and 10.10.10.120/30", "10.10.10.112/30 and 10.10.10.116/30", "10.10.10.108/30 and 10.10.10.112/30", "10.10.10.110/30 and 10.10.10.114/30"],
-    answer: 1,
+    options: ["10.10.10.110/30 and 10.10.10.114/30", "10.10.10.108/30 and 10.10.10.112/30", "10.10.10.116/30 and 10.10.10.120/30", "10.10.10.112/30 and 10.10.10.116/30"],
+    answer: 3,
     explanation: "The /26 spans .0–.63, the /27 spans .64–.95 and the /28 spans .96–.111. The next free address is .112, so the two /30 links are 10.10.10.112/30 and 10.10.10.116/30."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "hard",
     category: "syllabus",
     text: "[Section B] Why is 172.16.5.63 unusable as a host address on the subnet 172.16.5.0/26?",
-    options: ["It is the subnet's network address", "It is reserved for the default gateway", "It is the subnet's broadcast address", "It sits outside the subnet's range"],
-    answer: 2,
+    options: ["It is the subnet's network address", "It sits outside the subnet's range", "It is reserved for the default gateway", "It is the subnet's broadcast address"],
+    answer: 3,
     explanation: "With a /26 block size of 64, the first subnet spans .0–.63. Address .63 is the last in that block, making it the broadcast address, which cannot be assigned."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section B] Which subnet mask should be written alongside a /28 prefix in an addressing table?",
-    options: ["255.255.255.192", "255.255.255.240", "255.255.255.224", "255.255.255.248"],
-    answer: 1,
+    options: ["255.255.255.224", "255.255.255.248", "255.255.255.192", "255.255.255.240"],
+    answer: 3,
     explanation: "/28 leaves 4 host bits, so the final octet is 11110000 = 240. The mask is 255.255.255.240."
   },
 
@@ -8942,7 +8942,7 @@ const questionPool = [
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section C] A PC shows the address 169.254.12.8 and cannot reach the internet. What has happened, and why is there no internet access?",
-    options: ["The NIC driver has failed and completely disabled the network interface card", "The subnet mask was typed incorrectly during setup", "DHCP failed, so APIPA self-assigned a link-local address with no gateway", "The DNS server is offline, so names cannot resolve"],
+    options: ["The subnet mask was typed incorrectly during setup", "The NIC driver has failed and completely disabled the network interface card", "DHCP failed, so APIPA self-assigned a link-local address with no gateway", "The DNS server is offline, so names cannot resolve"],
     answer: 2,
     explanation: "169.254.x.x is APIPA, used when no DHCP server responds. APIPA supplies no default gateway and no DNS, so the host can only talk to other APIPA devices on the same link."
   },
@@ -8950,87 +8950,87 @@ const questionPool = [
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section C] A user can ping 142.250.70.14 successfully but cannot open the site by name. What is the fault, and which tool confirms it?",
-    options: ["DNS resolution failure — confirm using nslookup", "Routing failure — confirm using traceroute", "Physical link failure — confirm using ipconfig /all", "Gateway failure — confirm using arp -a"],
-    answer: 0,
+    options: ["Physical link failure — confirm using ipconfig /all", "Routing failure — confirm using traceroute", "Gateway failure — confirm using arp -a", "DNS resolution failure — confirm using nslookup"],
+    answer: 3,
     explanation: "Reaching the host by IP proves routing and connectivity work, so the fault is name resolution. nslookup queries the configured DNS servers directly to confirm whether the name resolves."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section C] Host A (192.168.1.10/24) must send data to Host B (10.0.0.5/24). Describe what Host A does first.",
-    options: ["ANDs both addresses with its mask, finds they differ, and sends to its gateway", "ARPs directly for Host B's MAC address", "Queries DNS to convert Host B's address into a MAC", "Broadcasts the packet out to every single device connected to the local segment first"],
-    answer: 0,
+    options: ["Broadcasts the packet out to every single device connected to the local segment first", "ANDs both addresses with its mask, finds they differ, and sends to its gateway", "ARPs directly for Host B's MAC address", "Queries DNS to convert Host B's address into a MAC"],
+    answer: 1,
     explanation: "The host ANDs its own IP and the destination with its subnet mask. 192.168.1.0 and 10.0.0.0 differ, so the destination is remote — the frame is addressed to the default gateway's MAC while the destination IP stays 10.0.0.5."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section C] A technician tries to assign 192.168.5.127 to a PC on the 192.168.5.0/25 network and the system rejects it. Explain why.",
-    options: ["It is the broadcast address of that /25 subnet", "It is reserved as the network's default gateway", "Addresses above .100 are reserved by DHCP", "The address belongs to a different subnet entirely"],
-    answer: 0,
+    options: ["Addresses above .100 are reserved by DHCP", "The address belongs to a different subnet entirely", "It is reserved as the network's default gateway", "It is the broadcast address of that /25 subnet"],
+    answer: 3,
     explanation: "A /25 has a block size of 128, so the first subnet spans .0–.127. Address .127 is the last in the block and therefore the broadcast address, which can never be assigned to a host."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section C] A company has one /24 block, four LANs of ~50 hosts, and six point-to-point WAN links. Why is VLSM the correct choice here?",
-    options: ["It lets WAN links use /30s instead of wasting a full LAN-sized block each", "It increases the number of addresses inside the /24", "It completely removes the need for any routers between the four LAN segments", "It automatically assigns addresses to every host"],
-    answer: 0,
+    options: ["It completely removes the need for any routers between the four LAN segments", "It automatically assigns addresses to every host", "It lets WAN links use /30s instead of wasting a full LAN-sized block each", "It increases the number of addresses inside the /24"],
+    answer: 2,
     explanation: "A uniform mask sized for 50-host LANs would give each 2-host WAN link the same large block, wasting most of it. VLSM assigns /26s to the LANs and /30s to the WAN links, fitting everything inside the single /24."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section C] An IPv6 host shows two addresses: one beginning 2001:db8 and one beginning fe80. Explain both.",
-    options: ["Both are global unicast addresses issued by two entirely different ISPs", "fe80 is the primary address and 2001:db8 is a backup", "One is IPv4-mapped and the other is a multicast group", "2001:db8 is a routable GUA; fe80 is the mandatory link-local address"],
-    answer: 3,
+    options: ["Both are global unicast addresses issued by two entirely different ISPs", "fe80 is the primary address and 2001:db8 is a backup", "2001:db8 is a routable GUA; fe80 is the mandatory link-local address", "One is IPv4-mapped and the other is a multicast group"],
+    answer: 2,
     explanation: "Every IPv6 interface holds at least two unicast addresses: a GUA (2000::/3) that is globally routable, and a link-local address (fe80::/10) that is mandatory, auto-generated, and valid only on that link."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section C] A frame arrives at a switch with a destination MAC not in its table. Describe the switch's two actions.",
-    options: ["It learns the source MAC into its table, then floods the frame out all other ports", "It buffers the frame until the destination announces itself", "It forwards the frame straight on to the default gateway router for onward processing", "It drops the frame and sends an error to the sender"],
-    answer: 0,
+    options: ["It forwards the frame straight on to the default gateway router for onward processing", "It learns the source MAC into its table, then floods the frame out all other ports", "It drops the frame and sends an error to the sender", "It buffers the frame until the destination announces itself"],
+    answer: 1,
     explanation: "A switch always learns from the source MAC, recording it against the ingress port. Since the destination is unknown, it then floods the frame out every port except the one it arrived on."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "hard",
     category: "syllabus",
     text: "[Section C] A PC has the wrong default gateway configured. Explain exactly where communication to a remote server breaks down.",
-    options: ["The PC ARPs for the wrong IP, never learns a valid MAC, and the frame is never sent", "DNS fails first, so the destination IP is never resolved", "The router silently discards the packet after decrementing its TTL field value down to zero", "The server rejects the frame due to a bad source address"],
-    answer: 0,
+    options: ["DNS fails first, so the destination IP is never resolved", "The PC ARPs for the wrong IP, never learns a valid MAC, and the frame is never sent", "The server rejects the frame due to a bad source address", "The router silently discards the packet after decrementing its TTL field value down to zero"],
+    answer: 1,
     explanation: "The PC correctly determines the destination is remote, then ARPs for the configured gateway IP. If no device holds that address the ARP times out and no frame leaves the host — the packet never reaches any router."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "hard",
     category: "syllabus",
     text: "[Section C] Explain what changes and what stays the same in a packet as it crosses three routers.",
-    options: ["Both IP and MAC addresses change at every hop", "Source and destination IPs stay fixed; MAC addresses are rewritten and TTL decrements each hop", "Only the TTL changes; all addressing stays identical", "The IP addresses change at each hop while the MAC addresses remain completely constant end-to-end"],
-    answer: 1,
+    options: ["Both IP and MAC addresses change at every hop", "The IP addresses change at each hop while the MAC addresses remain completely constant end-to-end", "Source and destination IPs stay fixed; MAC addresses are rewritten and TTL decrements each hop", "Only the TTL changes; all addressing stays identical"],
+    answer: 2,
     explanation: "IP addressing is end-to-end and does not change. Each router strips the incoming frame and builds a new one with its own source MAC and the next hop's destination MAC, decrementing TTL by one each time."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "hard",
     category: "syllabus",
     text: "[Section C] Two DHCP servers respond to one client. Describe how the conflict resolves.",
-    options: ["The client discards both offers and self-assigns via APIPA", "The client picks one offer and broadcasts a DHCPREQUEST so the other server reclaims its address", "The two servers negotiate directly with each other and one of them withdraws its offer automatically", "The client accepts both leases and uses them alternately"],
-    answer: 1,
+    options: ["The client discards both offers and self-assigns via APIPA", "The two servers negotiate directly with each other and one of them withdraws its offer automatically", "The client accepts both leases and uses them alternately", "The client picks one offer and broadcasts a DHCPREQUEST so the other server reclaims its address"],
+    answer: 3,
     explanation: "The client selects one DHCPOFFER and broadcasts a DHCPREQUEST naming that server. Broadcasting lets the unchosen server see its offer was declined and return the reserved address to its pool. The chosen server replies with DHCPACK."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "hard",
     category: "syllabus",
     text: "[Section C] A new subnet is added but its hosts cannot reach the rest of the network, though they communicate locally. What is the most likely cause?",
-    options: ["The switch has run out of MAC table entries", "The subnet mask is too large for the address block", "The hosts were given static rather than DHCP addresses", "No router interface or route exists for the new subnet"],
-    answer: 3,
+    options: ["The subnet mask is too large for the address block", "The switch has run out of MAC table entries", "No router interface or route exists for the new subnet", "The hosts were given static rather than DHCP addresses"],
+    answer: 2,
     explanation: "Local communication working proves Layer 1 and 2 are fine. Traffic leaving the subnet needs a router interface acting as the gateway and a route to the destination — without them, off-subnet traffic has nowhere to go."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "hard",
     category: "syllabus",
     text: "[Section C] Why does an ARP request never reach a server on a remote network?",
-    options: ["ARP requests always expire before they can ever leave the local subnet boundary", "ARP uses Layer 2 broadcasts, and routers do not forward broadcast frames", "The switch filters ARP frames destined for other networks", "The server's NIC ignores all incoming ARP traffic"],
+    options: ["The server's NIC ignores all incoming ARP traffic", "ARP uses Layer 2 broadcasts, and routers do not forward broadcast frames", "ARP requests always expire before they can ever leave the local subnet boundary", "The switch filters ARP frames destined for other networks"],
     answer: 1,
     explanation: "An ARP request is broadcast to FF:FF:FF:FF:FF:FF and is confined to the local broadcast domain, which a router bounds. For remote destinations the host instead ARPs for its default gateway."
   },
@@ -9046,7 +9046,7 @@ const questionPool = [
     topic: "Written Test 2 — Exam Practice", difficulty: "hard",
     category: "syllabus",
     text: "[Section C] An engineer allocates the smallest VLSM subnets first and then cannot fit the largest LAN. Explain the error.",
-    options: ["Routers reject subnets configured out of size order", "Small subnets consume more addresses than large ones", "Small blocks fragment the space, leaving no contiguous block big enough", "The subnet masks all become mathematically invalid when built in that order"],
+    options: ["Routers reject subnets configured out of size order", "The subnet masks all become mathematically invalid when built in that order", "Small blocks fragment the space, leaving no contiguous block big enough", "Small subnets consume more addresses than large ones"],
     answer: 2,
     explanation: "VLSM requires each subnet to sit on a contiguous block aligned to its size. Allocating small subnets first scatters them, leaving only gaps too small for the largest requirement. Always allocate largest-first."
   },
@@ -9054,23 +9054,23 @@ const questionPool = [
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section C] Explain why a large flat network with hundreds of hosts performs poorly, and how subnetting fixes it.",
-    options: ["The available IP addresses simply run out over time; subnetting works by creating additional usable addresses for hosts", "Cables degrade over long distances; subnetting shortens them", "One large broadcast domain forces every host to process every broadcast; subnetting creates smaller domains", "Switches cannot learn more than 100 MAC addresses at once"],
-    answer: 2,
+    options: ["Cables degrade over long distances; subnetting shortens them", "One large broadcast domain forces every host to process every broadcast; subnetting creates smaller domains", "The available IP addresses simply run out over time; subnetting works by creating additional usable addresses for hosts", "Switches cannot learn more than 100 MAC addresses at once"],
+    answer: 1,
     explanation: "In a single broadcast domain every ARP and DHCP broadcast interrupts every host, consuming bandwidth and CPU. Subnetting splits the network into smaller broadcast domains separated by routers, which do not forward broadcasts."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "hard",
     category: "syllabus",
     text: "[Section C] An IPv6-only host must reach an IPv4-only legacy server. Which transition technique is required, and why not the others?",
-    options: ["NAT64 translation, because the server itself cannot speak IPv6", "Dual stack, since it runs both protocols at once", "Tunneling, because IPv6 is wrapped inside IPv4", "A link-local address assigned directly to the legacy IPv4 server"],
-    answer: 0,
+    options: ["Tunneling, because IPv6 is wrapped inside IPv4", "Dual stack, since it runs both protocols at once", "NAT64 translation, because the server itself cannot speak IPv6", "A link-local address assigned directly to the legacy IPv4 server"],
+    answer: 2,
     explanation: "Translation via NAT64 converts between the two address families. Dual stack would require the legacy server to run IPv6 itself, and tunneling only carries IPv6 traffic across an IPv4 transit network rather than converting it."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section C] Compress 2001:0DB8:0000:0000:0000:00A3:0000:1234 and state which rules you applied.",
-    options: ["2001:DB8:0000::A3:0:1234 — kept all leading zeros intact", "2001:DB8::A3:0:1234 — dropped leading zeros, then :: for the longest zero run", "2001:DB8:0:0:0:A3::1234 — applied :: to the single trailing zero hextet only here", "2001:DB8::A3::1234 — dropped zeros twice"],
+    options: ["2001:DB8::A3::1234 — dropped zeros twice", "2001:DB8::A3:0:1234 — dropped leading zeros, then :: for the longest zero run", "2001:DB8:0000::A3:0:1234 — kept all leading zeros intact", "2001:DB8:0:0:0:A3::1234 — applied :: to the single trailing zero hextet only here"],
     answer: 1,
     explanation: "Dropping leading zeros gives 2001:DB8:0:0:0:A3:0:1234. The longest run of zero hextets is the three before A3, so :: replaces those, giving 2001:DB8::A3:0:1234. The single later zero stays literal because :: may appear only once."
   },
@@ -9078,7 +9078,7 @@ const questionPool = [
     topic: "Written Test 2 — Exam Practice", difficulty: "hard",
     category: "syllabus",
     text: "[Section C] Explain why the router's link-local address, not its GUA, is recommended as the IPv6 default gateway.",
-    options: ["The LLA survives renumbering if the site's global prefix changes", "Only link-local addresses may ever appear in a host's routing table", "A GUA cannot be reached by hosts on the same link", "The LLA encrypts traffic passing through the gateway"],
+    options: ["The LLA survives renumbering if the site's global prefix changes", "A GUA cannot be reached by hosts on the same link", "The LLA encrypts traffic passing through the gateway", "Only link-local addresses may ever appear in a host's routing table"],
     answer: 0,
     explanation: "Link-local addresses are independent of the ISP-assigned prefix. If the site changes provider and renumbers, hosts using the router's LLA keep working — which is also why SLAAC and DHCPv6 advertise the LLA automatically."
   },
@@ -9086,17 +9086,833 @@ const questionPool = [
     topic: "Written Test 2 — Exam Practice", difficulty: "medium",
     category: "syllabus",
     text: "[Section C] A DNS server answers a repeated query instantly the second time. Explain the mechanism and one drawback.",
-    options: ["It cached the record; the drawback is serving stale data if the record changes", "It forwarded to a root server; the drawback is heavier load", "It guessed the address; the drawback is inaccuracy", "It rewrote the client's original query; the drawback is the added latency it causes"],
-    answer: 0,
+    options: ["It guessed the address; the drawback is inaccuracy", "It forwarded to a root server; the drawback is heavier load", "It cached the record; the drawback is serving stale data if the record changes", "It rewrote the client's original query; the drawback is the added latency it causes"],
+    answer: 2,
     explanation: "After resolving a name the server temporarily caches the mapping, so a repeat query is answered without walking the hierarchy. The trade-off is that if the record changes upstream, the cached copy is served until it expires."
   },
   {
     topic: "Written Test 2 — Exam Practice", difficulty: "hard",
     category: "syllabus",
     text: "[Section C] Why does a DHCP DISCOVER need a relay agent to cross a router, given DHCP is essential for hosts?",
-    options: ["Routers strip DHCP option fields from forwarded packets", "DHCP servers only accept requests arriving on port 68", "DISCOVER is a broadcast, and routers do not forward broadcasts", "The client's TTL expires long before the packet reaches the router"],
-    answer: 2,
+    options: ["The client's TTL expires long before the packet reaches the router", "DHCP servers only accept requests arriving on port 68", "Routers strip DHCP option fields from forwarded packets", "DISCOVER is a broadcast, and routers do not forward broadcasts"],
+    answer: 3,
     explanation: "A client with no address broadcasts its DISCOVER, and a router bounds the broadcast domain. A DHCP relay agent on the router interface receives the broadcast and forwards it as unicast to a DHCP server on another subnet."
+  },
+
+  // ══════════════════════════════════════════════════════════════════════════
+  // WRITTEN TEST 2 — SECTION A · Multiple Choice (additional)
+  // ══════════════════════════════════════════════════════════════════════════
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[Section A] Which switching method forwards a frame with the lowest possible latency?",
+    options: ["Adaptive switching, alternating each frame", "Fragment-free, reading the first 64 bytes", "Store-and-forward, checking the whole frame", "Cut-through, reading only the first 6 bytes"],
+    answer: 3,
+    explanation: "Cut-through forwards as soon as the destination MAC has been read, giving the lowest latency. It cannot check the FCS, so corrupt frames are passed on."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[Section A] Which switching method discards corrupted frames before forwarding them?",
+    options: ["Store-and-forward, since it verifies the FCS", "Fragment-free, since it reads just 64 bytes only", "Fast-forward, since it checks the EtherType", "Cut-through, since it reads the MAC first"],
+    answer: 0,
+    explanation: "Store-and-forward buffers the entire frame and validates the FCS before forwarding, so frames failing the check are dropped rather than propagated."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[Section A] How many bytes does fragment-free switching read before forwarding?",
+    options: ["The first 64 bytes of the whole frame", "The first 18 bytes of the whole frame", "The first 128 bytes of the whole frame", "The first 6 bytes of the whole frame"],
+    answer: 0,
+    explanation: "64 bytes is the Ethernet collision window, so reading that far filters out runts and collision fragments while staying faster than store-and-forward."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[Section A] What separates one collision domain from another?",
+    options: ["Each individual switch port used", "A VLAN configured on the switch", "A hub placed between the devices", "A router interface on the network"],
+    answer: 0,
+    explanation: "Every switch port is its own collision domain. Routers and VLANs separate broadcast domains, while a hub places all its ports in a single shared collision domain."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[Section A] What is required to create separate broadcast domains?",
+    options: ["A router interface or a VLAN", "An extra switch port per host", "A second cable to each device", "A longer subnet mask on hosts"],
+    answer: 0,
+    explanation: "Broadcast domains are bounded by routers, or by VLANs configured on a switch. Adding ordinary switch ports divides collision domains only."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section A] What happens to a switch when its CAM table is deliberately filled with forged MACs?",
+    options: ["It blocks all traffic on every port", "It floods frames out of every port", "It begins routing traffic at Layer 3", "It reboots to clear the stored entries"],
+    answer: 1,
+    explanation: "With no room to learn genuine addresses, the switch fails open and floods frames like a hub — allowing the attacker to capture traffic intended for others."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section A] Which feature limits how many MAC addresses a single switch port may learn?",
+    options: ["Dynamic ARP Inspection per VLAN", "Storm control on broadcast frames", "DHCP snooping on untrusted ports", "Port security applied to the port"],
+    answer: 3,
+    explanation: "Port security caps the number of MACs a port can learn and can shut the port down when exceeded, which directly defeats MAC flooding attacks."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section A] Which counter increases when one end of a link is full-duplex and the other half-duplex?",
+    options: ["CRC errors counted at the interface", "Late collisions at the half-duplex end", "Runt frames counted at the interface", "Giant frames counted at the interface port"],
+    answer: 1,
+    explanation: "The half-duplex side runs CSMA/CD and interprets the far end's simultaneous transmission as a collision detected after 64 bytes, which is recorded as a late collision."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "easy",
+    category: "syllabus",
+    text: "[Section A] How many bits long is a MAC address?",
+    options: ["32 bits, written as four decimals", "128 bits, written as 8 hextets", "48 bits, written as 12 hex digits", "64 bits, written as 16 hex digits"],
+    answer: 2,
+    explanation: "A MAC address is 48 bits — 6 bytes shown as 12 hexadecimal digits, for example F0-1F-AF-50-FD-C8."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[Section A] Which portion of a MAC address identifies the manufacturer?",
+    options: ["The last three bytes of the address", "The final single byte of the address", "The middle two bytes of the address", "The first three bytes of the address"],
+    answer: 3,
+    explanation: "The first 3 bytes form the Organisationally Unique Identifier, assigned by the IEEE to the vendor. The last 3 bytes identify the specific NIC."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[Section A] What is the minimum valid size of an Ethernet frame?",
+    options: ["46 bytes, matching the payload field size", "72 bytes, set by the header fields", "48 bytes, matching the MAC address", "64 bytes, set by collision detection"],
+    answer: 3,
+    explanation: "The 64-byte minimum exists so CSMA/CD can detect a collision before transmission ends. Shorter frames are runts and are discarded."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[Section A] What is the purpose of the FCS field in an Ethernet frame?",
+    options: ["To detect errors using a CRC check", "To synchronise the receiver clock rate", "To record the length of the payload", "To identify the Layer 3 protocol used"],
+    answer: 0,
+    explanation: "The 4-byte Frame Check Sequence carries a CRC value the receiver recomputes. A mismatch means the frame was corrupted in transit and it is discarded."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[Section A] Which EtherType value identifies an ARP message?",
+    options: ["0x8100 marks a VLAN-tagged frame", "0x0800 marks the frame as IPv4", "0x86DD marks the frame as IPv6", "0x0806 marks the frame as ARP"],
+    answer: 3,
+    explanation: "0x0806 tells the receiving NIC to pass the payload to the ARP process rather than to an IP handler."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[Section A] Which EtherType value identifies an IPv6 packet?",
+    options: ["0x0806 identifies IPv6 payloads", "0x0800 identifies IPv6 payloads", "0x8100 identifies IPv6 payloads", "0x86DD identifies IPv6 payloads"],
+    answer: 3,
+    explanation: "0x86DD marks an IPv6 payload. 0x0800 is IPv4, 0x0806 is ARP, and 0x8100 indicates an 802.1Q VLAN tag."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[Section A] Which ICMP message type is returned when a packet's TTL reaches zero?",
+    options: ["Type 11, the time exceeded reply", "Type 8, the echo request message", "Type 0, the echo reply message", "Type 3, destination unreachable"],
+    answer: 0,
+    explanation: "ICMP Type 11 Time Exceeded is sent by the router that decrements TTL to zero. Traceroute relies on exactly this behaviour to map each hop."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[Section A] Which ICMP type indicates a packet could not be delivered at all?",
+    options: ["Type 11, sent when TTL expires", "Type 3, destination unreachable", "Type 8, the standard echo request", "Type 0, the standard echo reply"],
+    answer: 1,
+    explanation: "ICMP Type 3 Destination Unreachable is returned when no route exists or the destination port is closed, unlike Type 11 which signals TTL expiry."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[Section A] Which IPv4 Protocol field value indicates a TCP payload?",
+    options: ["The value 4 indicates TCP data", "The value 1 indicates TCP data", "The value 6 indicates TCP data", "The value 17 indicates TCP data"],
+    answer: 2,
+    explanation: "The Protocol field uses 1 for ICMP, 6 for TCP and 17 for UDP, letting the destination pass the payload to the right transport handler."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[Section A] What is the DSCP field in an IPv4 header used for?",
+    options: ["Naming the upper-layer protocol used", "Counting how many hops have passed", "Marking packet priority for QoS use", "Verifying the integrity of the header"],
+    answer: 2,
+    explanation: "DSCP carries Quality of Service markings so routers can prioritise delay-sensitive traffic such as voice and video over ordinary data."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section A] Which fields together allow fragments of one packet to be reassembled?",
+    options: ["TTL, Protocol and the DSCP bits", "Version, IHL and header checksum", "Source IP, Dest IP and total length", "Identification, Offset and MF flag"],
+    answer: 3,
+    explanation: "Identification groups fragments belonging to one packet, Fragment Offset gives each its position, and the More Fragments flag marks whether more follow."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section A] Which field lets a NAT router return replies to the correct internal host?",
+    options: ["The source MAC of the sending host", "The source port in the TCP header", "The DSCP marking on each packet", "The TTL value inside the IP header"],
+    answer: 1,
+    explanation: "Port Address Translation records a unique source port per internal session, so the reply's destination port identifies which host should receive it."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "easy",
+    category: "syllabus",
+    text: "[Section A] Which address is the IPv4 loopback used to test the local TCP/IP stack?",
+    options: ["255.255.255.255 tests the stack", "192.168.0.1 tests the local stack", "127.0.0.1 tests the local stack", "169.254.0.1 tests the local stack"],
+    answer: 2,
+    explanation: "A ping to 127.0.0.1 never leaves the host and confirms the local TCP/IP stack is installed and functioning correctly."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "easy",
+    category: "syllabus",
+    text: "[Section A] Which private IPv4 range uses a /8 prefix?",
+    options: ["10.0.0.0 through 10.255.255.255", "192.168.0.0 through 192.168.255.255", "169.254.0.0 through 169.254.255.255", "172.16.0.0 through 172.31.255.255"],
+    answer: 0,
+    explanation: "The 10.0.0.0/8 block is the largest RFC 1918 range. 172.16.0.0/12 and 192.168.0.0/16 are the other two, while 169.254.0.0/16 is APIPA rather than private."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[Section A] Which prefix range identifies an IPv6 unique local address?",
+    options: ["fe80::/10 identifies these addresses", "fc00::/7 identifies these addresses", "ff00::/8 identifies these addresses", "2000::/3 identifies these addresses"],
+    answer: 1,
+    explanation: "Unique local addresses span fc00::/7 to fdff::/7 and are used within a site. They are not globally routed and are not a security mechanism."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[Section A] Which prefix identifies an IPv6 multicast address?",
+    options: ["ff00::/8 marks a multicast group", "2000::/3 marks a multicast group", "fc00::/7 marks a multicast group", "fe80::/10 marks a multicast group"],
+    answer: 0,
+    explanation: "All IPv6 multicast addresses begin ff00::/8. They may only ever be a destination address, never a source."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section A] What advantage does a solicited-node multicast address give the receiving NIC?",
+    options: ["It can route the frame without a hop", "It can compress the frame on arrival", "It can decrypt the frame far faster", "It can filter the frame in hardware"],
+    answer: 3,
+    explanation: "The address maps to a specific Ethernet multicast MAC, so the NIC discards irrelevant frames itself rather than passing every one to the IPv6 process."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[Section A] Which prefix length does SLAAC require to build an interface ID?",
+    options: ["A /64 prefix is required for this", "A /96 prefix is required for this", "A /128 prefix is required for this", "A /48 prefix is required for this"],
+    answer: 0,
+    explanation: "SLAAC constructs a 64-bit Interface ID, so the network portion must be exactly 64 bits for both halves to fit the 128-bit address."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[Section A] Which transition technique lets an IPv6-only host reach an IPv4-only server?",
+    options: ["Tunneling IPv6 packets over IPv4", "Dual stack running both protocols", "Translation performed using NAT64", "Assigning the server an LLA address"],
+    answer: 2,
+    explanation: "NAT64 translates between the two address families. Dual stack needs the server to speak IPv6, and tunneling only carries IPv6 across an IPv4 transit path."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[Section A] Which technique carries an IPv6 packet across an IPv4-only network?",
+    options: ["Dual stack running both at once", "Translation performed by NAT64", "Tunneling inside an IPv4 packet", "Static addressing on every router"],
+    answer: 2,
+    explanation: "Tunneling encapsulates the IPv6 packet within an IPv4 packet so it can cross an IPv4-only path, then unwraps it at the far end."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[Section A] Which DNS record type identifies an authoritative name server?",
+    options: ["The AAAA record identifies it", "The A record identifies it", "The MX record identifies it", "The NS record identifies it"],
+    answer: 3,
+    explanation: "NS records name the authoritative server for a zone. MX identifies mail servers, while A and AAAA resolve hostnames to IPv4 and IPv6 addresses."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[Section A] What is the correct order of PDU names as data travels down the stack?",
+    options: ["Data, Segment, Frame, Packet, Bits", "Data, Segment, Packet, Frame, Bits", "Data, Frame, Packet, Segment, Bits", "Data, Packet, Segment, Frame, Bits"],
+    answer: 1,
+    explanation: "Transport creates a Segment, the Network layer a Packet, Data Link a Frame, and the Physical layer transmits Bits."
+  },
+
+  // ══════════════════════════════════════════════════════════════════════════
+  // WRITTEN TEST 2 — SECTION A · True / False (additional)
+  // ══════════════════════════════════════════════════════════════════════════
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[True/False] Cut-through switching can detect and discard a corrupted frame.",
+    options: ["True", "False"],
+    answer: 1,
+    explanation: "False. Cut-through forwards after reading the destination MAC, long before the FCS arrives, so it cannot detect corruption. Store-and-forward can."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[True/False] Every port on a switch forms its own separate collision domain.",
+    options: ["True", "False"],
+    answer: 0,
+    explanation: "True. Each switch port is an independent collision domain, which is why switches eliminate the contention that hubs suffer from."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "easy",
+    category: "syllabus",
+    text: "[True/False] A hub operates at Layer 2 and forwards frames using MAC addresses.",
+    options: ["True", "False"],
+    answer: 1,
+    explanation: "False. A hub is a Layer 1 device with no intelligence — it repeats incoming signals out every other port regardless of addressing."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[True/False] The minimum valid Ethernet frame size is 64 bytes.",
+    options: ["True", "False"],
+    answer: 0,
+    explanation: "True. Frames shorter than 64 bytes are runts and are discarded. The minimum exists so CSMA/CD can detect collisions before transmission finishes."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[True/False] A Layer 2 switch decrements the TTL field of packets it forwards.",
+    options: ["True", "False"],
+    answer: 1,
+    explanation: "False. TTL lives in the IP header and is only decremented by routers. A switch forwards frames without inspecting the Layer 3 payload."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "easy",
+    category: "syllabus",
+    text: "[True/False] Both ping and traceroute rely on ICMP messages.",
+    options: ["True", "False"],
+    answer: 0,
+    explanation: "True. Ping uses Echo Request and Echo Reply, while traceroute relies on Time Exceeded messages returned as the TTL expires at each hop."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[True/False] NAT helps conserve the limited public IPv4 address space.",
+    options: ["True", "False"],
+    answer: 0,
+    explanation: "True. NAT lets many privately addressed hosts share one public address, which slowed IPv4 exhaustion considerably."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[True/False] A /30 subnet provides four usable host addresses.",
+    options: ["True", "False"],
+    answer: 1,
+    explanation: "False. A /30 has 4 total addresses but only 2 usable, since one is the network address and one is the broadcast address."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[True/False] The OUI is stored in the last three bytes of a MAC address.",
+    options: ["True", "False"],
+    answer: 1,
+    explanation: "False. The OUI occupies the first three bytes and identifies the manufacturer. The last three bytes identify the individual NIC."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[True/False] A router must recalculate the IPv4 header checksum at every hop.",
+    options: ["True", "False"],
+    answer: 0,
+    explanation: "True. Because TTL changes at each hop the header changes, so the checksum covering it must be recomputed or the next router would reject the packet."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[True/False] IPv6 uses ARP to resolve addresses to MAC addresses.",
+    options: ["True", "False"],
+    answer: 1,
+    explanation: "False. IPv6 replaces ARP with Neighbour Discovery Protocol, which uses ICMPv6 multicast messages rather than broadcasts."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[True/False] SLAAC allows a host to configure an IPv6 address without a DHCP server.",
+    options: ["True", "False"],
+    answer: 0,
+    explanation: "True. Stateless address autoconfiguration builds an address from the prefix in the router's advertisement plus a locally generated interface ID."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[True/False] ff02::1 is the IPv6 all-routers multicast group.",
+    options: ["True", "False"],
+    answer: 1,
+    explanation: "False. ff02::1 is the all-nodes group joined by every IPv6 interface. ff02::2 is the all-routers group joined only by routers."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[True/False] DNS uses TCP rather than UDP when transferring a whole zone.",
+    options: ["True", "False"],
+    answer: 0,
+    explanation: "True. Ordinary lookups use UDP for speed, but large responses such as zone transfers need TCP's reliable, segmented delivery."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[True/False] The Session layer is responsible for encrypting application data.",
+    options: ["True", "False"],
+    answer: 1,
+    explanation: "False. Encryption belongs to the Presentation layer, alongside formatting and compression. The Session layer manages dialogs between applications."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[True/False] Store-and-forward switching introduces more latency than cut-through.",
+    options: ["True", "False"],
+    answer: 0,
+    explanation: "True. It buffers the whole frame and checks the FCS before forwarding, so latency grows with frame size — the cost of catching corrupt frames."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[True/False] An APIPA address includes a usable default gateway.",
+    options: ["True", "False"],
+    answer: 1,
+    explanation: "False. APIPA supplies only an address and mask. With no gateway the host can reach other APIPA devices on the link but nothing beyond it."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[True/False] A gratuitous ARP carries the same address in its source and target IP fields.",
+    options: ["True", "False"],
+    answer: 0,
+    explanation: "True. The host announces its own mapping unprompted, so both fields hold its own address. It is used for conflict detection and failover updates."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[True/False] Two subnets created by VLSM may safely overlap if they are on different routers.",
+    options: ["True", "False"],
+    answer: 1,
+    explanation: "False. Overlapping ranges create ambiguous routing regardless of which router holds them. Every subnet in a design must occupy a distinct block."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[True/False] A subnet's network address can be calculated by ANDing a host IP with the subnet mask.",
+    options: ["True", "False"],
+    answer: 0,
+    explanation: "True. The mask's 1 bits preserve the network portion and its 0 bits clear the host portion, leaving exactly the network address."
+  },
+
+  // ══════════════════════════════════════════════════════════════════════════
+  // WRITTEN TEST 2 — SECTION B · Subnetting & VLSM (additional)
+  // ══════════════════════════════════════════════════════════════════════════
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section B · Scenario 4] Base 192.168.80.0/24. Needs: Eng 60, Sales 28, Mgmt 12, and two WAN links of 2. Which block does Eng receive?",
+    options: ["192.168.80.0/25 with 126 usable hosts", "192.168.80.0/26 with 62 usable hosts", "192.168.80.0/27 with 30 usable hosts", "192.168.80.64/26 with 62 usable hosts"],
+    answer: 1,
+    explanation: "60 hosts needs 6 host bits (2^6 − 2 = 62), giving a /26. As the largest requirement it takes the first block, 192.168.80.0/26."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section B · Scenario 4] Continuing, where does Sales (28 hosts) begin?",
+    options: ["At 192.168.80.64 with a /27 mask", "At 192.168.80.32 with a /27 mask", "At 192.168.80.64 with a /28 mask", "At 192.168.80.96 with a /27 mask"],
+    answer: 0,
+    explanation: "The /26 occupies .0–.63, so the next free address is .64. 28 hosts needs 5 host bits (30 usable), giving 192.168.80.64/27."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section B · Scenario 4] Continuing, where does Mgmt (12 hosts) begin?",
+    options: ["At 192.168.80.96 with a /28 mask", "At 192.168.80.96 with a /29 mask", "At 192.168.80.80 with a /28 mask", "At 192.168.80.112 with a /28 mask"],
+    answer: 0,
+    explanation: "Sales' /27 occupies .64–.95, so the next free address is .96. 12 hosts needs 4 host bits (14 usable), giving 192.168.80.96/28."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section B · Scenario 4] Continuing, what are the two /30 WAN link networks?",
+    options: ["192.168.80.116/30 and 192.168.80.120/30", "192.168.80.110/30 and 192.168.80.114/30", "192.168.80.112/30 and 192.168.80.116/30", "192.168.80.108/30 and 192.168.80.112/30"],
+    answer: 2,
+    explanation: "Mgmt's /28 occupies .96–.111, so the next free address is .112. With a /30 block size of 4 the two links become .112/30 and .116/30."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section B · Scenario 5] Base 172.20.0.0/23. Needs: A 200 hosts, B 100, C 50, WAN 2. Which block does A receive?",
+    options: ["172.20.0.0/24 with 254 usable hosts", "172.20.0.0/23 with 510 usable hosts", "172.20.1.0/24 with 254 usable hosts", "172.20.0.0/25 with 126 usable hosts"],
+    answer: 0,
+    explanation: "200 hosts needs 8 host bits (2^8 − 2 = 254), giving a /24. As the largest requirement it takes 172.20.0.0/24, spanning 172.20.0.0–172.20.0.255."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section B · Scenario 5] Continuing, where does B (100 hosts) begin?",
+    options: ["At 172.20.1.0 with a /26 mask", "At 172.20.1.128 with a /25 mask", "At 172.20.0.128 with a /25 mask", "At 172.20.1.0 with a /25 mask"],
+    answer: 3,
+    explanation: "A's /24 ends at 172.20.0.255, so the next free address is 172.20.1.0. 100 hosts needs 7 host bits (126 usable), giving 172.20.1.0/25."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section B · Scenario 5] Continuing, where do C (50 hosts) and the WAN link fall?",
+    options: ["C at 172.20.1.64/26, WAN at 172.20.1.128/30", "C at 172.20.1.192/26, WAN at 172.20.2.0/30", "C at 172.20.1.128/26, WAN at 172.20.1.192/30", "C at 172.20.1.128/27, WAN at 172.20.1.160/30"],
+    answer: 2,
+    explanation: "B's /25 occupies 172.20.1.0–.127, so C takes 172.20.1.128/26 (.128–.191) and the WAN /30 follows at 172.20.1.192, all inside the original /23."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[Section B] A host is configured as 192.168.77.200 /27. What is its network address?",
+    options: ["192.168.77.192 for that host", "192.168.77.160 for that host", "192.168.77.200 for that host", "192.168.77.224 for that host"],
+    answer: 0,
+    explanation: "A /27 has a block size of 32: 0, 32, 64 … 192, 224. The value 200 falls inside the 192–223 block, so the network address is 192.168.77.192."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[Section B] Continuing, what is the broadcast address for 192.168.77.200 /27?",
+    options: ["192.168.77.222 closes the block", "192.168.77.255 closes the block", "192.168.77.223 closes the block", "192.168.77.224 closes the block"],
+    answer: 2,
+    explanation: "The block spans .192–.223, so .223 is the broadcast address and .222 is the last usable host in that subnet."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section B] A host is configured as 10.44.130.60 /19. What is its network address?",
+    options: ["10.44.128.0 for that host address", "10.44.130.0 for that host address", "10.44.96.0 for that host address", "10.44.160.0 for that host address"],
+    answer: 0,
+    explanation: "A /19 mask is 255.255.224.0, giving a third-octet block size of 32: 96, 128, 160. The value 130 sits in the 128–159 block, so the network is 10.44.128.0."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section B] Continuing, what is the broadcast address for 10.44.130.60 /19?",
+    options: ["10.44.128.255 ends that block", "10.44.159.255 ends that block", "10.44.130.255 ends that block", "10.44.191.255 ends that block"],
+    answer: 1,
+    explanation: "The /19 spans 10.44.128.0 through 10.44.159.255, so the broadcast is 10.44.159.255 and the last usable host is 10.44.159.254."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[Section B] How many /27 subnets can be created inside a single /22 block?",
+    options: ["16 subnets fit inside the block", "8 subnets fit inside the block", "32 subnets fit inside the block", "64 subnets fit inside the block"],
+    answer: 2,
+    explanation: "Moving from /22 to /27 borrows 5 bits: 2^5 = 32 subnets, each providing 30 usable host addresses."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "easy",
+    category: "syllabus",
+    text: "[Section B] Which prefix length corresponds to the subnet mask 255.255.254.0?",
+    options: ["A /24 prefix matches this mask", "A /25 prefix matches this mask", "A /22 prefix matches this mask", "A /23 prefix matches this mask"],
+    answer: 3,
+    explanation: "254 in binary is 11111110, adding 7 network bits to the first 16. That gives a /23, with 9 host bits and 510 usable hosts."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "easy",
+    category: "syllabus",
+    text: "[Section B] What is the block size of a /25 subnet?",
+    options: ["A block size of 64 addresses", "A block size of 256 addresses", "A block size of 128 addresses", "A block size of 32 addresses"],
+    answer: 2,
+    explanation: "A /25 mask is 255.255.255.128, so the block size is 256 − 128 = 128. The two subnets start at .0 and .128."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section B] How many usable host addresses does a /19 subnet provide?",
+    options: ["4,094 usable host addresses", "2,046 usable host addresses", "8,190 usable host addresses", "16,382 usable host addresses"],
+    answer: 2,
+    explanation: "A /19 leaves 13 host bits: 2^13 − 2 = 8,190 usable addresses once the network and broadcast addresses are excluded."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section B] A subnet must hold at least 900 hosts. Which prefix is the smallest that fits?",
+    options: ["A /21 giving 2,046 usable hosts", "A /20 giving 4,094 usable hosts", "A /23 giving 510 usable hosts", "A /22 giving 1,022 usable hosts"],
+    answer: 3,
+    explanation: "A /23 gives only 510 usable hosts, short of 900. Ten host bits give 2^10 − 2 = 1,022, so a /22 is the smallest subnet that satisfies the requirement."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section B] A subnet must hold at least 5,000 hosts. Which prefix is the smallest that fits?",
+    options: ["A /18 giving 16,382 usable hosts", "A /20 giving 4,094 usable hosts", "A /19 giving 8,190 usable hosts", "A /21 giving 2,046 usable hosts"],
+    answer: 2,
+    explanation: "A /20 gives only 4,094 usable hosts, which falls short. Thirteen host bits give 8,190, so a /19 is the smallest prefix that meets the requirement."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[Section B] An office needs at least 12 subnets from 192.168.6.0/24. Which prefix should it use?",
+    options: ["A /27 giving just 8 subnets of 30 hosts", "A /29 giving 32 subnets of 6 hosts", "A /28 giving 16 subnets of 14 hosts", "A /26 giving 4 subnets of 62 hosts"],
+    answer: 2,
+    explanation: "Borrowing 3 bits gives only 8 subnets, which is short of 12. Borrowing 4 gives 2^4 = 16 subnets — the fewest that meets the need — with 14 usable hosts each."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[Section B] 192.168.5.0/24 is split into /26 subnets. What is the network address of the 4th subnet?",
+    options: ["192.168.5.128 starts that subnet", "192.168.5.192 starts that subnet", "192.168.5.64 starts that subnet", "192.168.5.224 starts that subnet"],
+    answer: 1,
+    explanation: "A /26 has a block size of 64, so the subnets begin at .0, .64, .128 and .192. The 4th subnet's network address is 192.168.5.192."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[Section B] 192.168.3.0/24 is split into /28 subnets. What is the network address of the 6th subnet?",
+    options: ["192.168.3.80 begins that subnet", "192.168.3.90 begins that subnet", "192.168.3.96 begins that subnet", "192.168.3.64 begins that subnet"],
+    answer: 0,
+    explanation: "A /28 has a block size of 16, so subnets begin at .0, .16, .32, .48, .64, .80. The 6th subnet's network address is 192.168.3.80."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section B] A 2-host WAN link is given a /26 instead of a /30. How many addresses are wasted?",
+    options: ["64 addresses go unused here", "62 addresses go unused here", "58 addresses go unused here", "60 addresses go unused here"],
+    answer: 3,
+    explanation: "A /26 holds 64 total addresses while a /30 needs only 4, so 60 addresses are wasted on that single link."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[Section B] Are 10.1.1.100/24 and 10.1.2.100/24 on the same subnet?",
+    options: ["Yes, both share the same 10.1 prefix", "No, .100 is a broadcast address", "Yes, a /24 covers both of them", "No, the third octet differs here"],
+    answer: 3,
+    explanation: "A /24 makes the first three octets the network portion. 10.1.1.0 and 10.1.2.0 are different networks, so a router is needed between the two hosts."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[Section B] What is the result of ANDing 172.16.20.200 with 255.255.255.224?",
+    options: ["172.16.20.160 is the result", "172.16.20.224 is the result", "172.16.20.192 is the result", "172.16.20.200 is the result"],
+    answer: 2,
+    explanation: "224 gives a block size of 32, so blocks fall at 160, 192, 224. The value 200 lies in the 192–223 block, making the network address 172.16.20.192."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[Section B] A host is 172.31.99.5 /26. What is the broadcast address of its subnet?",
+    options: ["172.31.99.127 ends the subnet", "172.31.99.64 ends the subnet", "172.31.99.255 ends the subnet", "172.31.99.63 ends the subnet"],
+    answer: 3,
+    explanation: "A /26 has a block size of 64, so the first block spans .0–.63. Host .5 sits inside it, making .63 the broadcast address."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section B] How many /29 subnets can be created from a single /24 network?",
+    options: ["32 subnets can be created", "64 subnets can be created", "8 subnets can be created", "16 subnets can be created"],
+    answer: 0,
+    explanation: "Moving from /24 to /29 borrows 5 bits: 2^5 = 32 subnets, each providing 2^3 − 2 = 6 usable host addresses."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section B] An enterprise needs at least 200 subnets from 172.24.0.0/16. How many bits must it borrow?",
+    options: ["8 bits, which gives 256 subnets", "6 bits, which gives 64 subnets", "9 bits, which gives 512 subnets", "7 bits, which gives 128 subnets"],
+    answer: 0,
+    explanation: "2^7 = 128 falls short of 200, while 2^8 = 256 meets it. Borrowing 8 bits produces a /24 prefix with 254 usable hosts in each subnet."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[Section B] What is the first usable host address in the subnet 10.8.16.0/20?",
+    options: ["10.8.16.0 is the first usable", "10.8.17.1 is the first usable", "10.8.16.1 is the first usable", "10.8.31.1 is the first usable"],
+    answer: 2,
+    explanation: "The network address is 10.8.16.0, so the first usable host is one above it at 10.8.16.1. The subnet runs through to 10.8.31.255."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section B] Continuing, what is the last usable host address in 10.8.16.0/20?",
+    options: ["10.8.31.255 is the last usable", "10.8.31.254 is the last usable", "10.8.30.254 is the last usable", "10.8.16.254 is the last usable"],
+    answer: 1,
+    explanation: "A /20 has a third-octet block size of 16, so the subnet spans 10.8.16.0–10.8.31.255. The broadcast is 10.8.31.255, making .254 the last usable host."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section B] Four LANs of 12 hosts each must fit inside 192.168.9.0/27. Is this possible?",
+    options: ["No, /28 subnets cannot be nested", "Yes, four /28 subnets fit inside", "No, a /27 holds only 30 addresses", "Yes, four /29 subnets will fit inside"],
+    answer: 2,
+    explanation: "Each 12-host LAN needs a /28 (16 addresses), so four require 64 addresses in total. A /27 holds only 32, so the requirement cannot be met."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "medium",
+    category: "syllabus",
+    text: "[Section B] Which subnet mask should accompany a /29 prefix in an addressing table?",
+    options: ["255.255.255.224 pairs with it", "255.255.255.248 pairs with it", "255.255.255.252 pairs with it", "255.255.255.240 pairs with it"],
+    answer: 1,
+    explanation: "A /29 leaves 3 host bits, so the final octet is 11111000 = 248, giving the mask 255.255.255.248 and 6 usable hosts."
+  },
+
+  // ══════════════════════════════════════════════════════════════════════════
+  // WRITTEN TEST 2 — SECTION C · Short-answer scenarios (additional)
+  // ══════════════════════════════════════════════════════════════════════════
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section C] Staff report the network slowing whenever one PC is switched on. Its port shows rising late collisions. Explain the fault.",
+    options: ["A duplex mismatch exists on that link", "The switch CAM table has overflowed", "The cable run exceeds the length limit", "The PC is flooding broadcast traffic out"],
+    answer: 0,
+    explanation: "Late collisions on one port indicate a duplex mismatch: one end runs full-duplex while the other runs half-duplex and reads simultaneous transmission as a collision, collapsing throughput."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section C] A user's PC captures traffic belonging to other hosts on the same switch. What attack explains this?",
+    options: ["MAC flooding forcing the switch to flood", "An oversized frame overflowing the buffer", "A DHCP lease exhaustion attack in use", "A ping sweep run across the subnet"],
+    answer: 0,
+    explanation: "Filling the CAM table with forged MACs leaves no room for genuine entries, so the switch fails open and floods frames out all ports — letting the attacker see traffic meant for others."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section C] Two switches are cabled together twice with no loop protection. Describe what happens and why.",
+    options: ["Frames are dropped at both switch ends", "Bandwidth doubles through load sharing", "One link disables itself automatically", "A broadcast storm saturates both links"],
+    answer: 3,
+    explanation: "Broadcasts are flooded endlessly around the loop, multiplying with each pass and destabilising both MAC tables. Spanning Tree Protocol exists precisely to block the redundant path."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section C] A router interface was replaced and hosts lost internet access for several minutes before recovering. Explain why.",
+    options: ["DNS records needed time to propagate", "Stale ARP entries pointed at the old MAC", "The routing table rebuilt itself very slowly", "DHCP had to reissue every lease first"],
+    answer: 1,
+    explanation: "Hosts kept sending to the previous MAC until their ARP entries aged out, typically after around 20 minutes or sooner. Once the cache refreshed, traffic reached the new interface."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section C] A traceroute displays three hops then only asterisks, yet the destination website loads correctly. Explain this.",
+    options: ["Later routers suppress ICMP replies", "The destination changed its IP address", "The path beyond hop three is broken", "The TTL expired at the third router"],
+    answer: 0,
+    explanation: "Traceroute depends on routers returning ICMP Time Exceeded. Many devices rate-limit or block ICMP for security, so hops appear as timeouts while ordinary traffic passes normally."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section C] A packet leaves a host with TTL 64 and arrives at the server showing TTL 60. What does this tell you?",
+    options: ["Four switches processed the packet", "The packet was fragmented four times", "Four routers forwarded the packet", "The packet was delayed four seconds"],
+    answer: 2,
+    explanation: "Each router decrements TTL by exactly one, so a drop from 64 to 60 means four router hops. Switches operate at Layer 2 and never alter the TTL field."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section C] An engineer assigns 10.5.0.1/16 and 10.5.128.1/17 to two different interfaces. What problem arises?",
+    options: ["Neither interface can run any DHCP", "The two ranges overlap one another", "The prefixes cannot be mixed at all", "The masks are invalid for that block"],
+    answer: 1,
+    explanation: "The /16 spans 10.5.0.0–10.5.255.255, which already contains the entire /17 at 10.5.128.0–10.5.255.255. Overlapping subnets make routing ambiguous and must be avoided."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section C] A department outgrows its /27 subnet at 40 hosts. Explain the options available.",
+    options: ["Add a second gateway to that subnet", "Readdress the segment to a /26 block", "Extend the subnet mask to a /28 block", "Assign the extra hosts APIPA addresses"],
+    answer: 1,
+    explanation: "A /27 provides only 30 usable addresses. Supporting 40 hosts requires 6 host bits, so the segment must be readdressed to a /26 with 62 usable addresses."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section C] After a power cut every PC has a 169.254 address although the DHCP server is running. What should be checked first?",
+    options: ["Whether DNS is resolving names again", "Whether the path to the server is up", "Whether the subnet mask was mistyped", "Whether the gateway supports routing"],
+    answer: 1,
+    explanation: "The hosts never received a DHCPOFFER, so the DISCOVER broadcast is not reaching the server. Check the link, the switch, and any relay agent between the clients and the server."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section C] An IPv6 host holds only fe80::1 and cannot browse the internet. Explain the cause and the fix.",
+    options: ["It has no routable GUA from an RA", "It joined the wrong multicast groups", "Its MAC address is duplicated locally", "Its loopback address is misconfigured"],
+    answer: 0,
+    explanation: "Link-local addresses are never routed off the link. The host needs a global unicast address, which comes from the prefix in a Router Advertisement via SLAAC or from DHCPv6."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section C] Explain why a switch cannot connect two different IP subnets on its own.",
+    options: ["It lacks the ports needed for both", "It only supports one VLAN at a time", "It cannot store enough MAC entries", "It forwards using MACs, not IP data"],
+    answer: 3,
+    explanation: "A Layer 2 switch makes decisions purely on MAC addresses and never inspects the IP header. Moving traffic between IP subnets requires a router or a Layer 3 switch."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section C] A host pings its own gateway successfully but cannot reach any external site. What is the most likely cause?",
+    options: ["Its own NIC has failed completely", "Its cable to the switch is unplugged", "A routing or DNS fault sits upstream", "Its ARP cache holds no gateway entry"],
+    answer: 2,
+    explanation: "Reaching the gateway proves the local link, addressing and ARP all work. The fault therefore lies beyond it — an upstream route, the internet connection, or name resolution."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section C] Why does a company use private addressing internally and NAT at its edge?",
+    options: ["NAT encrypts all outbound traffic", "Private addresses need no subnetting", "Private space is faster to route on", "It conserves scarce public addresses"],
+    answer: 3,
+    explanation: "RFC 1918 space can be reused by every organisation, and NAT lets many internal hosts share a small number of public addresses — which is what slowed IPv4 exhaustion."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section C] Explain what a switch does with the very first frame it ever receives on a new port.",
+    options: ["Learns the source, then floods it out", "Forwards it only to the gateway port", "Sends it back out of the same port used", "Drops it because the table is empty"],
+    answer: 0,
+    explanation: "It records the source MAC against the ingress port, then — with the destination still unknown — floods the frame out every other port so the intended host can reply."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section C] A /30 link between two routers is changed to a /29. What is gained and lost?",
+    options: ["More hosts, but no addresses wasted", "Six usable hosts, but four are wasted", "Two extra links, but no spare host space", "Fewer hosts, but far tidier routing"],
+    answer: 1,
+    explanation: "A /29 provides 6 usable addresses where only 2 are needed, so 4 are wasted on every link. A /30 remains the efficient choice for point-to-point connections."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section C] Explain why encapsulation adds headers in one order and de-encapsulation removes them in the reverse.",
+    options: ["The FCS forces a reversed processing", "Each layer reads what its peer wrote", "Headers are stored in a single stack", "Routers require the reversed ordering"],
+    answer: 1,
+    explanation: "Each layer communicates logically with its counterpart at the far end, so the destination's Transport layer reads what the source's Transport layer wrote — which requires unwrapping in reverse order."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section C] A web server must be reachable by name from the internet. Which two records and which addressing does it need?",
+    options: ["An NS record with an APIPA address", "An MX and NS record with DHCP set", "Only a CNAME record with any address", "An A or AAAA record with a static IP"],
+    answer: 3,
+    explanation: "Public DNS needs an A record for IPv4 or AAAA for IPv6 pointing at the server. That address must be static, since a changing lease would break the record and the firewall rules."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section C] Explain why the order of VLSM allocation matters when one /24 must serve very different subnet sizes.",
+    options: ["Routers only accept ordered subnets", "Small blocks fragment the free space", "Masks are invalid if built backwards", "DHCP pools require ascending blocks"],
+    answer: 1,
+    explanation: "Each subnet must begin on a boundary matching its own size. Allocating small subnets first scatters them across the range, leaving only gaps too small for the largest requirement."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section C] A host's frame is addressed to the gateway MAC but carries a remote destination IP. Explain why both are correct.",
+    options: ["The host has misread its subnet mask", "MAC is per hop, IP is end to end", "The gateway rewrites the IP on entry", "The switch corrects the MAC in transit"],
+    answer: 1,
+    explanation: "Layer 2 addressing is only valid for the current link, so the frame goes to the gateway. Layer 3 addressing identifies the true endpoints and stays unchanged across every hop."
+  },
+  {
+    topic: "Written Test 2 — Exam Practice", difficulty: "hard",
+    category: "syllabus",
+    text: "[Section C] Why does a DHCP client broadcast its DHCPREQUEST rather than unicasting it to the chosen server?",
+    options: ["So the unchosen server frees its offer", "Unicast cannot carry DHCP options", "Broadcast frames travel much faster", "The client still lacks any valid IP address"],
+    answer: 0,
+    explanation: "The REQUEST names the chosen server but is broadcast so any other server sees its offer was declined and returns the reserved address to its pool rather than holding it."
   },
   {
     topic: "Assignment 1 — Journey of a Packet", difficulty: "hard",
